@@ -11,9 +11,12 @@ import type {
   FilterOptions,
   ExistingMatch,
   ExtraFolderInfo,
+  LibBulkFailure,
   LibEntry,
   LibListing,
+  LibScan,
   LibSongInfo,
+  OrganizeMove,
   PlayerTrack,
   PlaylistAddResult,
   PlaylistInfo,
@@ -38,6 +41,7 @@ import type {
 const api = {
   /** OS, na kterém běžíme — renderer podle toho ladí UI (mac vs Windows). */
   platform: process.platform as NodeJS.Platform,
+  sentry: !!process.env.SENTRY_DSN,
 
   search: (
     text: string,
@@ -120,6 +124,10 @@ const api = {
     ipcRenderer.invoke('lib:replaceBroken', brokenRel, installAbs) as Promise<string>,
   libMoveOut: (relItems: string[], destAbsDir: string) =>
     ipcRenderer.invoke('lib:moveOut', relItems, destAbsDir) as Promise<void>,
+  libScan: (root: string) => ipcRenderer.invoke('lib:scan', root) as Promise<LibScan>,
+  libRelocate: (moves: OrganizeMove[]) =>
+    ipcRenderer.invoke('lib:relocate', moves) as Promise<{ moved: OrganizeMove[]; failed: LibBulkFailure[] }>,
+  libRemoveSongs: (rels: string[]) => ipcRenderer.invoke('lib:removeSongs', rels) as Promise<LibBulkFailure[]>,
   libMove: (src: string, destDir: string) =>
     ipcRenderer.invoke('lib:move', src, destDir) as Promise<void>,
   libCopy: (src: string, destDir: string) =>

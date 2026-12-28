@@ -1,5 +1,5 @@
 import { memo, useCallback, useDeferredValue, useEffect, useLayoutEffect, useMemo, useRef, useState } from 'react'
-import type { ExtraFolderInfo, InstrumentDifficulties, LibEntry, LibListing, LibProblem, LibSongInfo, SongDetail } from '../../../shared/types'
+import type { ExtraFolderInfo, InstrumentDifficulties, LibEntry, LibListing, LibProblem, LibraryTool, LibSongInfo, SongDetail } from '../../../shared/types'
 import { userMsg } from '../../../shared/errors'
 import { IS_MAC } from '../platform'
 import { useStore } from '../store'
@@ -7,7 +7,9 @@ import { formatLength, INSTRUMENTS, stripTags } from '../utils'
 import { songFromFolderName } from '../chartmatch'
 import { RichText } from './RichText'
 import { LocalPreview } from './LocalPreview'
+import { CleanupView } from './CleanupView'
 import { DuplicatesView } from './DuplicatesView'
+import { OrganizeView } from './OrganizeView'
 import { Icon, type IconName } from './Icon'
 import { InstrumentDifficulty } from './InstrumentDifficulty'
 import { PlaylistDialog } from './PlaylistDialog'
@@ -108,8 +110,14 @@ const CARD_ROW_COMPACT = 60
 /** Od kolika položek se karty virtualizují, a kolik karet navíc nad/pod výřezem. */
 const VIRT_MIN = 120
 const VIRT_OVERSCAN = 8
-/** Otevřený nástroj knihovny (Setlists / Duplicates) — přežije přepnutí do hledání. */
-let lastTool: 'setlists' | 'duplicates' | null = null
+const TOOLS: { id: LibraryTool; label: string; icon: IconName }[] = [
+  { id: 'setlists', label: 'Setlists', icon: 'note' },
+  { id: 'duplicates', label: 'Duplicates', icon: 'copy' },
+  { id: 'cleanup', label: 'Clean up', icon: 'trash' },
+  { id: 'organize', label: 'Organize', icon: 'folder' }
+]
+/** Otevřený nástroj knihovny (viz TOOLS) — přežije přepnutí do hledání. */
+let lastTool: LibraryTool | null = null
 /** Pohled „All songs“: všechny písně knihovny v jednom plochém seznamu (issue #19, #21). */
 let lastFlat = false
 /** Historie procházení knihovny (složky a nástroje) pro Zpět / Vpřed — boční
@@ -204,7 +212,7 @@ export function LibraryView(): JSX.Element {
     const last = config.libraryLast
     if (last) {
       lastCwd = typeof last.cwd === 'string' ? last.cwd : ''
-      lastTool = last.tool === 'setlists' || last.tool === 'duplicates' ? last.tool : null
+      lastTool = TOOLS.find((t) => t.id === last.tool)?.id ?? null
       lastFlat = !!last.allSongs && lastCwd === ''
       lastFiltersOpen = !!last.filtersOpen
       restoredPending = lastCwd !== ''
@@ -260,8 +268,8 @@ export function LibraryView(): JSX.Element {
   const [metaFor, setMetaFor] = useState<{ rel: string; title: string } | null>(null)
   const [playlistFor, setPlaylistFor] = useState<string[] | null>(null)
   // Setlisty a duplicity jsou obrazovky knihovny (dřív modální okna).
-  const [tool, setToolState] = useState<'setlists' | 'duplicates' | null>(lastTool)
-  const setTool = (t: 'setlists' | 'duplicates' | null): void => {
+  const [tool, setToolState] = useState<LibraryTool | null>(lastTool)
+  const setTool = (t: LibraryTool | null): void => {
     lastTool = t
     setToolState(t)
   }
@@ -291,7 +299,7 @@ export function LibraryView(): JSX.Element {
     navPos = to
     navFromHistory.current = true
     const key = navHist[to]
-    if (key.startsWith('tool:')) setTool(key.slice(5) as 'setlists' | 'duplicates')
+    if (key.startsWith('tool:')) setTool(key.slice(5) as LibraryTool)
     else if (key === 'all') {
       setTool(null)
       void load('', false, true)
@@ -1330,6 +1338,7 @@ export function LibraryView(): JSX.Element {
   const single = targets.length === 1 ? items.find((i) => i.name === targets[0]) : undefined
   const songCount = items.filter((i) => i.kind === 'song').length
   const cutSet = new Set(clip && clip.op === 'cut' ? clip.items : [])
+  const BulkTool = tool === 'cleanup' ? CleanupView : OrganizeView
   const extId = segments[0]?.startsWith('::') ? segments[0].slice(2) : null
   const inExt = extId !== null
   const extInfo = inExt ? extFolders.find((f) => f.id === extId) : undefined
@@ -1360,22 +1369,12 @@ export function LibraryView(): JSX.Element {
         {/* Nástroje nahoře, ať nejsou pod dlouhým seznamem složek. */}
         <div className="lv__treesec">
           <div className="lv__treelabel lv__treelabel--tools">Tools</div>
-          <button
-            type="button"
-            className={`lv__titem ${tool === 'setlists' ? 'lv__titem--on' : ''}`}
-            onClick={() => setTool('setlists')}
-          >
-            <Icon name="note" size={15} className="lv__ttool lv__ttool--setlists" />
-            <span className="lv__tname">Setlists</span>
-          </button>
-          <button
-            type="button"
-            className={`lv__titem ${tool === 'duplicates' ? 'lv__titem--on' : ''}`}
-            onClick={() => setTool('duplicates')}
-          >
-            <Icon name="copy" size={15} className="lv__ttool lv__ttool--dups" />
-            <span className="lv__tname">Duplicates</span>
-          </button>
+          {TOOLS.map((t) => (
+            <button key={t.id} type="button" className={`lv__titem ${tool === t.id ? 'lv__titem--on' : ''}`} onClick={() => setTool(t.id)}>
+              <Icon name={t.icon} size={15} className="lv__ttool" />
+              <span className="lv__tname">{t.label}</span>
+            </button>
+          ))}
         </div>
         {/* Další složky s charty mimo Songs (archiv na jiném disku…). Procházejí
             se stejně jako Songs; Copy to… / Move to… míří do Songs. */}
@@ -1469,6 +1468,22 @@ export function LibraryView(): JSX.Element {
         <DuplicatesView
           onChanged={() => {
             void load(cwd, true)
+            loadTree()
+          }}
+          onReveal={(rel) => {
+            setTool(null)
+            void revealTarget(rel)
+          }}
+        />
+      ) : tool === 'cleanup' || tool === 'organize' ? (
+        <BulkTool
+          extFolders={extFolders}
+          onChanged={() => {
+            // Whole folders may be gone and a path can now hold a different song.
+            forgetSongData()
+            for (const c of [infosCache, thumbCache, brokenCache, folderCountsCache]) c.clear()
+            setThumbs({})
+            void load('', false, flat)
             loadTree()
           }}
           onReveal={(rel) => {

@@ -381,7 +381,7 @@ export interface AppConfig {
   /** Poslední řazení v Library (klíč z nabídky řazení + směr), obnoví se po restartu. */
   librarySort: { key: string; dir: 1 | -1 }
   /** Poslední otevřená složka / nástroj Library a rozbalený panel filtrů, obnoví se po restartu. */
-  libraryLast: { cwd: string; tool: 'setlists' | 'duplicates' | null; filtersOpen: boolean; allSongs?: boolean } | null
+  libraryLast: { cwd: string; tool: LibraryTool | null; filtersOpen: boolean; allSongs?: boolean } | null
   /** Poslední poloha a velikost hlavního okna (DIP); null = výchozí uprostřed. */
   windowState: { x: number; y: number; width: number; height: number; maximized: boolean } | null
   /** Chart z Chorus Encore: 'folder' = rozbalit do složky písně (výchozí,
@@ -451,6 +451,41 @@ export interface LibSongInfo {
 export interface SongDetail {
   info: LibSongInfo | null
   albumArt: string | null
+}
+
+/** Library tool shown in place of the folder list. */
+export type LibraryTool = 'setlists' | 'duplicates' | 'cleanup' | 'organize'
+
+/** A song found by a whole-library scan. Texts have their color tags removed. */
+export interface LibScanSong {
+  rel: string
+  isSng: boolean
+  /** No tags in the song: artist and title are guessed from the folder name. */
+  guessed: boolean
+  title: string
+  artist: string
+  album: string
+  genre: string
+  year: number | null
+  charter: string | null
+}
+
+export interface LibScan {
+  /** '' = Songs, `::id` = another library folder. */
+  root: string
+  songs: LibScanSong[]
+  /** Everything else in the library (folders and files), so nothing is moved onto it. */
+  others: string[]
+}
+
+export interface OrganizeMove {
+  from: string
+  to: string
+}
+
+export interface LibBulkFailure {
+  rel: string
+  error: string
 }
 
 /** Editovatelná metadata písně (song.ini). */
@@ -553,6 +588,8 @@ export interface ReleaseNotes {
 export interface RendererApi {
   /** OS, na kterém běžíme — renderer podle toho ladí UI (mac vs Windows). */
   platform: NodeJS.Platform
+  /** Error reporting is on (SENTRY_DSN is set). */
+  sentry: boolean
   search(
     text: string,
     page: number,
@@ -613,6 +650,9 @@ export interface RendererApi {
   libReplaceBroken(brokenRel: string, installAbs: string): Promise<string>
   /** Přesune položky knihovny do složky MIMO knihovnu (karanténa duplicit — funguje i tam, kde koš ne, např. Wine). */
   libMoveOut(relItems: string[], destAbsDir: string): Promise<void>
+  libScan(root: string): Promise<LibScan>
+  libRelocate(moves: OrganizeMove[]): Promise<{ moved: OrganizeMove[]; failed: LibBulkFailure[] }>
+  libRemoveSongs(rels: string[]): Promise<LibBulkFailure[]>
   libMove(src: string, destDir: string): Promise<void>
   libCopy(src: string, destDir: string): Promise<void>
   libOpen(rel: string): void

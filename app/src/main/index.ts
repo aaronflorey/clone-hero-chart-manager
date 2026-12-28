@@ -1,5 +1,6 @@
 // Vstupní bod main procesu.
 
+import * as Sentry from '@sentry/electron/main'
 import { app, BrowserWindow } from 'electron'
 import { existsSync, rmSync } from 'fs'
 import { join } from 'path'
@@ -28,6 +29,10 @@ import { DATA_VERSION as CATALOG_DATA_VERSION, scheduleCatalogSync, stopCatalogS
  * horší) — GPU rasterizace i kompozice zůstávají, mění se jen způsob prezentace.
  */
 if (isWin) app.commandLine.appendSwitch('disable-direct-composition')
+
+// Before registerAudioScheme: Sentry registers its own scheme and keeps it when
+// others are added later, but not the other way round.
+if (process.env.SENTRY_DSN) Sentry.init({ dsn: process.env.SENTRY_DSN })
 
 // Vlastní schéma pro zvuk písní z knihovny. MUSÍ se zaregistrovat dřív, než je
 // app ready — potom už Chromium seznam schémat nepřebírá.

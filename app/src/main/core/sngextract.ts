@@ -34,6 +34,21 @@ export async function isSngFile(filePath: string): Promise<boolean> {
   }
 }
 
+/** Tags from the .sng header (same keys as song.ini), null when it can't be read. */
+export async function readSngMetadata(sngPath: string): Promise<Record<string, string> | null> {
+  const file = createReadStream(sngPath)
+  try {
+    const sng = new SngStream(Readable.toWeb(file) as unknown as ReadableStream<Uint8Array>)
+    return await new Promise((resolve) => {
+      sng.on('header', (h) => resolve(h.metadata))
+      sng.on('error', () => resolve(null))
+      sng.start()
+    })
+  } finally {
+    file.destroy()
+  }
+}
+
 /**
  * Rozbalí .sng soubor do `outDir`. Vytvoří podsložku pojmenovanou podle
  * `name` (typicky "Artist - Title"), do ní zapíše všechny soubory + song.ini.

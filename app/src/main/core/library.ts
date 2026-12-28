@@ -10,7 +10,7 @@ import { renderFolderTemplate } from '../../shared/foldertemplate'
 import { songKey, titleWithTwoX } from '../../shared/songid'
 import type { SongResult } from '../../shared/types'
 
-const SONG_MARKERS = ['song.ini', 'notes.chart', 'notes.mid']
+export const SONG_MARKERS = ['song.ini', 'notes.chart', 'notes.mid']
 
 function hasSongFiles(dir: string): boolean {
   try {
@@ -121,7 +121,7 @@ function findSngFiles(root: string): string[] {
 const normKey = songKey
 
 /** "Artist - Title" → rozdělené; jinak title = celý název. */
-function splitName(name: string): { artist: string; title: string } {
+export function splitName(name: string): { artist: string; title: string } {
   const dash = name.indexOf(' - ')
   if (dash > 0) return { artist: name.slice(0, dash).trim(), title: name.slice(dash + 3).trim() }
   return { artist: '', title: name.trim() }

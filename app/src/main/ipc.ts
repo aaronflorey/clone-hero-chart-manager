@@ -66,9 +66,10 @@ import {
   libFindExisting,
   libWriteMeta
 } from './core/librarymgr'
+import { libRelocate, libRemoveSongs, libScan } from './core/organize'
 import { mergeBoth } from '../shared/songid'
 import { asError } from '../shared/errors'
-import type { SongMeta } from '../shared/types'
+import type { OrganizeMove, SongMeta } from '../shared/types'
 import { invalidateLibraryIndex } from './core/playlists'
 import { getPreview } from './core/preview'
 import { getSongAudio, getSongAudioSig } from './core/localaudio'
@@ -251,6 +252,9 @@ export function registerIpc(): void {
   ipcMain.handle('lib:moveOut', (_e, relItems: string[], destAbsDir: string) =>
     libMoveOut(relItems, destAbsDir)
   )
+  ipcMain.handle('lib:scan', (_e, root: string) => libScan(root))
+  ipcMain.handle('lib:relocate', (_e, moves: OrganizeMove[]) => libRelocate(moves))
+  ipcMain.handle('lib:removeSongs', (_e, rels: string[]) => libRemoveSongs(rels))
   ipcMain.handle('lib:move', (_e, src: string, destDir: string) => libMove(src, destDir))
   ipcMain.handle('lib:copy', (_e, src: string, destDir: string) => libCopy(src, destDir))
   ipcMain.on('lib:open', (_e, rel: string) => libOpen(rel))

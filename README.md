@@ -55,6 +55,9 @@ Everything it needs is bundled in the installer.
 
 Also included:
 
+- **Organize and clean up.** Rename and sort the whole library, or a single pack, into one
+  folder layout with a preview and undo. Remove every song by the artists or genres you
+  don't want in one go.
 - **Rock Band conversion.** Xbox 360 CON and `.rb3con` charts are converted to Clone Hero
   format while they download (bundled [Onyx](https://github.com/mtolly/onyx)). Drag and
   drop works too, for `.zip`, `.rar`, `.7z`, `.sng` and CON files.

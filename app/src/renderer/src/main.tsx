@@ -1,7 +1,10 @@
+import * as Sentry from '@sentry/electron/renderer'
 import React from 'react'
 import ReactDOM from 'react-dom/client'
 import { App } from './App'
 import './styles.css'
+
+if (window.api.sentry) Sentry.init()
 
 // Motiv je napevno „graphite" (nastaveno přes data-theme v index.html) — modrý
 // motiv byl vyřazen. Žádné přepínání za běhu.

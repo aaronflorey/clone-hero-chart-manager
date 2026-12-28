@@ -54,7 +54,7 @@ export interface LibEntry {
  * Smazání složky / souboru z knihovny podle Nastavení: do koše (výchozí, jde
  * obnovit), nebo rovnou natrvalo. Všechna mazání v knihovně jdou tudy.
  */
-async function removePath(abs: string): Promise<void> {
+export async function removePath(abs: string): Promise<void> {
   // Otevřený zvukový soubor (přehrávač / náhled) by smazání složky zablokoval.
   closeAudioUnder(abs)
   if (getConfig().deleteMode === 'permanent') {
@@ -114,7 +114,7 @@ function inspectDir(abs: string): { isSong: boolean; problem?: LibProblem } {
 }
 
 /** Unikátní cílová cesta (přidá " (2)" atd. před příponu u souboru). */
-function uniqueDest(dir: string, name: string): string {
+export function uniqueDest(dir: string, name: string): string {
   let dest = join(dir, name)
   if (!existsSync(dest)) return dest
   const ext = extname(name)
@@ -127,7 +127,7 @@ function uniqueDest(dir: string, name: string): string {
 // Systémové smetí, které OS zakládá do složek a v knihovně nemá co dělat:
 // macOS `.DS_Store` + AppleDouble `._*`, Windows `Thumbs.db` / `desktop.ini`.
 const JUNK_NAMES = new Set(['.ds_store', 'thumbs.db', 'desktop.ini'])
-function isJunkEntry(name: string): boolean {
+export function isJunkEntry(name: string): boolean {
   const lower = name.toLowerCase()
   return JUNK_NAMES.has(lower) || lower.startsWith('._')
 }
@@ -488,15 +488,8 @@ export async function libUnpackSng(relItem: string): Promise<string> {
   return toRel(out)
 }
 
-export async function libMove(srcRelItem: string, destRelDir: string): Promise<void> {
-  const src = safeAbs(srcRelItem)
-  if (isRootAbs(src)) throw new Error('Cannot move a library root folder')
-  closeAudioUnder(src)
-  const destDir = safeAbs(destRelDir)
-  const dest = uniqueDest(destDir, basename(src))
-  if (resolve(dest).startsWith(resolve(src) + sep)) {
-    throw new Error('Cannot move a folder into itself')
-  }
+/** Rename, or copy and remove the original when the target is on another drive. */
+export async function moveEntry(src: string, dest: string): Promise<void> {
   try {
     renameSync(src, dest)
   } catch (err) {
@@ -508,6 +501,18 @@ export async function libMove(srcRelItem: string, destRelDir: string): Promise<v
     await cp(src, dest, { recursive: true })
     await removePath(src)
   }
+}
+
+export async function libMove(srcRelItem: string, destRelDir: string): Promise<void> {
+  const src = safeAbs(srcRelItem)
+  if (isRootAbs(src)) throw new Error('Cannot move a library root folder')
+  closeAudioUnder(src)
+  const destDir = safeAbs(destRelDir)
+  const dest = uniqueDest(destDir, basename(src))
+  if (resolve(dest).startsWith(resolve(src) + sep)) {
+    throw new Error('Cannot move a folder into itself')
+  }
+  await moveEntry(src, dest)
   invalidateLibraryIndex()
   invalidateOwnedIndex()
 }

@@ -44,6 +44,9 @@ The `dist` scripts first build the bundled catalog snapshot
 access and takes a few minutes; the result is cached for a week, so back-to-back builds
 skip it. Run it on its own with `npm run seed`.
 
+Set `SENTRY_DSN` in the environment the app starts in to report errors to Sentry. Without
+it nothing is sent.
+
 Requirements: Node.js 20+ (tested on 24), plus the bundled tools under `native/`:
 
 - **Onyx CLI.** Windows: `native/onyx/onyx-command-line-*/onyx.exe`
