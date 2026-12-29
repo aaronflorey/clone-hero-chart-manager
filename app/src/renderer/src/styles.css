@@ -160,179 +160,13 @@ textarea {
   gap: 8px;
 }
 
-.titlebar__brand {
-  justify-self: center;
-}
-
 .titlebar__actions {
   justify-self: end;
 }
 
 /* Tlačítko Launch / Switch to Clone Hero */
-.gamebtn {
-  display: inline-flex;
-  align-items: center;
-  gap: 9px;
-  background: var(--panel);
-  border: 1px solid var(--border-strong);
-  color: var(--text-dim);
-  padding: 8px 16px;
-  border-radius: 999px;
-  font-family: var(--font-display);
-  font-size: 12.5px;
-  font-weight: 600;
-  letter-spacing: 0.06em;
-  text-transform: uppercase;
-  cursor: pointer;
-  transition:
-    background 0.16s,
-    border-color 0.16s,
-    color 0.16s,
-    transform 0.05s,
-    box-shadow 0.18s;
-}
-
-.gamebtn:hover:not(:disabled) {
-  background: var(--panel-hover);
-  border-color: var(--accent);
-  color: var(--text);
-}
-
-.gamebtn:active:not(:disabled) {
-  transform: translateY(1px);
-}
-
-.gamebtn--running {
-  background: linear-gradient(
-    135deg,
-    rgb(45 212 191 / 22%),
-    rgb(45 212 191 / 10%)
-  );
-  border-color: rgb(45 212 191 / 65%);
-  color: #d6fff7;
-  box-shadow:
-    0 0 0 1px rgb(45 212 191 / 25%),
-    0 8px 22px rgb(45 212 191 / 18%);
-}
-
-.gamebtn--running:hover:not(:disabled) {
-  background: linear-gradient(
-    135deg,
-    rgb(45 212 191 / 30%),
-    rgb(45 212 191 / 16%)
-  );
-  border-color: rgb(45 212 191 / 85%);
-  color: #fff;
-}
-
-.gamebtn--busy {
-  opacity: 0.7;
-}
-
-.gamebtn__dot {
-  width: 8px;
-  height: 8px;
-  border-radius: 50%;
-  background: rgb(255 255 255 / 22%);
-  flex-shrink: 0;
-}
-
-.gamebtn__dot--on {
-  background: #2dd4bf;
-  box-shadow: 0 0 0 4px rgb(45 212 191 / 22%);
-  animation: gamePulse 1.6s ease-in-out infinite;
-}
-
-.gamebtn__label {
-  white-space: nowrap;
-  letter-spacing: 0.2px;
-}
-
-@keyframes gamePulse {
-  0%,
-  100% {
-    box-shadow: 0 0 0 0 rgb(45 212 191 / 55%);
-  }
-
-  50% {
-    box-shadow: 0 0 0 6px rgb(45 212 191 / 0%);
-  }
-}
-
-.titlebar__brand {
-  position: relative;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-}
-
-/* Měkká záře přímo za logem — zasadí ho do pozadí, ať nepůsobí „nalepené".
- * Dvě vrstvy: širší fialové halo + užší růžové jádro pod textem. */
-.titlebar__brand::before {
-  content: "";
-  position: absolute;
-  left: 50%;
-  top: 50%;
-  width: 130%;
-  height: 200%;
-  transform: translate(-50%, -50%);
-  background:
-    radial-gradient(
-      58% 64% at 50% 50%,
-      rgb(var(--accent-rgb), 0.3) 0%,
-      transparent 70%
-    ),
-    radial-gradient(
-      40% 50% at 50% 62%,
-      rgb(var(--accent-2-rgb), 0.22) 0%,
-      transparent 72%
-    );
-  filter: blur(8px);
-  pointer-events: none;
-  z-index: 0;
-  animation: brandGlow 7s ease-in-out infinite;
-}
 
 /* Obrázkové logo CHART MANAGER — držíme proporce, výška řídí. */
-.brand-logo {
-  position: relative;
-  z-index: 1;
-  height: 60px;
-  width: auto;
-  display: block;
-  user-select: none;
-  -webkit-user-drag: none;
-
-  /* Měkčí, difúznější stín laděný do akcentu — splyne se zářícím pozadím. */
-  filter: drop-shadow(0 2px 1px rgb(0 0 0 / 55%))
-    drop-shadow(0 6px 22px rgb(var(--accent-rgb), 0.4));
-  pointer-events: none;
-  animation: brandLogoFloat 7s ease-in-out infinite;
-}
-
-@keyframes brandGlow {
-  0%,
-  100% {
-    opacity: 0.85;
-    transform: translate(-50%, -50%) scale(1);
-  }
-
-  50% {
-    opacity: 1;
-    transform: translate(-50%, -50%) scale(1.06);
-  }
-}
-
-@keyframes brandLogoFloat {
-  0%,
-  100% {
-    transform: translateY(0);
-  }
-
-  50% {
-    transform: translateY(-2px);
-  }
-}
 
 /* Textový brand "CHART MANAGER" — plastický, gradient, lehký 3D dojem. */
 .brand {
@@ -357,100 +191,7 @@ textarea {
   filter: drop-shadow(0 2px 10px rgb(var(--accent-rgb), 0.18));
 }
 
-/* CH sedí přímo vedle ART MANAGER bez extra mezery, jen barevně vystupuje. */
-.brand__ch {
-  position: relative;
-  display: inline-flex;
-  align-items: baseline;
-  font-weight: 900;
-  font-size: inherit;
-  letter-spacing: inherit;
-
-  /* Více vrstvový stín — tmavá hloubka + růžové podsvícení = plastický 3D dojem. */
-  filter: drop-shadow(0 1px 0 rgb(0 0 0 / 55%))
-    drop-shadow(0 0 12px rgb(var(--accent-2-rgb), 0.5));
-  transition: filter 0.3s ease;
-}
-
-/* Gradient se musí nastavit přímo na transformovaná písmena —
- * inline-block s transform vytvoří vlastní formatting context a parent
- * background-clip:text se na něj nedědí.
- * Vícestupňový gradient (světlý vršek → fialová → růžová) = plastický metallic look. */
-.brand__ch-c,
-.brand__ch-h {
-  display: inline-block;
-  background: linear-gradient(
-    180deg,
-    #fff 0%,
-    #d4b5ff 25%,
-    #a78bfa 55%,
-    #5b83ff 100%
-  );
-  background-clip: text;
-  -webkit-text-fill-color: transparent;
-  color: transparent;
-  transition: transform 0.4s cubic-bezier(0.34, 1.56, 0.64, 1);
-}
-
-.brand:hover .brand__ch {
-  filter: drop-shadow(0 0 14px rgb(var(--accent-2-rgb), 0.55))
-    drop-shadow(0 1px 0 rgb(0 0 0 / 45%));
-}
-
-.brand:hover .brand__ch-c {
-  transform: translateY(-2px) rotate(-6deg);
-}
-
-.brand:hover .brand__ch-h {
-  transform: translateY(-2px) rotate(6deg);
-}
-
 /* Mikropopisek "Clone Hero" pod CH (zobrazí se až na hover). */
-.brand__ch-sub {
-  position: absolute;
-  left: 50%;
-  bottom: -11px;
-  transform: translateX(-50%);
-  font-size: 7.5px;
-  font-weight: 700;
-  letter-spacing: 1.4px;
-  text-transform: uppercase;
-  color: rgb(192 198 218 / 65%);
-  -webkit-text-fill-color: rgb(192 198 218 / 65%);
-  background: none;
-  filter: none;
-  text-shadow: none;
-  opacity: 0;
-  transition:
-    opacity 0.25s ease,
-    bottom 0.25s ease;
-  pointer-events: none;
-  white-space: nowrap;
-}
-
-.brand:hover .brand__ch-sub {
-  opacity: 1;
-  bottom: -9px;
-}
-
-.brand__rest {
-  color: #eef1f8;
-  letter-spacing: inherit;
-
-  /* Plastický metallic gradient — světlý vršek dolů k tmavšímu = 3D dojem. */
-  background: linear-gradient(
-    180deg,
-    #fff 0%,
-    #e6e8f5 35%,
-    #c0c5e0 70%,
-    #8b94ab 100%
-  );
-  background-clip: text;
-  -webkit-text-fill-color: transparent;
-
-  /* Jemné podsvícení pod textem, ať se "vznáší" nad pozadím. */
-  filter: drop-shadow(0 1px 0 rgb(0 0 0 / 50%));
-}
 
 .titlebar__actions {
   -webkit-app-region: no-drag;
@@ -549,29 +290,6 @@ textarea {
 
 .titlebar__library:active {
   transform: translateY(1px);
-}
-
-.titlebar__version {
-  align-self: center;
-  border: 1px solid var(--border-strong);
-  background: rgb(255 255 255 / 3%);
-  color: var(--text-dim);
-  font-family: var(--font-mono);
-  font-size: 11px;
-  letter-spacing: 0.04em;
-  padding: 5px 9px;
-  border-radius: 999px;
-  cursor: pointer;
-  transition:
-    color 0.15s,
-    border-color 0.15s,
-    background 0.15s;
-}
-
-.titlebar__version:hover {
-  color: var(--text);
-  border-color: var(--accent);
-  background: rgb(var(--accent-rgb), 0.12);
 }
 
 /* ---------- What's new panel ---------- */
@@ -1019,12 +737,6 @@ textarea {
   border-bottom: 1px solid var(--border);
 }
 
-.searchbar--stacked {
-  flex-direction: column;
-  align-items: stretch;
-  gap: 10px;
-}
-
 .searchbar__row {
   display: flex;
   align-items: center;
@@ -1034,14 +746,6 @@ textarea {
 
 .searchbar__row--input {
   flex-wrap: nowrap;
-}
-
-.searchbar__sublabel {
-  font-size: 10.5px;
-  text-transform: uppercase;
-  letter-spacing: 0.7px;
-  color: var(--text-faint);
-  font-weight: 700;
 }
 
 /* ---------- Segmentový přepínač (Database / System) ---------- */
@@ -1057,61 +761,6 @@ textarea {
 }
 
 /* Klouzavá „pilulka" pod aktivním tlačítkem — plynule přejíždí. */
-.seg__pill {
-  position: absolute;
-  top: 4px;
-  bottom: 4px;
-  left: 0;
-  z-index: 0;
-  border-radius: 9px;
-  background: var(--accent-grad);
-  box-shadow:
-    0 4px 16px rgb(var(--accent-rgb), 0.42),
-    inset 0 0 0 1px rgb(255 255 255 / 16%);
-  transition:
-    transform 0.34s cubic-bezier(0.34, 1.4, 0.5, 1),
-    width 0.34s cubic-bezier(0.34, 1.4, 0.5, 1);
-  will-change: transform, width;
-}
-
-.seg--db .seg__pill {
-  /* Database přepínač má teal→violet akcent. */
-  background: linear-gradient(135deg, #2dd6c0 0%, #3f6bf0 100%);
-  box-shadow:
-    0 4px 16px rgb(45 214 192 / 40%),
-    inset 0 0 0 1px rgb(255 255 255 / 16%);
-}
-
-.seg__btn {
-  position: relative;
-  z-index: 1;
-  border: none;
-  background: transparent;
-  color: var(--text-dim);
-  padding: 8px 14px;
-  border-radius: 9px;
-  font-family: var(--font-display);
-  font-size: 12.5px;
-  font-weight: 600;
-  letter-spacing: 0.03em;
-  cursor: pointer;
-  white-space: nowrap;
-  transition:
-    color 0.2s ease,
-    transform 0.12s ease;
-}
-
-.seg__btn:hover:not(.seg__btn--active) {
-  color: var(--text);
-}
-
-.seg__btn:active:not(.seg__btn--active) {
-  transform: scale(0.94);
-}
-
-.seg__btn--active {
-  color: #fff;
-}
 
 .searchbar__input-wrap {
   flex: 1;
@@ -1569,9 +1218,6 @@ textarea {
 
 /* „Difficulty levels" nese DVA přepínače v jedné buňce → o kus širší basis, ať
    se „Expert only" nemačká (strop max-width dědí z .filterfield). */
-.filterfield--wide {
-  flex-basis: 200px;
-}
 
 .filterfield__label {
   font-size: 12px;
@@ -1650,24 +1296,6 @@ textarea {
 .reduc__opt:hover {
   color: var(--text);
   background: rgb(255 255 255 / 4%);
-}
-
-.reduc__opt--expert.is-on {
-  color: #ffcf6a;
-  border-color: rgb(255 180 84 / 60%);
-  background: rgb(255 180 84 / 14%);
-}
-
-.reduc__opt--full.is-on {
-  color: #5fe0c9;
-  border-color: rgb(45 214 192 / 50%);
-  background: rgb(45 214 192 / 13%);
-}
-
-.filterpanel__owned {
-  margin: 0;
-  font-size: 12.5px;
-  color: var(--text-faint);
 }
 
 /* Dlouhé seznamy (žánry, roky) scrollují uvnitř menu, ne přes celé okno. */
@@ -1789,41 +1417,6 @@ textarea {
   border-bottom: 1px solid var(--border);
 }
 
-.filterbar__label {
-  font-size: 12px;
-  color: var(--text-faint);
-  margin-right: 2px;
-}
-
-.fchip {
-  display: inline-flex;
-  align-items: center;
-  gap: 7px;
-  background: var(--panel);
-  border: 1px solid var(--border);
-  color: var(--text-dim);
-  padding: 7px 13px;
-  border-radius: 999px;
-  font-size: 12.5px;
-  font-weight: 600;
-  cursor: pointer;
-  transition: all 0.14s;
-}
-
-.fchip:hover {
-  background: var(--panel-hover);
-  color: var(--text);
-}
-
-.fchip--active {
-  background: rgb(var(--accent-rgb), 0.16);
-  box-shadow: var(--glow);
-}
-
-.fchip__icon {
-  font-size: 14px;
-}
-
 /* Velká kruhová tlačítka pro filtr nástrojů */
 .instbtns {
   display: inline-flex;
@@ -1894,23 +1487,6 @@ textarea {
   letter-spacing: 0.2px;
 }
 
-.filterbar__diff {
-  display: inline-flex;
-  align-items: center;
-  gap: 7px;
-  margin-left: 10px;
-  padding-left: 12px;
-  border-left: 1px solid var(--border);
-}
-
-.filterbar__diff--off {
-  opacity: 0.5;
-}
-
-.filterbar__dash {
-  color: var(--text-faint);
-}
-
 .diffpick {
   display: inline-flex;
   align-items: center;
@@ -1922,10 +1498,6 @@ textarea {
   text-transform: uppercase;
   letter-spacing: 0.6px;
   color: var(--text-faint);
-}
-
-.diffpick__cap--or {
-  margin-left: 10px;
 }
 
 .info {
@@ -2180,28 +1752,6 @@ textarea {
 .dropzone > span:first-child {
   flex-shrink: 0;
   color: var(--accent);
-}
-
-.dropzone__text {
-  display: flex;
-  flex-direction: column;
-  line-height: 1.25;
-  min-width: 0;
-}
-
-.dropzone__text strong {
-  font-size: 12.5px;
-  color: var(--text);
-  font-weight: 700;
-}
-
-.dropzone__text span {
-  font-size: 10.5px;
-  color: var(--text-faint);
-  letter-spacing: 0.4px;
-  white-space: nowrap;
-  overflow: hidden;
-  text-overflow: ellipsis;
 }
 
 /* Pole Artist + Title v drop modálu */
@@ -2509,21 +2059,6 @@ textarea {
   gap: 22px;
 }
 
-.ch-logo {
-  width: 460px;
-  height: auto;
-  max-width: 64%;
-
-  /* Sotva viditelný vodoznak — jen lehce naznačí značku v pozadí. */
-  opacity: 0.07;
-  filter: drop-shadow(0 8px 30px rgb(var(--accent-rgb), 0.25));
-  animation:
-    chLogoIn 0.6s cubic-bezier(0.16, 1, 0.3, 1) both,
-    chLogoFloat 7s ease-in-out 0.6s infinite;
-  user-select: none;
-  pointer-events: none;
-}
-
 .state__msg {
   font-size: 14px;
   color: var(--text-faint);
@@ -2537,67 +2072,6 @@ textarea {
   align-items: center;
   gap: 13px;
   z-index: 1; /* nad vodoznakem loga */
-}
-
-.discover__hint {
-  font-size: 12px;
-  color: var(--text-faint);
-  letter-spacing: 0.2px;
-}
-
-.discover__chips {
-  display: flex;
-  flex-wrap: wrap;
-  justify-content: center;
-  gap: 8px;
-  max-width: 620px;
-}
-
-.pickchip {
-  padding: 7px 14px;
-  border-radius: 999px;
-  border: 1px solid var(--border-strong);
-  background: var(--panel);
-  color: var(--text-dim);
-  font-size: 13px;
-  cursor: pointer;
-  transition:
-    background 0.14s ease,
-    border-color 0.14s ease,
-    color 0.14s ease,
-    transform 0.1s ease;
-}
-
-.pickchip:hover {
-  background: rgb(255 255 255 / 9%);
-  border-color: var(--accent);
-  color: var(--text);
-  transform: translateY(-1px);
-}
-
-@keyframes chLogoIn {
-  from {
-    opacity: 0;
-    transform: translateY(10px) scale(0.96);
-  }
-
-  to {
-    opacity: 0.07;
-    transform: translateY(0) scale(1);
-  }
-}
-
-@keyframes chLogoFloat {
-  0%,
-  100% {
-    transform: translateY(0);
-    opacity: 0.06;
-  }
-
-  50% {
-    transform: translateY(-6px);
-    opacity: 0.09;
-  }
 }
 
 /* ---------- Song row ---------- */
@@ -2834,22 +2308,6 @@ textarea {
   color: #c0c6da;
   border-color: rgb(192 198 218 / 30%);
   background: rgb(192 198 218 / 8%);
-}
-
-/* Chart má jen Expert (žádné reductions) — jantarové varování. */
-.badge--expert {
-  color: #ffcf6a;
-  border-color: rgb(255 180 84 / 50%);
-  background: rgb(255 180 84 / 12%);
-  font-weight: 700;
-}
-
-/* Chart má všechny obtížnosti E/M/H/X — decentní zelená. */
-.badge--alldiffs {
-  color: #5fe0c9;
-  border-color: rgb(45 214 192 / 35%);
-  background: rgb(45 214 192 / 8%);
-  letter-spacing: 0.3px;
 }
 
 /* Nápověda „už mám v knihovně". */
@@ -3186,52 +2644,6 @@ textarea {
   align-items: center;
   gap: 10px;
   min-width: 0;
-}
-
-.filterchip {
-  display: inline-flex;
-  align-items: center;
-  gap: 8px;
-  background: rgb(var(--accent-rgb), 0.16);
-  border: 1px solid rgb(var(--accent-rgb), 0.4);
-  color: var(--text);
-  padding: 5px 6px 5px 11px;
-  border-radius: 999px;
-  font-size: 12px;
-  white-space: nowrap;
-}
-
-.filterchip__x {
-  width: 18px;
-  height: 18px;
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  border: none;
-  border-radius: 50%;
-  background: rgb(255 255 255 / 10%);
-  color: var(--text);
-  cursor: pointer;
-  line-height: 1;
-}
-
-.filterchip__x:hover {
-  background: var(--accent-2);
-  color: #fff;
-}
-
-.pager__clear {
-  background: none;
-  border: none;
-  color: var(--text-dim);
-  cursor: pointer;
-  font-size: 12px;
-  text-decoration: underline;
-  text-underline-offset: 2px;
-}
-
-.pager__clear:hover {
-  color: var(--text);
 }
 
 .pager__pages {
@@ -3663,13 +3075,6 @@ textarea {
   animation: overlayIn 0.16s ease-out;
 }
 
-/* Library manager s otevřeným pod-modalem: schová se jen jeho BOX, ale ztmavené
-   pozadí (backdrop) zůstává na Library overlay — nikdy se nevypne, takže při
-   přepínání na Duplicates/Playlists nic neprobliká. */
-.modal-overlay--has-sub > .modal--library {
-  display: none;
-}
-
 /* Vnořený overlay pod-modalu = bez vlastního ztmavení/blur (to už dělá Library
    overlay pod ním), jinak by se ztmavení zdvojilo. Box pod-modalu se pořád
    normálně animuje (modalIn na .modal). */
@@ -3846,75 +3251,14 @@ textarea {
   margin: 4px 0 0;
 }
 
-.field__warn {
-  font-style: normal;
-  font-size: 11.5px;
-  color: var(--warn);
-  font-weight: 600;
-  margin-left: 6px;
-}
-
 .field__hint code {
   background: var(--panel);
   padding: 1px 5px;
   border-radius: 4px;
 }
 
-/* ---------- Settings: 2sloupcové rozložení bez scrollování ----------
-   Širší modal + mřížka sekcí, ať se vše vejde na výšku a přidávání dalšího
-   nastavení = přidat pole do sekce (nebo přidat sekci). */
-.modal--settings {
-  width: 880px;
-}
-
-.settings-cols {
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 18px;
-  align-items: start; /* sloupce nezávisle na výšce (levý může být delší) */
-}
-
-.settings-col {
-  display: flex;
-  flex-direction: column;
-  gap: 16px;
-  min-width: 0;
-}
-
 /* Sekce = jemný tónovaný panel s nadpisem (BEZ rámečku — uvnitř bývají další
    orámované prvky jako .field--disc, aby nevznikla „karta v kartě"). */
-.settings-group {
-  display: flex;
-  flex-direction: column;
-  gap: 13px;
-  padding: 13px 14px 15px;
-  border-radius: 12px;
-  background: rgb(255 255 255 / 3.5%);
-  min-width: 0;
-}
-
-.settings-group__title {
-  margin: 0;
-  font-size: 11px;
-  font-weight: 700;
-  letter-spacing: 0.12em;
-  text-transform: uppercase;
-  color: var(--text-faint);
-}
-
-.hk {
-  display: flex;
-  flex-direction: column;
-  gap: 5px;
-  flex: 1;
-  font-size: 11.5px;
-}
-
-.hk__label {
-  display: inline-flex;
-  align-items: center;
-  gap: 5px;
-}
 
 .hotkey-wrap {
   display: flex;
@@ -3976,21 +3320,6 @@ textarea {
   border: solid #fff;
   border-width: 0 2px 2px 0;
   transform: rotate(45deg);
-}
-
-/* Sub-řádek pod checkboxem (popis + dropdown) */
-.check__sub {
-  display: inline-flex;
-  align-items: center;
-  gap: 12px;
-  margin-top: 4px;
-  margin-left: 28px; /* zarovnat s textem za checkboxem */
-  align-self: flex-start;
-}
-
-.check__sub-label {
-  font-size: 12px;
-  color: var(--text-dim);
 }
 
 /* Dropdown pozice — širší než default 50px, ať se vejde "Bottom-right" */
@@ -4359,35 +3688,6 @@ textarea {
   padding: 8px 10px;
 }
 
-/* ---------- Library manager ---------- */
-.modal--library {
-  position: relative;
-  width: 760px;
-  max-width: 94%;
-  height: 76%;
-  display: flex;
-  flex-direction: column;
-}
-
-/* Cesta (breadcrumbs) na vlastním řádku nad nástroji — dlouhá cesta tak nikdy
-   netlačí do tlačítek a layout nepřeskakuje. Přeteče → vodorovný scroll řádku. */
-.lib__crumbsrow {
-  display: flex;
-  align-items: center;
-  gap: 8px;
-  padding: 12px 18px 0;
-  min-width: 0;
-}
-
-.lib__toolbar {
-  display: flex;
-  align-items: center;
-  gap: 8px;
-  padding: 12px 18px;
-  border-bottom: 1px solid var(--border);
-  flex-wrap: wrap;
-}
-
 /* Ikonová tlačítka (Up, Explorer, Refresh) — čtvercová, bez textu. */
 .lib__btn--icon {
   padding: 7px 9px;
@@ -4487,11 +3787,6 @@ textarea {
   border-color: rgb(var(--accent-rgb), 0.5);
 }
 
-.lib__btn--danger:hover:not(:disabled) {
-  border-color: var(--warn);
-  color: var(--warn);
-}
-
 .lib__crumbs {
   display: flex;
   align-items: center;
@@ -4543,50 +3838,11 @@ textarea {
   font-size: 12.5px;
 }
 
-.lib__list {
-  flex: 1;
-  overflow-y: auto;
-  padding: 10px 14px;
-  display: flex;
-  flex-direction: column;
-  gap: 3px;
-}
-
 .lib__empty {
   color: var(--text-faint);
   font-size: 13px;
   text-align: center;
   padding: 30px;
-}
-
-.lib__item {
-  display: flex;
-  align-items: center;
-  gap: 11px;
-  background: none;
-  border: 1px solid transparent;
-  color: var(--text);
-  padding: 10px 12px;
-  border-radius: 10px;
-  cursor: pointer;
-  text-align: left;
-  font-size: 13.5px;
-}
-
-.lib__item:hover {
-  background: var(--panel);
-}
-
-.lib__item--sel {
-  background: rgb(var(--accent-rgb), 0.16);
-  border-color: rgb(var(--accent-rgb), 0.5);
-}
-
-.lib__name {
-  flex: 1;
-  white-space: nowrap;
-  overflow: hidden;
-  text-overflow: ellipsis;
 }
 
 .lib__tag {
@@ -4638,10 +3894,6 @@ textarea {
   font-size: 11px;
   color: var(--text-faint);
   white-space: nowrap;
-}
-
-.lib__item--cut {
-  opacity: 0.5;
 }
 
 /* Context menu */
@@ -4851,177 +4103,6 @@ textarea {
 .pldlg__count {
   color: var(--text-faint);
   font-size: 12px;
-}
-
-/* ---------- Duplicates modal ---------- */
-.modal--dup {
-  width: 640px;
-  max-width: 92vw;
-  max-height: 82vh;
-  display: flex;
-  flex-direction: column;
-}
-
-.dup__body {
-  overflow-y: auto;
-}
-
-.dup__group {
-  border: 1px solid var(--border);
-  border-radius: 10px;
-  padding: 8px 11px;
-  margin: 8px 0;
-  background: var(--panel);
-}
-
-.dup__grouphead {
-  display: flex;
-  align-items: baseline;
-  justify-content: space-between;
-  gap: 10px;
-  margin-bottom: 3px;
-}
-
-.dup__song {
-  font-size: 13.5px;
-  font-weight: 600;
-  color: var(--text);
-}
-
-.dup__count {
-  flex-shrink: 0;
-  font-size: 11.5px;
-  color: var(--text-faint);
-}
-
-.dup__row {
-  display: flex;
-  align-items: center;
-  gap: 9px;
-  padding: 5px 3px;
-  font-size: 13px;
-  color: var(--text-dim);
-  cursor: pointer;
-}
-
-.dup__row:hover {
-  color: var(--text);
-}
-
-/* Jedna kopie = řádek + (volitelně) rozbalený detail pod ním. */
-.dup__copy {
-  border-radius: 8px;
-}
-
-.dup__openbtn {
-  flex-shrink: 0;
-  width: 26px;
-  height: 26px;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  border: 1px solid var(--border-strong);
-  border-radius: 7px;
-  background: rgb(255 255 255 / 3%);
-  color: var(--text-faint);
-  cursor: pointer;
-  transition:
-    color 0.15s,
-    border-color 0.15s,
-    background 0.15s;
-}
-
-.dup__openbtn:hover {
-  color: var(--text);
-  border-color: var(--accent);
-}
-
-.dup__openbtn--on {
-  color: var(--accent);
-  border-color: var(--accent);
-  background: rgb(var(--accent-rgb), 0.1);
-}
-
-.dup__detail {
-  display: flex;
-  gap: 12px;
-  margin: 2px 0 8px 30px;
-  padding: 10px 12px;
-  border-radius: 9px;
-  background: var(--panel);
-  border: 1px solid var(--border-strong);
-}
-
-.dup__detail--loading {
-  color: var(--text-faint);
-  font-size: 12px;
-}
-
-/* Stejný princip jako `.songdetail__artwrap` — nosič pro přehrávací tlačítko. */
-.dup__detailartwrap {
-  position: relative;
-  width: 64px;
-  height: 64px;
-  flex-shrink: 0;
-  border-radius: 6px;
-  overflow: hidden;
-}
-
-.dup__detailart {
-  width: 64px;
-  height: 64px;
-  flex-shrink: 0;
-  border-radius: 6px;
-  object-fit: cover;
-}
-
-.dup__detailart--none {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  background: var(--panel);
-  color: var(--text-faint);
-}
-
-.dup__detailmeta {
-  display: flex;
-  flex-direction: column;
-  gap: 4px;
-  min-width: 0;
-}
-
-.dup__detailsub {
-  font-size: 12px;
-  color: var(--text-dim);
-}
-
-.dup__reveal {
-  align-self: flex-start;
-  display: inline-flex;
-  align-items: center;
-  gap: 5px;
-  margin-top: 2px;
-}
-
-/* Levá část řádku: název složky + odznaky extras pod ním. */
-.dup__rowmain {
-  flex: 1;
-  min-width: 0;
-  display: flex;
-  flex-direction: column;
-  gap: 3px;
-}
-
-.dup__folder {
-  overflow: hidden;
-  text-overflow: ellipsis;
-  white-space: nowrap;
-}
-
-.dup__extras {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 5px;
 }
 
 /* ---------- Logo v titlebaru = vstup do About ---------- */
@@ -5458,502 +4539,15 @@ textarea {
   }
 }
 
-/* ---------- Duplicity: úvodní volba rozsahu (před prvním scanem) ---------- */
-.dup__start {
-  display: flex;
-  flex-direction: column;
-  gap: 12px;
-  padding: 6px 0;
-}
-
-.dup__starthint {
-  margin: 0;
-  font-size: 12.5px;
-  color: var(--text-dim);
-}
-
-.dup__startopts {
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 10px;
-}
-
-.dup__startopt {
-  display: flex;
-  align-items: center;
-  gap: 11px;
-  text-align: left;
-  padding: 13px;
-  border-radius: 10px;
-  border: 1px solid var(--tline);
-  background: rgb(0 0 0 / 20%);
-  color: var(--text-dim);
-  cursor: pointer;
-  min-width: 0;
-  transition:
-    background 0.14s ease,
-    border-color 0.14s ease,
-    transform 0.14s ease;
-}
-
-.dup__startopt:hover:not(:disabled) {
-  background: var(--panel-hover);
-  border-color: rgb(148 170 220 / 35%);
-  color: var(--text);
-  transform: translateY(-1px);
-}
-
-.dup__startopt:disabled {
-  opacity: 0.45;
-  cursor: default;
-}
-
-.dup__startopttext {
-  display: flex;
-  flex-direction: column;
-  gap: 3px;
-  min-width: 0;
-}
-
-.dup__startopttitle {
-  font-size: 12.5px;
-  font-weight: 600;
-  color: var(--text);
-}
-
-.dup__startoptsub {
-  font-size: 11px;
-  line-height: 1.45;
-  color: var(--text-faint);
-}
-
 /* Picker na úvodní obrazovce sedí uvnitř těla (ne pod hlavičkou) → bez bočních
    marginů, ty už dává modal__body. */
-.dup__picker--start {
-  margin: 0;
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .dup__startopt:hover:not(:disabled) {
-    transform: none;
-  }
-}
-
-/* ---------- Duplicity: rozsah hledání (které složky projet) ---------- */
-.dup__scope {
-  display: flex;
-  align-items: center;
-  gap: 8px;
-
-  /* Odsazení shora i zdola: tlačítko dřív lepilo na hlavičku a rovnou pod ním
-     začínal odscrollovaný obsah, takže působilo vraženě do kraje. */
-  padding: 15px 22px 13px;
-  flex: none;
-}
-
-.dup__scopebtn {
-  display: inline-flex;
-  align-items: center;
-  gap: 7px;
-  font-size: 11.5px;
-  padding: 5px 10px;
-  border-radius: 8px;
-  border: 1px solid var(--tline);
-  background: rgb(255 255 255 / 3%);
-  color: var(--text-dim);
-  cursor: pointer;
-  transition:
-    background 0.14s ease,
-    color 0.14s ease,
-    border-color 0.14s ease;
-}
-
-.dup__scopebtn:hover:not(:disabled) {
-  background: var(--panel-hover);
-  color: var(--text);
-}
-
-/* Zúžený rozsah = akcent. Musí být na první pohled jasné, že se NEprohledává
-   všechno — jinak by „nic nenalezeno" svádělo k mylnému závěru. */
-.dup__scopebtn--on {
-  border-color: rgb(122 162 247 / 45%);
-  color: var(--text);
-}
-
-.dup__scopebtn:disabled {
-  opacity: 0.5;
-  cursor: default;
-}
-
-.dup__scopecaret {
-  opacity: 0.7;
-}
-
-.dup__scopeclear {
-  font-size: 11px;
-  background: none;
-  border: none;
-  color: var(--text-faint);
-  cursor: pointer;
-  text-decoration: underline;
-  text-underline-offset: 2px;
-}
-
-.dup__scopeclear:hover:not(:disabled) {
-  color: var(--text);
-}
-
-.dup__picker {
-  margin: 8px 22px 0;
-  padding: 10px 12px;
-  border: 1px solid var(--tline);
-  border-radius: 10px;
-  background: rgb(0 0 0 / 22%);
-  flex: none;
-}
-
-.dup__pickerhint {
-  margin: 0 0 8px;
-}
-
-/* Vlastní scroll — knihovna může mít desítky složek, ale picker nesmí vytlačit
-   samotný seznam duplicit. */
-.dup__pickerlist {
-  display: flex;
-  flex-direction: column;
-  gap: 1px;
-  max-height: 190px;
-  overflow-y: auto;
-}
-
-.dup__pickitem {
-  display: flex;
-  align-items: center;
-  gap: 8px;
-  padding: 5px 6px;
-  border-radius: 7px;
-  font-size: 12px;
-  color: var(--text-dim);
-  cursor: pointer;
-  min-width: 0;
-}
-
-.dup__pickitem:hover {
-  background: rgb(255 255 255 / 4.5%);
-  color: var(--text);
-}
-
-.dup__pickname {
-  overflow: hidden;
-  text-overflow: ellipsis;
-  white-space: nowrap;
-  min-width: 0;
-}
-
-.dup__pickerfoot {
-  display: flex;
-  justify-content: flex-end;
-  gap: 8px;
-  margin-top: 10px;
-}
-
-/* Kde kopie leží. Vizuálně příbuzné s extras odznaky (stejná velikost/tvar), ale
-   BEZ uppercase a s ikonou složky — je to cesta, ne štítek vlastnosti, a uppercase
-   by rozbil čitelnost názvů složek. Klidně se zalomí, cesty bývají dlouhé. */
-.dup__where {
-  display: inline-flex;
-  align-items: center;
-  gap: 4px;
-  font-family: var(--font-mono);
-  font-size: 9.5px;
-  padding: 1px 6px;
-  border-radius: 5px;
-
-  /* Žlutá „složková" — stejný vzor jako .dup__extra--stems/video (text + rámeček
-     + průsvitné pozadí v jednom odstínu). Bere se drums barva, se kterou už appka
-     jinde pracuje, ať to není nová magic hodnota v paletě. */
-  color: var(--g-drums);
-  border-color: rgb(245 197 24 / 40%);
-  background: rgb(245 197 24 / 8%);
-
-  /* Šířka podle obsahu jako u ostatních pills — `flex: none` brání tomu, aby ho
-     flex kontejner roztáhl. Strop jen jako pojistka proti absurdně dlouhé cestě;
-     běžný název složky se do něj vejde celý. */
-  flex: none;
-  max-width: 240px;
-  overflow: hidden;
-  text-overflow: ellipsis;
-  white-space: nowrap;
-}
-
-/* Kořen Songs = ztlumeně: „nikde v podsložce" je normál, nemá to tahat oko. */
-.dup__where--root {
-  color: var(--text-faint);
-  opacity: 0.75;
-}
-
-.dup__extra {
-  font-family: var(--font-mono);
-  font-size: 9.5px;
-  letter-spacing: 0.04em;
-  text-transform: uppercase;
-  padding: 1px 6px;
-  border-radius: 5px;
-  border: 1px solid var(--border-strong);
-  background: rgb(255 255 255 / 3%);
-  color: var(--text-faint);
-  white-space: nowrap;
-}
 
 /* Nejužitečnější signály zvýrazněné barvou. */
-
-/* Barevné varianty jednotně: text + rámeček + průsvitné pozadí ve STEJNÉM
-   odstínu. Barvy jdou z palety `--g-*` (nástrojů) — nezavádí to nové magic
-   hodnoty a systém pak drží pohromadě. */
-.dup__extra--stems {
-  color: var(--accent-tri);
-  border-color: rgb(45 214 192 / 40%);
-  background: rgb(45 214 192 / 8%);
-}
-
-.dup__extra--video {
-  color: #b98bff;
-  border-color: rgb(185 139 255 / 40%);
-  background: rgb(185 139 255 / 8%);
-}
-
-/* Background image → bass modrá (var(--g-bass) = #4a90e2). Atmosférická, sedne
-   k „pozadí". */
-.dup__extra--background {
-  color: var(--g-bass);
-  border-color: rgb(74 144 226 / 40%);
-  background: rgb(74 144 226 / 8%);
-}
-
-/* Highway → keys magenta (#d23bd2). Sytější než pastelová fialová u Video,
-   takže se dva „fialové" pills nesplynou. */
-.dup__extra--highway {
-  color: var(--g-keys);
-  border-color: rgb(210 59 210 / 40%);
-  background: rgb(210 59 210 / 8%);
-}
-
-/* Album art → guitar červená (#ff5b5b). Nejvýraznější barva pro nejvíc
-   „estetický" prvek řádku. */
-.dup__extra--albumArt {
-  color: var(--g-guitar);
-  border-color: rgb(255 91 91 / 40%);
-  background: rgb(255 91 91 / 8%);
-}
-
-.dup__charter {
-  flex-shrink: 0;
-  font-size: 11.5px;
-  color: var(--text-faint);
-
-  /* Pojistka: extrémně dlouhý charter nesmí vytlačit název složky z řádku. */
-  max-width: 45%;
-  overflow: hidden;
-  text-overflow: ellipsis;
-  white-space: nowrap;
-}
-
-.dup__foot {
-  display: flex;
-  align-items: center;
-  gap: 12px;
-}
-
-.dup__selinfo {
-  font-size: 12.5px;
-  color: var(--text-faint);
-}
 
 /* Deep scan: nenápadný dovětek u počtu shod („filtered from X, scanning…"). */
 .resultsbar__scan {
   color: var(--text-faint);
   font-weight: 400;
-}
-
-/* Potvrzení úspěšné akce (přesun/smazání) — vždy viditelné nad patičkou, mimo scroll. */
-.dup__notice {
-  margin: 10px 18px 0;
-  padding: 9px 12px;
-  border-radius: 9px;
-  background: rgb(64 210 140 / 10%);
-  border: 1px solid rgb(64 210 140 / 40%);
-  color: #40d28c;
-  font-size: 12.5px;
-}
-
-/* ---------- Playlist manager ---------- */
-.modal--plm {
-  width: 760px;
-  max-width: 94vw;
-  height: 74vh;
-  display: flex;
-  flex-direction: column;
-}
-
-.plm__body {
-  flex: 1;
-  display: grid;
-  grid-template-columns: 270px 1fr;
-  gap: 12px;
-  padding: 14px 18px;
-  min-height: 0;
-}
-
-.plm__lists,
-.plm__songs {
-  border: 1px solid var(--border);
-  border-radius: var(--r-lg);
-  background: var(--panel);
-  overflow-y: auto;
-  min-height: 0;
-}
-
-.plm__pad {
-  padding: 16px;
-}
-
-.plm__list {
-  display: flex;
-  align-items: center;
-  gap: 8px;
-  padding: 9px 11px;
-  cursor: pointer;
-  border-bottom: 1px solid var(--border);
-}
-
-.plm__list:hover {
-  background: var(--panel);
-}
-
-.plm__list--sel {
-  background: rgb(var(--accent-rgb), 0.14);
-}
-
-.plm__listname {
-  flex: 1;
-  font-size: 13.5px;
-  color: var(--text);
-  overflow: hidden;
-  text-overflow: ellipsis;
-  white-space: nowrap;
-}
-
-.plm__renameinput {
-  flex: 1;
-  min-width: 0;
-  background: var(--panel);
-  border: 1px solid var(--accent);
-  border-radius: var(--r-sm);
-  color: var(--text);
-  padding: 4px 7px;
-  font-size: 13px;
-  outline: none;
-}
-
-.plm__listcount {
-  font-size: 12px;
-  color: var(--text-faint);
-}
-
-.plm__iconbtn {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  width: 26px;
-  height: 26px;
-  border-radius: var(--r-sm);
-  border: none;
-  background: transparent;
-  color: var(--text-faint);
-  cursor: pointer;
-}
-
-.plm__iconbtn:hover {
-  background: rgb(255 255 255 / 8%);
-  color: var(--text);
-}
-
-.plm__iconbtn--danger:hover {
-  color: var(--warn);
-}
-
-.plm__songs {
-  display: flex;
-  flex-direction: column;
-}
-
-.plm__songlist {
-  flex: 1;
-  overflow-y: auto;
-  padding: 4px;
-}
-
-.plm__song {
-  display: flex;
-  align-items: center;
-  gap: 10px;
-  padding: 7px 9px;
-  border-radius: var(--r-sm);
-  cursor: pointer;
-}
-
-.plm__song:hover {
-  background: var(--panel);
-}
-
-.plm__songtext {
-  display: flex;
-  flex-direction: column;
-  gap: 1px;
-  overflow: hidden;
-}
-
-.plm__songtitle {
-  font-size: 13px;
-  color: var(--text);
-  overflow: hidden;
-  text-overflow: ellipsis;
-  white-space: nowrap;
-}
-
-.plm__songtitle--missing {
-  color: var(--text-faint);
-  font-style: italic;
-}
-
-.plm__songartist {
-  font-size: 11.5px;
-  color: var(--text-faint);
-}
-
-.plm__song--missing {
-  opacity: 0.7;
-}
-
-.plm__songfoot {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 12px;
-  padding: 10px 12px;
-  border-top: 1px solid var(--border);
-}
-
-.plm__footactions {
-  display: flex;
-  align-items: center;
-  gap: 10px;
-}
-
-.plm__footactions .btn-primary {
-  display: inline-flex;
-  align-items: center;
-  gap: 7px;
 }
 
 /* ---------- Scrollbars ---------- */
@@ -5988,143 +4582,6 @@ textarea {
     animation-iteration-count: 1 !important;
     transition-duration: 0.001ms !important;
   }
-}
-
-/* ---------- Library manager: bohaté řádky ---------- */
-.lib__item--rich {
-  align-items: center;
-  padding: 8px 12px;
-}
-
-.lib__meta {
-  flex: 1;
-  min-width: 0;
-  display: flex;
-  flex-direction: column;
-  gap: 1px;
-}
-
-.lib__title {
-  white-space: nowrap;
-  overflow: hidden;
-  text-overflow: ellipsis;
-  color: var(--text);
-}
-
-.lib__subline {
-  font-size: 11.5px;
-  color: var(--text-faint);
-  white-space: nowrap;
-  overflow: hidden;
-  text-overflow: ellipsis;
-}
-
-.libdiff {
-  display: flex;
-  align-items: center;
-  gap: 10px;
-  flex-shrink: 0;
-}
-
-.libdiff--none {
-  color: var(--text-faint);
-  font-size: 13px;
-}
-
-.libdiff__inst {
-  display: flex;
-  align-items: center;
-  gap: 4px;
-}
-
-.libdiff__dots {
-  display: inline-flex;
-  gap: 2px;
-}
-
-.libdiff__dot {
-  width: 4px;
-  height: 4px;
-  border-radius: 50%;
-  background: rgb(255 255 255 / 14%);
-}
-
-/* ---------- Library manager: detail otevřené písně ---------- */
-.songdetail {
-  display: flex;
-  align-items: flex-start;
-  gap: 14px;
-  margin: 0 18px 10px;
-  padding: 14px;
-  border: 1px solid var(--border-strong);
-  border-radius: 12px;
-  background: rgb(255 255 255 / 3%);
-}
-
-/* Obal alba nese přehrávací tlačítko (`.song__preview` je position:absolute,
-   takže potřebuje relativní rodiče o přesné velikosti obrázku). */
-.songdetail__artwrap {
-  position: relative;
-  width: 84px;
-  height: 84px;
-  flex-shrink: 0;
-  border-radius: 9px;
-  overflow: hidden;
-}
-
-.songdetail__art {
-  width: 84px;
-  height: 84px;
-  border-radius: 9px;
-  object-fit: cover;
-  flex-shrink: 0;
-  background: var(--panel);
-}
-
-.songdetail__art--none {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  color: var(--text-faint);
-  border: 1px solid var(--border);
-}
-
-.songdetail__meta {
-  flex: 1;
-  min-width: 0;
-  display: flex;
-  flex-direction: column;
-  gap: 2px;
-}
-
-.songdetail__title {
-  font-family: var(--font-display);
-  font-size: 17px;
-  font-weight: 700;
-  color: var(--text);
-  line-height: 1.15;
-}
-
-.songdetail__artist {
-  font-size: 13.5px;
-  color: var(--text-dim);
-}
-
-.songdetail__sub {
-  font-size: 12px;
-  color: var(--text-faint);
-}
-
-.songdetail__sub:empty {
-  display: none;
-}
-
-.songdetail__diffs {
-  margin-top: 9px;
-}
-
-.songdetail__edit {
-  flex-shrink: 0;
 }
 
 /* ============================================================
@@ -6368,8 +4825,7 @@ textarea {
 }
 
 .titlebar::before,
-.titlebar::after,
-.titlebar__brand::before {
+.titlebar::after {
   display: none;
 }
 
@@ -6404,14 +4860,6 @@ textarea {
 .brand-dot {
   color: #f3f3f6;
   font-weight: 800;
-}
-
-.titlebar__spacer {
-  flex: 1;
-  align-self: stretch;
-  -webkit-app-region: drag;
-
-  --app-region: drag;
 }
 
 /* Rotující tipy vpravo v liště. Žárovka je pevná kotva u pravého okraje, text je
@@ -6746,48 +5194,6 @@ textarea {
   margin: 0;
 }
 
-.tablehead {
-  position: sticky;
-  top: 0;
-  z-index: 2;
-  display: grid;
-  grid-template-columns: 22px 64px minmax(150px, 1fr) 340px 148px 30px;
-  gap: 14px;
-  align-items: stretch;
-  padding: 0 14px;
-  background: #141d33;
-  border-bottom: 1px solid var(--border);
-  font-size: 11px;
-  font-weight: 700;
-  letter-spacing: 0.14em;
-  text-transform: uppercase;
-  color: var(--text-faint);
-}
-
-.tablehead > span {
-  display: flex;
-  align-items: center;
-  min-height: 44px;
-}
-
-.tablehead__song {
-  grid-column: 2 / 4;
-}
-
-.tablehead__instruments {
-  grid-column: 4;
-  justify-content: flex-start;
-  padding-left: 6px;
-}
-
-/* Jediná svislá čára = levý border sloupce ACTIONS (hlavička i řádky ve stejné
- * mřížce → drží se přesně a vizuálně splynou v jednu svislici). */
-.tablehead__actions {
-  grid-column: 5 / 7;
-  padding-left: 16px;
-  border-left: 1px solid var(--border);
-}
-
 /* Řádky uvnitř tabulky: bez vlastního rámečku, oddělené jen spodní linkou. */
 .results--table .song {
   grid-template-columns: 22px 64px minmax(150px, 1fr) 340px 148px 30px;
@@ -7104,31 +5510,9 @@ textarea {
   line-height: 1;
 }
 
-.titlebar__version {
-  align-self: flex-end;
-  padding: 0 0 3px; /* sedí těsně u spodní hrany titulku, jako v mockupu */
-  line-height: 1;
-  transform: none;
-}
-
 .titlebar {
   min-height: 74px;
   padding: 14px 24px 6px;
-}
-
-.titlebar__version {
-  border: none;
-  background: none;
-  padding: 2px 4px;
-  font-family: var(--font-mono);
-  font-size: 13px;
-  color: var(--text-dim);
-}
-
-.titlebar__version:hover {
-  color: var(--text);
-  background: none;
-  border: none;
 }
 
 .titlebar__library {
@@ -7208,11 +5592,6 @@ textarea {
 }
 
 /* Spodní lišta: modrý filter chip + hranatější stránkovací tlačítka. */
-.filterchip {
-  background: rgb(var(--accent-rgb), 0.2);
-  border-color: rgb(var(--accent-rgb), 0.45);
-  color: #cdd9ff;
-}
 
 .pgnum,
 .pgbtn {
@@ -7317,11 +5696,6 @@ textarea {
   border-color: transparent;
 }
 
-.tablehead {
-  background: var(--box);
-  border-bottom-color: var(--divider);
-}
-
 /* Tabulka ZŮSTÁVÁ (jen s gradientovým podkladem): orámovaný kontejner,
    #131e38 hlavička, čitelné oddělovače. Gradient jen zjemnil pozadí, ne rušil
    tabulku. Hlavička NENÍ sticky (to způsobovalo „řádek nad hlavičkou"). */
@@ -7332,16 +5706,10 @@ textarea {
   overflow: hidden;
 }
 
-.tablehead {
-  position: static;
-  border-bottom-color: var(--tline);
-}
-
 .results--table .song {
   border-bottom-color: var(--tline);
 }
 
-.tablehead__actions,
 .song__action {
   border-left-color: var(--tline);
 }
@@ -7561,10 +5929,6 @@ textarea {
   padding-left: 2px;
 }
 
-.side-update__result--available {
-  color: #9ab4ff;
-}
-
 .side-update__result--uptodate {
   color: var(--ok);
 }
@@ -7597,10 +5961,6 @@ textarea {
 
 .batchbar__clear {
   border-radius: var(--r-sm);
-}
-
-.filterchip {
-  border-radius: var(--r-md);
 }
 
 /* Launch tlačítka — každé svůj gradient (dle náhledu):
@@ -7683,7 +6043,6 @@ textarea {
 }
 
 /* Sekundární / ikonová / stránkovací: plochý tmavý podklad, jemný border. */
-.pillbtn,
 .btn-secondary,
 .titlebar__btn,
 .pgbtn,
@@ -7694,7 +6053,6 @@ textarea {
   transform: none !important;
 }
 
-.pillbtn:hover,
 .btn-secondary:hover,
 .titlebar__btn:hover,
 .pgbtn:hover:not(:disabled),
@@ -8144,8 +6502,7 @@ textarea {
 .titlebar__library:focus-visible,
 .dl-btn:focus-visible,
 .searchbar__go:focus-visible,
-.instbtn:focus-visible,
-.artist-chip:focus-visible {
+.instbtn:focus-visible {
   outline: 2px solid var(--accent-2);
   outline-offset: 2px;
 }
@@ -8192,8 +6549,6 @@ textarea {
    hledání sedí totéž tlačítko i na obalu v Library manageru a u duplicit —
    tam je nosičem `*__artwrap` (řádek `.song` tam není). */
 .song:hover .song__preview,
-.songdetail__artwrap:hover .song__preview,
-.dup__detailartwrap:hover .song__preview,
 .song__preview:focus-visible,
 .song__preview--active,
 .song__preview--loading,
@@ -8432,67 +6787,13 @@ textarea {
 
 /* Modré textové tinty → světle šedá. */
 [data-theme="graphite"] .badge--native,
-[data-theme="graphite"] .chk--selectall .chk__label,
-[data-theme="graphite"] .filterchip,
-[data-theme="graphite"] .side-update__result--available {
+[data-theme="graphite"] .chk--selectall .chk__label {
   color: #cfcfd6;
 }
 
 /* Titulek „Manager" v grafitu neutrálně šedý (ne modrošedý). */
 [data-theme="graphite"] .brand-w2 {
   color: #9a9aa1;
-}
-
-/* ── Přepínač motivu v Nastavení (funguje v obou motivech) ── */
-.theme-picker {
-  display: flex;
-  gap: 10px;
-}
-
-.theme-opt {
-  flex: 1;
-  display: flex;
-  align-items: center;
-  gap: 10px;
-  padding: 10px 12px;
-  border-radius: var(--r-md);
-  border: 1px solid var(--border);
-  background: rgb(255 255 255 / 3%);
-  color: var(--text-dim);
-  font-size: 13px;
-  font-weight: 600;
-  cursor: pointer;
-  transition:
-    border-color 0.15s,
-    background 0.15s,
-    color 0.15s;
-}
-
-.theme-opt:hover {
-  background: rgb(255 255 255 / 6%);
-  color: var(--text);
-}
-
-.theme-opt--on {
-  color: var(--text);
-  border-color: rgb(var(--accent-rgb), 0.55);
-  background: rgb(var(--accent-rgb), 0.12);
-}
-
-.theme-swatch {
-  width: 34px;
-  height: 22px;
-  border-radius: 6px;
-  flex-shrink: 0;
-  border: 1px solid rgb(255 255 255 / 10%);
-}
-
-.theme-swatch--navy {
-  background: linear-gradient(135deg, #3d5ed6 0%, #0b142b 70%);
-}
-
-.theme-swatch--graphite {
-  background: linear-gradient(135deg, #2a2b30 0%, #0c0c0e 70%);
 }
 
 /* Sekundární tlačítko „Open store / Get on MEGA" drží outline i v grafitu
@@ -8532,11 +6833,6 @@ textarea {
   border-color: var(--on-pill);
 }
 
-/* Filter-chip „×" na hover má světlé pozadí (--accent-2) → tmavý křížek. */
-[data-theme="graphite"] .filterchip__x:hover {
-  color: var(--on-pill);
-}
-
 /* Tlačítko v update kartě → světlá pilulka (jako ostatní primární). „Ready"
    stav zůstává zelený (status). */
 [data-theme="graphite"] .side-update-card__btn {
@@ -8571,8 +6867,7 @@ textarea {
 [data-theme="graphite"] .pgbtn,
 [data-theme="graphite"] .pgnum:not(.pgnum--active),
 [data-theme="graphite"] .dd__btn,
-[data-theme="graphite"] .side-update,
-[data-theme="graphite"] .theme-opt {
+[data-theme="graphite"] .side-update {
   background: var(--pill) !important;
   box-shadow:
     inset 0 1px 0 rgb(255 255 255 / 7%),
@@ -8586,8 +6881,7 @@ textarea {
 [data-theme="graphite"] .pgbtn:hover:not(:disabled),
 [data-theme="graphite"] .pgnum:hover:not(.pgnum--active),
 [data-theme="graphite"] .dd__btn:hover:not(:disabled),
-[data-theme="graphite"] .side-update:hover:not(:disabled),
-[data-theme="graphite"] .theme-opt:hover {
+[data-theme="graphite"] .side-update:hover:not(:disabled) {
   background: var(--pill-hi) !important;
 }
 
@@ -8750,7 +7044,6 @@ textarea {
 /* Jemně „vyryté" popisky (deboss) + nadpisy modalů. */
 [data-theme="graphite"] .side-label,
 [data-theme="graphite"] .fgroup__label,
-[data-theme="graphite"] .filterbar__label,
 [data-theme="graphite"] .modal__head h2 {
   text-shadow: 0 1px 1px rgb(0 0 0 / 50%);
 }
@@ -8764,12 +7057,6 @@ textarea {
 
 [data-theme="graphite"] .side-launch--running:hover:not(:disabled) {
   background: linear-gradient(135deg, #24a869 0%, #0e4a30 100%);
-}
-
-/* ── „In library" badge = klikací (odhal složku) + popover pro duplikáty ── */
-.owned-wrap {
-  position: relative;
-  display: inline-flex;
 }
 
 /* Badge je teď <button> — sjednotit s vzhledem span badge + naznačit klikatelnost. */
@@ -8789,49 +7076,6 @@ button.badge--owned:hover {
   border-color: var(--accent);
   color: var(--text);
   background: rgb(var(--accent-rgb), 0.1);
-}
-
-.libpop {
-  position: absolute;
-  top: calc(100% + 6px);
-  left: 0;
-  z-index: 70;
-  min-width: 220px;
-  max-width: 360px;
-  padding: 6px;
-  background: var(--bg-solid);
-  border: 1px solid var(--border-strong);
-  border-radius: var(--r-md);
-  box-shadow: var(--shadow);
-  display: flex;
-  flex-direction: column;
-  gap: 2px;
-  animation: suggestItemIn 0.16s ease-out;
-}
-
-.libpop__head {
-  font-size: 11px;
-  color: var(--text-faint);
-  padding: 6px 8px 4px;
-}
-
-.libpop__item {
-  text-align: left;
-  background: none;
-  border: none;
-  color: var(--text);
-  font-size: 12.5px;
-  padding: 7px 9px;
-  border-radius: var(--r-sm);
-  cursor: pointer;
-  white-space: nowrap;
-  overflow: hidden;
-  text-overflow: ellipsis;
-  max-width: 100%;
-}
-
-.libpop__item:hover {
-  background: var(--panel-hover);
 }
 
 /* ── Launcher bez cesty k exe (nelze spustit) ──
@@ -8970,139 +7214,9 @@ button.badge--owned:hover {
 
 /* ---------- Nastavení: zabalená („pokročilá") sekce ---------- */
 
-/* Roleta stejným vzorem jako FilterPanel: animujeme grid-template-rows 0fr↔1fr.
-   POZOR na tutéž past — vertikální padding NESMÍ být na kolabujícím gridovém
-   prvku (.disc__inner), jinak při zavření nezkolabuje na nulu a obsah vykoukne.
-   Proto ho dáváme na margin krajních dětí. */
-.field--disc {
-  padding: 0;
-  border: 1px solid var(--tline);
-  border-radius: 10px;
-  background: rgb(0 0 0 / 14%);
-  overflow: hidden;
-}
-
-.disc__head {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 12px;
-  width: 100%;
-  min-width: 0; /* ať `.disc__sub` může uříznout dlouhou šablonu do „…" */
-  padding: 10px 12px;
-  background: none;
-  border: none;
-  text-align: left;
-  cursor: pointer;
-  color: inherit;
-  transition: background 0.14s ease;
-}
-
-.disc__head:hover {
-  background: rgb(255 255 255 / 3.5%);
-}
-
-/* macOS: sekce je napevno otevřená → hlavička není klikací (žádný kurzor/hover). */
-.disc__head--static {
-  cursor: default;
-}
-
-.disc__head--static:hover {
-  background: none;
-}
-
-.disc__titles {
-  display: flex;
-  flex-direction: column;
-  gap: 3px;
-  min-width: 0;
-}
-
-.disc__title {
-  display: inline-flex;
-  align-items: center;
-  gap: 7px;
-  font-size: 12.5px;
-  font-weight: 600;
-  color: var(--text);
-}
-
-/* Odznak „Optional" = signál, že to běžný uživatel může minout bez obav (výchozí
-   šablona funguje sama). Záměrně NE „Advanced" — to slovo je v appce obsazené
-   pro pokročilé FILTRY v SearchBaru a Nastavení už „optional" používá u hotkey. */
-.disc__badge {
-  font-size: 9px;
-  font-weight: 700;
-  letter-spacing: 0.06em;
-  text-transform: uppercase;
-  padding: 1px 6px;
-  border-radius: 999px;
-  border: 1px solid rgb(148 170 220 / 30%);
-  color: var(--text-faint);
-}
-
-/* Zavřená sekce ukazuje aktuální šablonu → nemusí se rozklikávat jen pro kontrolu. */
-.disc__sub {
-  font-size: 11px;
-  color: var(--text-dim);
-  white-space: nowrap;
-  overflow: hidden;
-  text-overflow: ellipsis;
-}
-
-.disc__sub code {
-  font-family: ui-monospace, "Cascadia Code", Consolas, monospace;
-  font-size: 10.5px;
-  color: var(--text-faint);
-}
-
-.disc__caret {
-  flex: none;
-  color: var(--text-faint);
-  transition: transform 0.24s cubic-bezier(0.4, 0, 0.2, 1);
-}
-
-.disc__head[aria-expanded="true"] .disc__caret {
-  transform: rotate(180deg);
-}
-
-.disc {
-  display: grid;
-  grid-template-rows: 0fr;
-  transition: grid-template-rows 0.28s cubic-bezier(0.4, 0, 0.2, 1);
-}
-
-/* Zavřená sekce je zcela neinteraktivní — do skrytého obsahu se nedá omylem kliknout
-   ani se do něj protabovat. */
-.disc:not(.disc--open) {
-  pointer-events: none;
-}
-
-.disc--open {
-  grid-template-rows: 1fr;
-}
-
-.disc__inner {
-  overflow: hidden;
-  min-height: 0;
-  padding: 0 12px; /* jen boční — viz komentář výše */
-}
-
-.disc__inner > :first-child {
-  margin-top: 2px;
-}
-
-.disc__inner > :last-child {
-  margin-bottom: 12px;
-}
-
 /* ---------- Nastavení: šablona složky chartu ---------- */
 
 /* Šablona je kód, ne próza → monospace, ať jsou {tagy} a lomítka čitelné. */
-.tpl__input {
-  font-family: ui-monospace, "Cascadia Code", Consolas, monospace;
-  font-size: 12.5px;
-}
 
 .tpl__tags {
   display: flex;
@@ -9130,46 +7244,6 @@ button.badge--owned:hover {
   background: rgb(255 255 255 / 8%);
   border-color: rgb(148 170 220 / 50%);
   color: var(--text);
-}
-
-/* Náhled = výsledek TÉŽE funkce, kterou instaluje backend → co je tu vidět, to vznikne. */
-.tpl__preview {
-  margin-top: 9px;
-  padding: 8px 10px;
-  border-radius: 8px;
-  background: rgb(0 0 0 / 22%);
-  border: 1px solid var(--tline);
-  display: flex;
-  flex-direction: column;
-  gap: 5px;
-}
-
-.tpl__prow {
-  display: flex;
-  align-items: baseline;
-  gap: 9px;
-  min-width: 0;
-}
-
-.tpl__plabel {
-  font-size: 10px;
-  text-transform: uppercase;
-  letter-spacing: 0.06em;
-  color: var(--text-faint);
-  flex: none;
-  width: 78px;
-}
-
-.tpl__ppath {
-  font-family: ui-monospace, "Cascadia Code", Consolas, monospace;
-  font-size: 11.5px;
-  color: var(--text);
-  word-break: break-all;
-  min-width: 0;
-}
-
-.tpl__ppath--dim {
-  color: var(--text-dim);
 }
 
 /* „In library" pill v řádku importu — kompaktní, ať se vejde k badge/charteru
@@ -9404,7 +7478,6 @@ button.badge--owned:hover {
   justify-self: end;
 }
 
-.plrow__charter,
 .plrow__dls {
   font-size: 11px;
   color: var(--text-dim);
@@ -9657,11 +7730,6 @@ button.plrow__na:hover {
   /* Víc vzduchu kolem čar (gap sidebaru 20px + 2px na každé straně = 22px). */
   margin: 2px 0;
   flex-shrink: 0;
-}
-
-/* Druhý oddělovač (SYSTEM | akce) — víc vzduchu kolem, ať se Surprise oddělí zřetelněji. */
-.side-sep--wide {
-  margin: 4px 0;
 }
 
 /* ── Přehrávač knihovny („Listen as a playlist") ──────────────────────────
@@ -10698,10 +8766,6 @@ button.plrow__na:hover {
 
 .lv__finput:focus {
   border-color: var(--accent);
-}
-
-.lv__fend {
-  align-self: end;
 }
 
 .lv__link {
@@ -11892,12 +9956,6 @@ button.plrow__na:hover {
   border-color: var(--accent);
   background: var(--accent);
   color: #0b1210;
-}
-
-.radio-row {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 6px 18px;
 }
 
 /* Šipka voleb stahování vedle „Download selected" */
@@ -14535,10 +12593,6 @@ svg.lvfolder-ico {
   flex: none;
 }
 
-.slv__missingrow {
-  opacity: 0.6;
-}
-
 /* Karty v My Library: odhad výšky nevykreslených karet = skutečná výška
  * (98 px = 71 obsah + 26 padding + 1 rámeček). S obecným 84px odhadem pro
  * řádky hledání vycházely o 13 px vyšší a jezdec posuvníku při tažení cukal. */
@@ -14740,10 +12794,6 @@ svg.lvfolder-ico {
  * nikdo nekouká — jednorázové vstupní animace (řádky, panely) pozastavit nejde,
  * jinak by obsah, který dorazí v pozadí, zůstal neviditelný na prvním snímku.
  * Při přidání nové nekonečné animace ji sem připsat. */
-.app-blurred .gamebtn__dot--on,
-.app-blurred .titlebar__brand::before,
-.app-blurred .brand-logo,
-.app-blurred .ch-logo,
 .app-blurred .jobchip__spin,
 .app-blurred .jobchip--busy,
 .app-blurred

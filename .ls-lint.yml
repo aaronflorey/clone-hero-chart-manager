@@ -8,7 +8,6 @@ ignore:
   - .git
   - "**/node_modules"
   - app/build
-  - app/dist
   - app/dist-web
   - app/out
   - app/resources
