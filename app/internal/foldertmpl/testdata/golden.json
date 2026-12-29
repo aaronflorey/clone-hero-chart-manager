@@ -1,0 +1,232 @@
+[
+ {
+  "song": {
+   "artist": "AC/DC",
+   "title": "T.N.T.",
+   "album": "High Voltage",
+   "genre": "Rock",
+   "year": 1975,
+   "charter": "<color=red>Me"
+  },
+  "template": "",
+  "dirs": [],
+  "name": "ACDC - T.N.T",
+  "preview": "ACDC - T.N.T"
+ },
+ {
+  "song": {
+   "artist": "AC/DC",
+   "title": "T.N.T.",
+   "album": "High Voltage",
+   "genre": "Rock",
+   "year": 1975,
+   "charter": "<color=red>Me"
+  },
+  "template": "  ",
+  "dirs": [],
+  "name": "ACDC - T.N.T",
+  "preview": "ACDC - T.N.T"
+ },
+ {
+  "song": {
+   "artist": "AC/DC",
+   "title": "T.N.T.",
+   "album": "High Voltage",
+   "genre": "Rock",
+   "year": 1975,
+   "charter": "<color=red>Me"
+  },
+  "template": "{genre}/{artist}/{artist} - {name} ({charter})",
+  "dirs": [
+   "Rock",
+   "ACDC"
+  ],
+  "name": "ACDC - T.N.T. (color=redMe)",
+  "preview": "Rock\\ACDC\\ACDC - T.N.T. (color=redMe)"
+ },
+ {
+  "song": {
+   "artist": "AC/DC",
+   "title": "T.N.T.",
+   "album": "High Voltage",
+   "genre": "Rock",
+   "year": 1975,
+   "charter": "<color=red>Me"
+  },
+  "template": "{year}\\{Album}//{title} [{bogus}]",
+  "dirs": [
+   "1975",
+   "High Voltage"
+  ],
+  "name": "T.N.T",
+  "preview": "1975\\High Voltage\\T.N.T"
+ },
+ {
+  "song": {
+   "artist": "Metallica",
+   "title": "",
+   "album": "",
+   "genre": "",
+   "year": null,
+   "charter": null
+  },
+  "template": "{genre}/{artist} - {title} ({charter}) [{year}]",
+  "dirs": [],
+  "name": "Metallica",
+  "preview": "Metallica"
+ },
+ {
+  "song": {
+   "artist": "",
+   "title": "One",
+   "album": "",
+   "genre": "",
+   "year": null,
+   "charter": null
+  },
+  "template": "{artist} - {title}",
+  "dirs": [],
+  "name": "One",
+  "preview": "One"
+ },
+ {
+  "song": {
+   "artist": "",
+   "title": "",
+   "album": "",
+   "genre": "",
+   "year": null,
+   "charter": null
+  },
+  "template": "{artist} - {title}",
+  "dirs": [],
+  "name": "-",
+  "preview": "-"
+ },
+ {
+  "song": {
+   "artist": "..",
+   "title": ".",
+   "album": "",
+   "genre": "",
+   "year": null,
+   "charter": null
+  },
+  "template": "../{artist}/./{title}",
+  "dirs": [],
+  "name": "Unknown",
+  "preview": "Unknown"
+ },
+ {
+  "song": {
+   "artist": "CON",
+   "title": "nul.txt",
+   "album": "",
+   "genre": "",
+   "year": null,
+   "charter": null
+  },
+  "template": "{artist}/{title}",
+  "dirs": [
+   "CON_"
+  ],
+  "name": "nul.txt_",
+  "preview": "CON_\\nul.txt_"
+ },
+ {
+  "song": {
+   "artist": "com1",
+   "title": "LPT9",
+   "album": "",
+   "genre": "",
+   "year": null,
+   "charter": null
+  },
+  "template": "{artist}/{title}",
+  "dirs": [
+   "com1_"
+  ],
+  "name": "LPT9_",
+  "preview": "com1_\\LPT9_"
+ },
+ {
+  "song": {
+   "artist": "Band.. ",
+   "title": "a:b*c?\"d<e>f|g\th",
+   "album": "",
+   "genre": "",
+   "year": null,
+   "charter": null
+  },
+  "template": "{artist}/{title}",
+  "dirs": [
+   "Band"
+  ],
+  "name": "abcdefgh",
+  "preview": "Band\\abcdefgh"
+ },
+ {
+  "song": {
+   "artist": "a  b",
+   "title": "- - x - -",
+   "album": "",
+   "genre": "",
+   "year": null,
+   "charter": null
+  },
+  "template": "{artist}/{title}",
+  "dirs": [
+   "a b"
+  ],
+  "name": "x",
+  "preview": "a b\\x"
+ },
+ {
+  "song": {
+   "artist": "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx🎸",
+   "title": "yyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyy🎸z",
+   "album": "",
+   "genre": "",
+   "year": null,
+   "charter": null
+  },
+  "template": "{artist}/{title}",
+  "dirs": [
+   "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx\ud83c"
+  ],
+  "name": "yyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyy🎸",
+  "preview": "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx\ud83c\\yyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyy🎸"
+ },
+ {
+  "song": {
+   "artist": "zzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzz tail",
+   "title": "wwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwww - x",
+   "album": "",
+   "genre": "",
+   "year": null,
+   "charter": null
+  },
+  "template": "{artist}/{title}",
+  "dirs": [
+   "zzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzz"
+  ],
+  "name": "wwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwww -",
+  "preview": "zzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzz\\wwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwww -"
+ },
+ {
+  "song": {
+   "artist": "ヨルシカ",
+   "title": "Está",
+   "album": "",
+   "genre": "",
+   "year": null,
+   "charter": null
+  },
+  "template": "{artist}/ {title} ",
+  "dirs": [
+   "ヨルシカ"
+  ],
+  "name": "Está",
+  "preview": "ヨルシカ\\Está"
+ }
+]

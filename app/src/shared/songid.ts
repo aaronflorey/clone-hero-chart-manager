@@ -1,5 +1,5 @@
 /**
- * Odvození klíčů identity písně — JEDEN zdroj pravdy sdílený main i rendererem.
+ * Odvození klíčů identity písně — JEDEN zdroj pravdy sdílený renderer a backend (internal/songid).
  *
  * Historicky žila tatáž logika okopírovaná na čtyřech místech (utils `songKey`,
  * library `normKey`, duplicates `norm`, both-merge klíč v ipc i store). Když se
@@ -15,7 +15,7 @@ import type { InstrumentDifficulties, SongResult, SortKey } from './types'
  *  1. Strip Clone Hero / Unity rich-text tagů (`<color=…>Ado</color>` → `Ado`).
  *     Bez toho by artist v song.ini s barvou vyprodukoval klíč
  *     `color00688fadocolor` a nesedl by na čistý „Ado" z API. Sada tagů
- *     zrcadlí `stripRichTags` v main/core/songmeta.ts a `stripTags` v renderer/utils.ts.
+ *     zrcadlí `stripRichTags` v internal/songid a `stripTags` v renderer/utils.ts.
  *  2. NFD dekompozice + strip combining diacritických znamének (`Está` → `Esta`) —
  *     jinak by `est` (accent zahozen) nesedl s `esta` (bez accentu). Pokrývá
  *     hispánské / francouzské / české / vietnamské accenty jednotně.
@@ -40,31 +40,22 @@ export function normText(s: string): string {
 const TWO_X_RE = /\s*[([]\s*2\s*x(?:\s+(?:bass(?:\s+(?:pedals?|version))?|pedals?|kick))?(?:\s+expert\+?)?\s*[)\]]/i
 
 /** Je to 2x Bass Pedal verze? */
-export const hasTwoX = (s: string): boolean => TWO_X_RE.test(s)
-
-/**
- * Název písně z knihovny doplněný o 2x značku ze jména složky. Převod Rock Band
- * souboru (Onyx) značku ze song.ini vypustí, ale složka ji má (pojmenovaná
- * podle katalogu) — bez toho by 2x verze v knihovně vypadala jako normální.
- */
-export function titleWithTwoX(title: string, folderName: string): string {
-  return !hasTwoX(title) && hasTwoX(folderName) ? `${title} (2x)` : title
-}
+const hasTwoX = (s: string): boolean => TWO_X_RE.test(s)
 
 /**
  * Klíč „stejná píseň bez ohledu na verzi": `artist|title` (alfanum, lowercase).
  * Slouží k párování s knihovnou („In library") a k dedupu duplicit.
  * 2x Bass Pedal verze je jiná píseň: značka (v jakémkoli zápisu) se z názvu
  * vyjme a přidá jako `|2x`, takže „(2x Bass Pedal)" i „[2x]" dají stejný klíč.
- * POZOR: main `normKey` i renderer `songKey` MUSÍ vracet totéž — proto oba sem.
+ * POZOR: backend (internal/songid) i renderer `songKey` MUSÍ vracet totéž — proto oba sem.
  */
 export function songKey(artist: string, title: string): string {
   const twoX = hasTwoX(title)
   return `${normText(artist)}|${normText(twoX ? title.replace(TWO_X_RE, ' ') : title)}${twoX ? '|2x' : ''}`
 }
 
-/** Pořadí nástrojů v podpisu obtížností (musí sedět s DIFF_KEYS v catalog.ts). */
-export const MERGE_DIFF_ORDER: (keyof InstrumentDifficulties)[] = [
+/** Pořadí nástrojů v podpisu obtížností (musí sedět s MergeKey v internal/songid). */
+const MERGE_DIFF_ORDER: (keyof InstrumentDifficulties)[] = [
   'guitar',
   'bass',
   'drums',
@@ -88,7 +79,7 @@ export const MERGE_DIFF_ORDER: (keyof InstrumentDifficulties)[] = [
  * různé charty zůstanou oddělené. Když se tentýž chart mezi RV a Encore liší
  * hlášenými obtížnostmi, radši se ukáže 2× než aby se ztratil.
  */
-export function mergeKeyRaw(
+function mergeKeyRaw(
   artist: string,
   title: string,
   charter: string | null,
@@ -103,7 +94,7 @@ export function mergeKeyRaw(
   return `${t(artist)}|${t(title)}|${t(charter ?? '')}|${sig}`
 }
 
-export function mergeKey(s: SongResult): string {
+function mergeKey(s: SongResult): string {
   return mergeKeyRaw(
     s.artist,
     s.title,
@@ -119,7 +110,7 @@ export function mergeKey(s: SongResult): string {
  * spolehlivější než scrape Google Drive), VÝJIMKA u „Most downloaded" — Encore
  * počet stažení nemá (řadil by se náhodně), tak jde napřed RhythmVerse.
  *
- * POZOR: main (ipc.ts, mělká stránka) i renderer (store.ts, hluboká „Both" přes
+ * POZOR: backend (mělká stránka) i renderer (store.ts, hluboká „Both" přes
  * chunky) MUSÍ slučovat STEJNĚ, jinak by se pořadí mezi mělkými a hlubokými
  * stránkami rozešlo — proto to žije jen tady.
  */
@@ -145,9 +136,9 @@ export function mergeBoth(
  * stát jako celé slovo / fráze, takže projdou i spolupráce („Metallica & Ozzy
  * Osbourne", „Ennio Morricone, Metallica", „Nirvana (WaveGroup)"), ale ne jiné
  * kapely, které ho mají jen uvnitř slova („Memetallica"). Oddělovače se berou
- * jako mezery — stejná pravidla používá SQL v katalogu (ARTIST_SEP_SQL).
+ * jako mezery — stejná pravidla používá SQL v katalogu (internal/catalog).
  */
-export const ARTIST_SEPARATORS = [',', '&', '/', '(', ')', '[', ']', '+', ';', ':', '.', '-', '"', '|']
+const ARTIST_SEPARATORS = [',', '&', '/', '(', ')', '[', ']', '+', ';', ':', '.', '-', '"', '|']
 export function artistWords(s: string): string {
   let out = s.toLowerCase()
   for (const c of ARTIST_SEPARATORS) out = out.split(c).join(' ')

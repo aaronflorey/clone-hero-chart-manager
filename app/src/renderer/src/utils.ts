@@ -93,7 +93,7 @@ export function stripTags(s: string): string {
   return s.replace(/<\/?(?:color|b|i|u|s|size|material|quad|sprite|alpha|mark|noparse)\b[^>]*>/gi, '').trim()
 }
 
-// Klíč identity písně sdílíme s main procesem (viz `shared/songid.ts`), ať se
+// Klíč identity písně sdílíme s backendem (viz `shared/songid.ts`), ať se
 // „In library" párování nikdy nerozejde. Re-export drží zpětnou kompatibilitu
 // importů `songKey` z utils.
 export { songKey } from '../../shared/songid'

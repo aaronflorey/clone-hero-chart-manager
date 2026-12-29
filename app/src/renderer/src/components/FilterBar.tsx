@@ -1,4 +1,4 @@
-import { useState } from 'react'
+import { useEffect, useRef, useState } from 'react'
 import { useStore } from '../store'
 import { INSTRUMENTS, MAX_DIFFICULTY } from '../utils'
 import { DifficultyDots } from './DifficultyDots'
@@ -27,31 +27,35 @@ export function FilterBar(): JSX.Element {
   const openLocalBatch = useStore((s) => s.openLocalBatch)
   const [dragOver, setDragOver] = useState(false)
 
-  const handleDrop = (e: React.DragEvent<HTMLElement>): void => {
-    e.preventDefault()
-    setDragOver(false)
-    const files = Array.from(e.dataTransfer.files || [])
-    if (files.length === 0) return
-    const paths = files
-      .map((f) => window.api.getDroppedFilePath(f))
-      .filter((p): p is string => !!p)
-    if (paths.length === 0) {
-      window.alert('Could not read the file paths. Try again, or use the click-to-browse option.')
-      return
-    }
+  const dropzone = useRef<HTMLButtonElement>(null)
+
+  // Web view stránce nedá cesty přetažených souborů (na Linuxu ani soubory
+  // samotné), proto je hlásí okno i s místem puštění.
+  useEffect(
+    () =>
+      window.api.onFileDrop(({ paths, x, y }) => {
+        if (!dropzone.current?.contains(document.elementFromPoint(x, y))) return
+        setDragOver(false)
+        handleDrop(paths)
+      }),
+    [openLocalDrop, openLocalBatch]
+  )
+
+  const handleDrop = (paths: string[]): void => {
+    if (paths.length === 0) return
 
     // Jediný soubor s příponou → modal s potvrzením metadat (nejlepší UX).
     // Víc položek nebo složka → hromadná dávka (metadata z názvů, jeden výběr cíle).
-    const single = files[0]
-    const singleHasExt = /\.[a-z0-9]{1,8}$/i.test(single.name)
+    const name = paths[0].split(/[\\/]/).pop() || paths[0]
+    const singleHasExt = /\.[a-z0-9]{1,8}$/i.test(name)
     if (paths.length === 1 && singleHasExt) {
-      if (!ACCEPTED_EXT.test(single.name)) {
+      if (!ACCEPTED_EXT.test(name)) {
         window.alert(
-          `Unsupported file: "${single.name}". Drop a .zip / .rar / .7z / .sng / Rock Band CON file, multiple files, or a folder.`
+          `Unsupported file: "${name}". Drop a .zip / .rar / .7z / .sng / Rock Band CON file, multiple files, or a folder.`
         )
         return
       }
-      void openLocalDrop(paths[0], single.name)
+      void openLocalDrop(paths[0], name)
       return
     }
     void openLocalBatch(paths)
@@ -129,6 +133,7 @@ export function FilterBar(): JSX.Element {
       </div>
 
       <button
+        ref={dropzone}
         type="button"
         className={`dropzone ${dragOver ? 'dropzone--hover' : ''}`}
         onClick={async () => {
@@ -148,7 +153,10 @@ export function FilterBar(): JSX.Element {
           e.preventDefault()
           setDragOver(false)
         }}
-        onDrop={handleDrop}
+        onDrop={(e) => {
+          e.preventDefault()
+          setDragOver(false)
+        }}
       >
         <span className="dropzone__main">
           <Icon name="download" size={20} />

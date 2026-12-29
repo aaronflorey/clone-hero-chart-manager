@@ -1,79 +1,123 @@
 # Building Chart Manager
 
-## Windows (PowerShell)
+The app is a Go program with a React UI, packaged with
+[MyGo](https://github.com/auron-labs/mygo). The MyGo CLI is pinned in `app/go.mod`, so it
+needs no separate install.
 
-```powershell
-cd "app"
-npm install
-npm run dist            # app\dist\CHM-Setup-<version>.exe (installer)
-npm run dist:portable   # app\dist\CHM-Portable-<version>.exe (portable)
-```
+## Requirements
 
-## macOS
+- Go 1.27.3 or later.
+- Node.js 22.6 or later (CI uses 24).
+- Linux: GTK 4.14 or later and WebKitGTK 6.0 to run the app
+  (`sudo apt install libwebkitgtk-6.0-4 gstreamer1.0-libav`; without the second,
+  song previews stay silent).
+- Windows installer: [NSIS](https://nsis.sourceforge.io). Windows builds download it when
+  it is missing; elsewhere install it (`apt install nsis`, `brew install makensis`).
+- macOS disk image and signing: a Mac, see [mac-build.md](mac-build.md).
 
-Must be built on a Mac, since electron-builder can't make a `.dmg` from Windows.
+## Onyx
+
+[Onyx](https://github.com/mtolly/onyx/releases) converts Rock Band files. It is not in the
+repository; put it where the build picks it up. A build without it works, but cannot
+convert.
+
+| Target | Folder | What goes in it |
+| --- | --- | --- |
+| Windows | `app/resources/windows-amd64/onyx/` | the files of `onyx-command-line-*-windows-x64.zip` (`onyx.exe` and its libraries) |
+| macOS | `app/resources/darwin/onyx/` | the unzipped `onyx-*-macos-x64.zip` |
+| Linux | `app/resources/linux-amd64/onyx/` | `squashfs-root/` from `onyx-*-linux-x64.AppImage --appimage-extract`, renamed to `onyx` |
+
+## 7-Zip
+
+[7-Zip](https://www.7-zip.org) unpacks the downloads. It is not in the repository either, and
+a build without it cannot extract archives. The tests use it too: the copy below, or else
+`7zz` or `7z` from `PATH`; without one, the extraction tests are skipped. Releases use
+[version 26.06](https://github.com/ip7z/7zip/releases/tag/26.06).
+
+| Target | Folder | What goes in it |
+| --- | --- | --- |
+| Windows | `app/resources/windows-amd64/7zip/` | `7z.exe`, `7z.dll` and `License.txt` from `7z2606-x64.exe` (7-Zip opens its own installer) |
+| macOS | `app/resources/darwin/7zip/` | `7zz` and `License.txt` from `7z2606-mac.tar.xz` |
+| Linux | `app/resources/linux-amd64/7zip/` | `7zz` and `License.txt` from `7z2606-linux-x64.tar.xz` |
+
+## Build
 
 ```bash
 cd app
 npm install
-npm run dist:mac        # app/dist/CHM-<version>-mac-<arch>.dmg (+ .zip)
+npm run dev     # run with live reload
+npm run dist    # package for this machine into app/dist/<os>-<arch>/
 ```
 
-The full walkthrough is in [mac-build.md](mac-build.md).
+Windows and Linux can be built from any system:
 
-## Linux
+```bash
+npm run seed
+go tool mygo build -platform windows/amd64,linux/amd64
+```
 
-Must be built on Linux, since AppImage packaging can't be done from Windows or macOS.
-CI does it on `ubuntu-latest` (`.github/workflows/build-linux.yml`): push a `v*` tag or
-run the workflow manually.
+`npm run seed` crawls both databases into the bundled catalog snapshot
+(`app/build/catalog-seed.db.gz`). It needs network access and takes a few minutes; a
+snapshot younger than a week is kept. `npm run dist` runs it for you.
+
+`npm run typecheck` and `go test ./...` check the UI and the Go code. `npm run generate`
+rewrites `src/renderer/src/mygo.ts` after a change to the methods the UI calls.
+
+## Releases
+
+Set `version` in `app/package.json`, then push the matching `v*` tag.
+`.github/workflows/build.yml` builds all three platforms and attaches the files to the
+[GitHub release](https://github.com/xlzipx/clone-hero-chart-manager/releases). Run it by
+hand from the Actions tab to get the files as workflow artifacts only.
+
+The release also carries `latest.yml`, through which Windows installs of 1.7 and earlier find
+the new installer.
+
+### Update keys
+
+Windows and Linux builds update themselves when they are built with a signing key. Create
+it once:
 
 ```bash
 cd app
-npm install
-npm run dist:linux      # app/dist/CHM-<version>-linux-x86_64.AppImage
+go tool mygo keygen
 ```
 
-## Notes
+The command prints where it wrote `mygo-update.pub` and `mygo-update.key`. Add them to the
+repository:
 
-All three platforms write into `app/dist/`; those files are published to
-[GitHub Releases](https://github.com/xlzipx/clone-hero-chart-manager/releases)
-(the Windows installer also emits `latest.yml` and `.blockmap` for auto-update).
+```bash
+gh variable set MYGO_UPDATER_PUBLIC_KEY < path/to/mygo-update.pub
+gh secret set MYGO_UPDATER_PRIVATE_KEY < path/to/mygo-update.key
+```
 
-The `dist` scripts first build the bundled catalog snapshot
-(`app/build/catalog-seed.db.gz`) by crawling both databases once. That needs network
-access and takes a few minutes; the result is cached for a week, so back-to-back builds
-skip it. Run it on its own with `npm run seed`.
+Keep a copy of the private key somewhere safe. Installed apps accept only updates signed
+with it, so losing it strands them, and anyone who has it can ship code to them. Builds
+without the keys work and link to new releases instead of installing them. macOS builds
+always do.
 
-Set `SENTRY_DSN` in the environment the app starts in to report errors to Sentry. Without
-it nothing is sent.
+### Error reporting
 
-Requirements: Node.js 20+ (tested on 24), plus the bundled tools under `native/`:
+Errors are reported to Sentry only when there is a DSN. Release builds take the
+`SENTRY_DSN` repository secret or variable and compile it in. A build without one reads
+`SENTRY_DSN` from the environment the app starts in. To compile a DSN into a local build:
 
-- **Onyx CLI.** Windows: `native/onyx/onyx-command-line-*/onyx.exe`
-  (`onyx-command-line-*-windows-x64.zip`). macOS: `native/onyx-mac/`
-  (`onyx-*-macos-x64.zip`). Linux: `native/onyx-linux/`; Onyx has no separate Linux CLI
-  zip, so extract its AppImage (`./onyx-*-linux-x64.AppImage --appimage-extract`) and move
-  `squashfs-root/*` into `native/onyx-linux/`. Get them from the
-  [Onyx releases](https://github.com/mtolly/onyx/releases).
-- **7-Zip** (LGPL, needed for RAR5). Windows: `7z.exe` and `7z.dll` in `native/7zip/`
-  from https://www.7-zip.org. macOS: the `7zz` binary in `native/7zip-mac/`. Linux: the
-  `7zz` binary in `native/7zip-linux/` (`7z*-linux-x64.tar.xz` from
-  https://github.com/ip7z/7zip/releases).
-
-`scripts\make-release.ps1` packages the portable .exe with Onyx and 7-Zip sidecars and a
-README into a Release folder and ZIP, if you want a drop-anywhere bundle.
+```bash
+MYGO_LDFLAGS="-X github.com/auron-labs/mygo/framework/errorreport.buildDSN=<dsn>" npm run dist
+```
 
 ## Project layout
 
 ```
-app/                     Electron + React + TypeScript (electron-vite)
-  src/main/              main process (window, IPC, tray, hotkeys, reminder pill)
-    core/                catalog (SQLite), RhythmVerse / Encore clients, downloads,
-                         extraction, Onyx conversion, library manager, game detection
-    tools/seedgen.ts     builds the bundled catalog snapshot
-  src/preload/           contextBridge API (window.api)
+app/
+  main.go, services*.go  app setup and the methods the UI calls
+  internal/              catalog (SQLite), RhythmVerse / Encore clients, downloads,
+                         7-Zip extraction, Onyx conversion, library manager, game detection
+  cmd/seedgen/           builds the bundled catalog snapshot
   src/renderer/          React UI
-native/                  Onyx CLI and 7-Zip binaries per platform
+  src/shared/            TypeScript shared by the UI
+  build/                 icons and the Windows installer script
+  mygo.config.ts         packaging
 worker/                  Cloudflare Worker that reads full Spotify playlists
 pages/                   landing page (chartmanager.app)
 ```

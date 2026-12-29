@@ -27,7 +27,6 @@ import {
   isAutoDownloadable,
   stripTags
 } from './utils'
-import { analyzeMix } from './loudness'
 import type { Level } from './components/LevelsBadge'
 
 export type { SortKey } from '../../shared/types'
@@ -590,7 +589,7 @@ const PREVIEW_BLOB_MAX = 40
 const PREVIEW_VOLUME = 0.5
 
 // --- Ukázka písně, kterou UŽ MÁME v knihovně (Library manager, duplikáty) ---
-// Hraje se skutečný zvuk chartu přes `chm-audio://`. Charty bývají rozdělené na
+// Hraje se skutečný zvuk chartu z lokálního audio serveru. Charty bývají rozdělené na
 // stopy, takže elementů je víc a musí běžet SOUČASNĚ — samotné `song.ogg` je
 // u takového chartu jen doprovod bez nástrojů.
 let localEls: HTMLAudioElement[] = []
@@ -701,7 +700,7 @@ function seekReady(el: HTMLAudioElement, start: number): Promise<void> {
   })
 }
 
-/** Zastaví a zahodí lokální stopy (uvolní i spojení na `chm-audio://`). */
+/** Zastaví a zahodí lokální stopy (uvolní i spojení s audio serverem). */
 function stopLocalAudio(): void {
   if (localTimer !== null) {
     clearTimeout(localTimer)
@@ -752,7 +751,32 @@ let playerNormGain: GainNode | null = null
 let playerSources: MediaElementAudioSourceNode[] = []
 /** Aktuálně hrající píseň — pro přepočet gainu při přepnutí toggle normalizace. */
 let playerCurRel: string | null = null
-let playerCurUrls: string[] = []
+
+// Rozběhnutá měření hlasitosti podle skladby: sdílí je předpočítání i přehrání
+// a po přeskočení se ta nepotřebná zruší.
+const measuring = new Map<
+  string,
+  { abort: AbortController; result: Promise<{ lufs: number; peak: number }> }
+>()
+
+function measureLoudness(rel: string): Promise<{ lufs: number; peak: number }> {
+  const running = measuring.get(rel)
+  if (running) return running.result
+  const abort = new AbortController()
+  const result = window.api.loudnessMeasure(rel, abort.signal).finally(() => {
+    if (measuring.get(rel)?.abort === abort) measuring.delete(rel)
+  })
+  measuring.set(rel, { abort, result })
+  return result
+}
+
+function cancelMeasurements(keep?: string): void {
+  for (const [rel, m] of measuring) {
+    if (rel === keep) continue
+    measuring.delete(rel)
+    m.abort.abort()
+  }
+}
 
 // Cíl a limity normalizace. Cíl −18 LUFS je konzervativní (většinou spíš tlumí);
 // gain se stropuje tak, aby peak nikdy nepřelezl −1 dBFS → zesílení NIKDY neklipuje.
@@ -802,7 +826,7 @@ function setNormGain(mult: number, ramp: boolean): void {
   }
 }
 
-/** Zastaví a uvolní všechny stopy přehrávače (i Range spojení na `chm-audio://`). */
+/** Zastaví a uvolní všechny stopy přehrávače (i Range spojení s audio serverem). */
 function stopPlayerAudio(): void {
   if (playerTick !== null) {
     clearInterval(playerTick)
@@ -1114,7 +1138,7 @@ export const useStore = create<AppState>((set, get) => {
           if (!chunk) continue
           scanned++
           // Dedup napříč stránkami (v „Both" může tatáž píseň přijít z RV i
-          // Encore na různých stránkách; IPC dedupuje jen v rámci jedné stránky).
+          // Encore na různých stránkách; backend dedupuje jen v rámci jedné stránky).
           for (const s of chunk) {
             if (seen.has(s.key)) continue
             seen.add(s.key)
@@ -1288,11 +1312,10 @@ export const useStore = create<AppState>((set, get) => {
 
   // Změří hlasitost mixu na pozadí, uloží do cache a plynule dolaď gain (jen když
   // se mezitím nepřepnula skladba ani nevypnula normalizace).
-  const analyzeAndApply = async (rel: string, urls: string[], token: number): Promise<void> => {
+  const analyzeAndApply = async (rel: string, token: number): Promise<void> => {
     try {
-      const loud = await analyzeMix(urls)
+      const loud = await measureLoudness(rel)
       if (token !== playerSeq) return
-      void window.api.loudnessSet(rel, loud.lufs, loud.peak)
       if (get().player.normalize && playerCurRel === rel) {
         setNormGain(appliedMult(loud.lufs, loud.peak), true)
       }
@@ -1313,10 +1336,7 @@ export const useStore = create<AppState>((set, get) => {
     try {
       const cached = await window.api.loudnessGet(nextTrack.rel)
       if (token !== playerSeq || cached) return // už změřeno, nebo se mezitím přepnulo
-      const audio = await window.api.songAudio(nextTrack.rel)
-      if (token !== playerSeq || audio.tracks.length === 0) return
-      const loud = await analyzeMix(audio.tracks.map((t) => t.url))
-      void window.api.loudnessSet(nextTrack.rel, loud.lufs, loud.peak)
+      await measureLoudness(nextTrack.rel)
     } catch {
       /* předpočítání je best-effort */
     }
@@ -1326,8 +1346,7 @@ export const useStore = create<AppState>((set, get) => {
   // jinak doměř. Plynule (ramp), ať to nelupne.
   const applyNormForCurrent = async (token: number): Promise<void> => {
     const rel = playerCurRel
-    const urls = playerCurUrls
-    if (!rel || urls.length === 0) return
+    if (!rel) return
     try {
       const cached = await window.api.loudnessGet(rel)
       if (token !== playerSeq || !get().player.normalize) return
@@ -1335,7 +1354,7 @@ export const useStore = create<AppState>((set, get) => {
         setNormGain(appliedMult(cached.lufs, cached.peak), true)
         return
       }
-      await analyzeAndApply(rel, urls, token)
+      await analyzeAndApply(rel, token)
     } catch {
       /* ponech neutrální */
     }
@@ -1350,6 +1369,7 @@ export const useStore = create<AppState>((set, get) => {
     const clamped = ((pos % n) + n) % n
     const track = p0.queue[p0.order[clamped]]
     const myReq = ++playerSeq
+    cancelMeasurements(track.rel)
     get().stopPreview() // přehrávač a ukázka nesmí hrát naráz
     stopPlayerAudio()
     set({
@@ -1388,7 +1408,7 @@ export const useStore = create<AppState>((set, get) => {
       const el = new Audio()
       el.preload = 'auto'
       // crossOrigin kvůli Web Audio: bez něj by MediaElementSource dostal „tainted"
-      // (tiché) vzorky. Protokol `chm-audio://` k tomu posílá CORS hlavičku. MUSÍ
+      // (tiché) vzorky. Audio server k tomu posílá CORS hlavičku. MUSÍ
       // být nastaveno PŘED `src`, jinak se na požadavek neuplatní.
       el.crossOrigin = 'anonymous'
       el.volume = vol
@@ -1397,7 +1417,6 @@ export const useStore = create<AppState>((set, get) => {
     })
     playerEls = els
     playerCurRel = track.rel
-    playerCurUrls = audio.tracks.map((t) => t.url)
     // Zapoj stopy do normalizačního grafu (source → normGain → výstup). Když Web
     // Audio selže, stopy hrají přímo (normalizace prostě neběží).
     if (ensureAudioGraph() && playerNormGain) {
@@ -1461,7 +1480,7 @@ export const useStore = create<AppState>((set, get) => {
     // Neznámá hlasitost → změř mix na pozadí (nezdržuje přehrávání) a jakmile je
     // hotovo, plynule dolaď gain a ulož do cache pro příště.
     if (get().player.normalize && !cachedLoud) {
-      void analyzeAndApply(track.rel, playerCurUrls, myReq)
+      void analyzeAndApply(track.rel, myReq)
     }
     set({
       player: { ...get().player, state: 'playing', duration: playerMaster.duration || 0 }
@@ -1766,7 +1785,7 @@ export const useStore = create<AppState>((set, get) => {
     playerSeq++
     stopPlayerAudio()
     playerCurRel = null
-    playerCurUrls = []
+    cancelMeasurements()
     set({ player: INITIAL_PLAYER })
   },
 
@@ -2012,7 +2031,7 @@ export const useStore = create<AppState>((set, get) => {
       .catalogStatus()
       .then((s) => set({ catalogStatus: s }))
       .catch(() => {
-        /* main bez katalogu (např. selhal init) → zůstane null a jede se API */
+        /* backend bez katalogu (např. selhal init) → zůstane null a jede se API */
       })
     window.api.onCatalogStatus((s) => {
       const prev = get().catalogStatus
@@ -2316,7 +2335,7 @@ export const useStore = create<AppState>((set, get) => {
     // normální serverové stránkování s plným pokrytím a bez záplavy requestů.
     // (Fallback pro dobu, než je katalog poprvé synchronizovaný.)
     // Textové hledání v Encore s filtrem nástroje: Encore filtr při hledání
-    // rozbíjí (viz enchor.ts), takže se stáhnou stránky bez něj a nástroj se
+    // rozbíjí (viz internal/sources), takže se stáhnou stránky bez něj a nástroj se
     // filtruje lokálně, včetně správného počtu shod.
     const encoreTextInstrument =
       !!query.trim() && database !== 'rhythmverse' && get().instrumentFilters.length > 0
@@ -2358,7 +2377,7 @@ export const useStore = create<AppState>((set, get) => {
         const rv = rvR.status === 'fulfilled' ? rvR.value : null
         const enSongs = enR.status === 'fulfilled' ? enR.value.songs : []
         const enTot = enR.status === 'fulfilled' ? enR.value.totalFiltered : 0
-        // Stejné slučování jako mělké „Both" v ipc.ts (sdílený `mergeBoth`).
+        // Stejné slučování jako mělké „Both" v internal/sources (`songid.MergeBoth`).
         songs = mergeBoth(rv ? rv.songs : [], enSongs, sort)
         total = Math.max(rv ? rv.total : 0, enTot)
         rcount = (rv ? rv.total : 0) + enTot
@@ -2430,7 +2449,7 @@ export const useStore = create<AppState>((set, get) => {
       }
       return
     }
-    // „Auto" = neptat se, cestu určí šablona z nastavení (main ji aplikuje při
+    // „Auto" = neptat se, cestu určí šablona z nastavení (backend ji aplikuje při
     // instalaci). Podsložku NEposíláme — jinak by se ruční volba z minula sčítala
     // se šablonou a chart by skončil jinde, než ukazuje náhled v Nastavení.
     // Zařazujeme rovnou (ne přes confirmDownload) — žádný fake `pendingSong`
@@ -2705,7 +2724,7 @@ export const useStore = create<AppState>((set, get) => {
 
   cancelJob: async (id) => {
     // Uvolni klíč z `enqueuedKeys` hned, ať jde píseň případně stáhnout znovu
-    // (finální stav 'canceled' dorazí přes jobs:update event z main procesu).
+    // (finální stav 'canceled' dorazí přes jobs:update event z backendu).
     set((s) => {
       const enqueuedKeys: typeof s.enqueuedKeys = {}
       for (const [k, jid] of Object.entries(s.enqueuedKeys)) if (jid !== id) enqueuedKeys[k] = jid

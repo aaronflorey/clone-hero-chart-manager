@@ -435,7 +435,7 @@ export function LibraryView(): JSX.Element {
 
   // Zbytek metadat po dávkách (první dávku načte už `load`, ať karty neprobliknou
   // holými názvy). Bez nich by nešlo řadit ani filtrovat podle obtížnosti.
-  // Obsažené obtížnosti se čtou ze souborů s notami (main si je pamatuje podle
+  // Obsažené obtížnosti se čtou ze souborů s notami (backend si je pamatuje podle
   // změny souboru), proto až po metadatech, ať karty nečekají.
   const loadLevels = async (rels: string[], my: number): Promise<void> => {
     const todo = rels.filter((r) => !/\.sng$/i.test(r) && !levelsCache.has(r))

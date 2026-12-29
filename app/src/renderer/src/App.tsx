@@ -397,7 +397,7 @@ export function App(): JSX.Element {
         ;(document.querySelector('.searchbar input') as HTMLInputElement)?.focus()
       }
     })
-    // Default v Electron rendereru je otevřít drop file ve výchozím prohlížeči — zabit.
+    // Default webového pohledu je otevřít drop file ve výchozím prohlížeči — zabit.
     const stopDrag = (e: DragEvent): void => e.preventDefault()
     window.addEventListener('dragover', stopDrag)
     window.addEventListener('drop', stopDrag)

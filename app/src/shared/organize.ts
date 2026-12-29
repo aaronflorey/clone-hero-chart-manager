@@ -1,6 +1,6 @@
 // Plans how a library maps onto one folder layout. No Node dependencies: the
 // renderer runs this on every template keystroke, so the preview is exactly the
-// list of moves the main process carries out.
+// list of moves the backend carries out.
 
 import { renderFolderTemplate } from './foldertemplate'
 import { normText } from './songid'

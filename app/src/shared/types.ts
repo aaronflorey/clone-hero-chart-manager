@@ -1,4 +1,4 @@
-// Sdílené typy mezi main, preload a renderer procesem.
+// Sdílené typy s backendem (Go protějšky jsou v internal/model).
 
 /** Obtížnosti jednotlivých nástrojů (0–6). Chybějící part = undefined. */
 export interface InstrumentDifficulties {
@@ -169,7 +169,7 @@ export interface FilterOptions {
 
 /**
  * Stav lokálního katalogu metadat (SQLite index obou databází pro rychlé
- * filtrování bez sítě — viz main/core/catalog.ts).
+ * filtrování bez sítě — viz internal/catalog).
  *  - empty   = ještě neproběhl žádný úplný sync (katalog se nepoužívá)
  *  - syncing = právě probíhá stahování/aktualizace (progress 0..1)
  *  - ready   = úplný sync hotový, katalog se používá pro dotazy
@@ -548,14 +548,6 @@ export interface PlaylistAddResult {
   total: number
 }
 
-export interface UpdateInfo {
-  current: string
-  latest: string
-  hasUpdate: boolean
-  /** URL stránky s vydáním na GitHubu. */
-  url: string
-}
-
 export interface UpdateAvailable {
   version: string
   /** true = instalační verze umí self-update; false = portable → jen ruční odkaz. */
@@ -584,12 +576,12 @@ export interface ReleaseNotes {
   date?: string
 }
 
-/** API vystavené do renderer procesu přes contextBridge (window.api). */
+/** API backendu, jak ho vidí renderer (window.api). */
 export interface RendererApi {
   /** OS, na kterém běžíme — renderer podle toho ladí UI (mac vs Windows). */
   platform: NodeJS.Platform
-  /** Error reporting is on (SENTRY_DSN is set). */
-  sentry: boolean
+  /** DSN of the error tracker, empty when errors are not reported. */
+  sentryDsn(): Promise<string>
   search(
     text: string,
     page: number,
@@ -696,8 +688,8 @@ export interface RendererApi {
   chooseDirectory(defaultPath?: string): Promise<string | null>
   /** Otevře nativní file picker pro chart/archiv. */
   chooseSongFile(): Promise<{ path: string; name: string } | null>
-  /** Bezpečně získá absolutní cestu z drag-and-drop File. */
-  getDroppedFilePath(file: File): string | null
+  /** Files and folders dropped on the window, at CSS pixel coordinates. */
+  onFileDrop(cb: (drop: { paths: string[]; x: number; y: number }) => void): () => void
   /** Přečte artist+title z lokálního souboru (rychlé pro .sng). */
   peekFileMeta(path: string): Promise<{ artist: string; title: string } | null>
   /** Rozbalí shortlink (bit.ly aj.) na finální URL. */
@@ -762,8 +754,6 @@ export interface RendererApi {
   checkForUpdates(): Promise<UpdateCheckResult>
   /** Živě přepne škálu UI (náhled z Nastavení; trvale se uloží přes config). */
   setUiScale(scale: number): Promise<void>
-  /** Poznámky k vydání dané (nebo aktuální) verze z GitHubu. */
-  getReleaseNotes(version?: string): Promise<ReleaseNotes | null>
   /**
    * Poznámky k více vydáním. Se `since` vrátí vše novější než ta verze (co
    * uživatel od svého updatu minul), jinak posledních `max` vydání.
@@ -796,10 +786,10 @@ export interface RendererApi {
   /** Písně setlistu jako fronta pro přehrávač (jen nalezené v knihovně, v pořadí). */
   playerListPlaylist(name: string): Promise<PlayerTrack[]>
   /** Cache naměřené hlasitosti písně (LUFS + peak). `null` = nezměřeno nebo se
-   *  soubory od měření změnily (renderer pak přeměří a uloží přes `loudnessSet`). */
+   *  soubory od měření změnily (renderer pak nechá přeměřit). */
   loudnessGet(rel: string): Promise<{ lufs: number; peak: number } | null>
-  /** Uloží naměřenou hlasitost písně do cache (renderer měří přes Web Audio). */
-  loudnessSet(rel: string, lufs: number, peak: number): Promise<void>
+  /** Measures and caches the loudness of a song; `lufs` is -Infinity for silence. */
+  loudnessMeasure(rel: string, signal?: AbortSignal): Promise<{ lufs: number; peak: number }>
 }
 
 /** Jedna položka fronty přehrávače (odkaz na složku písně + základní metadata). */
@@ -837,7 +827,7 @@ export interface SngPreview {
   fromStart: boolean
 }
 
-/** Jedna zvuková stopa písně v knihovně (URL na vlastním schématu `chm-audio://`). */
+/** Jedna zvuková stopa písně v knihovně (URL na lokálním audio serveru). */
 export interface SongAudioTrack {
   /** Název souboru (guitar.ogg, song.ogg…) — jen pro ladění a popisky. */
   name: string

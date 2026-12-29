@@ -19,7 +19,7 @@ function searchUrl(kind: 'spotify' | 'youtube', artist: string, title: string): 
 
 /**
  * Přehrávač knihovny („Listen as a playlist"). Spodní lišta s aktuální písní,
- * ovládáním a rozklikávací frontou. Zvuk řeší store (mix stop z `chm-audio://`).
+ * ovládáním a rozklikávací frontou. Zvuk řeší store (mix stop z lokálního audio serveru).
  */
 export function PlayerBar(): JSX.Element {
   const player = useStore((s) => s.player)

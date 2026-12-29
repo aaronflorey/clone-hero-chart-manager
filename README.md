@@ -9,7 +9,7 @@
   <a href="https://github.com/xlzipx/clone-hero-chart-manager/releases"><img alt="Downloads" src="https://img.shields.io/endpoint?url=https%3A%2F%2Fchartmanager.app%2Fapi%2Fdownloads&style=flat-square" /></a>
   <a href="#install"><img alt="Platforms: Windows, macOS, Linux" src="https://img.shields.io/badge/platform-Windows%20%7C%20macOS%20%7C%20Linux-4d8cff?style=flat-square" /></a>
   <a href="LICENSE"><img alt="License: MIT" src="https://img.shields.io/github/license/xlzipx/clone-hero-chart-manager?style=flat-square&color=e15cf7" /></a>
-  <a href="docs/building.md"><img alt="Built with Electron and React" src="https://img.shields.io/badge/built%20with-Electron%20%2B%20React-ff5257?style=flat-square" /></a>
+  <a href="docs/building.md"><img alt="Built with Go and React" src="https://img.shields.io/badge/built%20with-Go%20%2B%20React-ff5257?style=flat-square" /></a>
 </p>
 
 <p align="center">
@@ -26,7 +26,6 @@ A free desktop app for **Windows, macOS and Linux** that finds charts on
 [RhythmVerse](https://rhythmverse.co/songfiles/game) and
 [Chorus Encore](https://www.enchor.us), lets you hear them before you download, installs
 them straight into your Clone Hero or YARG `Songs` folder, and keeps that folder in order.
-Everything it needs is bundled in the installer.
 
 ## What it does
 
@@ -74,10 +73,18 @@ Also included:
 
 | Platform | File | Notes |
 | --- | --- | --- |
-| Windows | `CHM-Setup-<version>.exe` | Installer with automatic updates. |
-| Windows | `CHM-Portable-<version>.exe` | No install, runs from anywhere. |
-| macOS | `CHM-<version>-mac-arm64.dmg` | Unsigned: the first launch needs right-click, then **Open**. Onyx needs Rosetta 2 (`softwareupdate --install-rosetta`). |
-| Linux | `CHM-<version>-linux-x86_64.AppImage` | `chmod +x` and run. |
+| Windows | `chm-setup-<version>-amd64.exe` | Installer with automatic updates. |
+| Windows | `chm-<version>-windows-portable.zip` | No install: unzip anywhere and run. |
+| macOS 13.1 or later | `chm-<version>-arm64.dmg` | Unsigned: the first launch needs right-click, then **Open**. Onyx needs Rosetta 2 (`softwareupdate --install-rosetta`). |
+| Linux (x86-64) | `chm-<version>-linux-x86_64.AppImage` | `chmod +x` and run. |
+| Debian, Ubuntu | `chm_<version>_amd64.deb` | |
+| Fedora | `chm-<version>-1.x86_64.rpm` | |
+
+Windows needs the [WebView2 Runtime](https://developer.microsoft.com/microsoft-edge/webview2/),
+which Windows 11 and up-to-date Windows 10 already have. Linux needs GTK 4.14 or later and
+WebKitGTK 6.0. Song previews also need GStreamer's libav plugin: the `.deb` and `.rpm`
+install it, with the AppImage install it yourself (`gstreamer1.0-libav` on Debian and
+Ubuntu).
 
 Get them from the [latest release](https://github.com/xlzipx/clone-hero-chart-manager/releases/latest)
 or the [website](https://chartmanager.app/). On first launch the app finds your
@@ -98,5 +105,5 @@ how you make them.
 ## License
 
 The app's own code (`app/`) is licensed under the **MIT** license, see [LICENSE](LICENSE).
-It bundles separate programs with their own licenses (**Onyx**: GPLv3, **7-Zip**: LGPL,
-**parse-sng**: MIT); see [THIRD-PARTY.txt](THIRD-PARTY.txt).
+It bundles two separate programs, **Onyx** (GPLv3) and **7-Zip** (LGPL with the unRAR
+restriction), and is built with libraries under their own licenses; see [THIRD-PARTY.txt](THIRD-PARTY.txt).

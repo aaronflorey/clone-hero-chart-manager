@@ -1,0 +1,198 @@
+name: Build release
+
+# Fires when a version tag (v*) is pushed, and then attaches the builds to the
+# release. A manual run from the Actions tab only produces workflow artifacts.
+# Windows is cross-built on Linux; macOS needs a Mac for the .dmg and signing.
+#
+# Optional repository settings: the variable MYGO_UPDATER_PUBLIC_KEY with the
+# secret MYGO_UPDATER_PRIVATE_KEY (auto-updates), and SENTRY_DSN (secret or
+# variable; error reporting).
+
+on:
+  push:
+    tags:
+      - 'v*'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - { name: linux-windows, os: ubuntu-latest, platforms: 'linux/amd64,windows/amd64' }
+          - { name: macos, os: macos-latest, platforms: darwin/arm64 }
+    runs-on: ${{ matrix.os }}
+    defaults:
+      run:
+        shell: bash
+        working-directory: app
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      # The builds and latest.yml take their version from package.json.
+      - name: Check the tag
+        if: startsWith(github.ref, 'refs/tags/')
+        run: |
+          version=$(node -p "require('./package.json').version")
+          if [ "$GITHUB_REF_NAME" != "v$version" ]; then
+            echo "::error::Tag $GITHUB_REF_NAME does not match app/package.json: expected v$version"
+            exit 1
+          fi
+
+      - name: Set up Go
+        uses: actions/setup-go@v5
+        with:
+          go-version-file: app/go.mod
+          cache-dependency-path: app/go.sum
+
+      - name: Set up Node
+        uses: actions/setup-node@v4
+        with:
+          node-version: 24 # mygo.config.ts needs 22.6 or later
+
+      - name: Install NSIS
+        if: runner.os == 'Linux'
+        run: sudo apt-get update && sudo apt-get install -y nsis
+
+      - name: Install dependencies
+        run: npm ci
+
+      # 7-Zip unpacks the downloads, and the tests use it. Windows gets its files
+      # out of the official installer, with the 7zz for Linux.
+      - name: Fetch 7-Zip
+        run: |
+          set -euo pipefail
+          fetch() {
+            curl -fL -o "$RUNNER_TEMP/$1" "https://github.com/ip7z/7zip/releases/download/26.06/$1"
+            (cd "$RUNNER_TEMP" && echo "$2  $1" | shasum -a 256 -c -)
+          }
+          if [ "$RUNNER_OS" = macOS ]; then
+            fetch 7z2606-mac.tar.xz b6f17920b4240940461dac8ef4009891881ac44d2a5ead625ede2ec8472185dd
+            mkdir -p resources/darwin/7zip
+            tar -xf "$RUNNER_TEMP/7z2606-mac.tar.xz" -C resources/darwin/7zip 7zz License.txt
+          else
+            fetch 7z2606-linux-x64.tar.xz 2b539cf067b2ad48e1baa5093dbaa8818b73542d1222a0ffde9dc5f2922ea62e
+            mkdir -p resources/linux-amd64/7zip
+            tar -xf "$RUNNER_TEMP/7z2606-linux-x64.tar.xz" -C resources/linux-amd64/7zip 7zz License.txt
+            fetch 7z2606-x64.exe 9b697f65ecc2d9b0152f5ee96d72dde522a7827690349d9307935dacf40f42ec
+            resources/linux-amd64/7zip/7zz x -y -oresources/windows-amd64/7zip "$RUNNER_TEMP/7z2606-x64.exe" 7z.exe 7z.dll License.txt
+          fi
+
+      - name: Check
+        run: |
+          npm run typecheck
+          go test ./...
+
+      # A snapshot of both databases (~7 min), shipped so that a new install
+      # need not download the whole catalog.
+      - name: Build catalog seed
+        run: npm run seed
+
+      # Onyx converts Rock Band CON files. It has no Linux CLI archive, so the
+      # AppImage, which holds the same program, is unpacked.
+      - name: Fetch Onyx
+        run: |
+          set -euo pipefail
+          url=https://github.com/mtolly/onyx/releases/download/20251011/onyx
+          if [ "$RUNNER_OS" = macOS ]; then
+            mkdir -p resources/darwin
+            curl -fL -o "$RUNNER_TEMP/onyx.zip" "$url-20251011-macos-x64.zip"
+            unzip -q "$RUNNER_TEMP/onyx.zip" -d resources/darwin/onyx
+          else
+            curl -fL -o "$RUNNER_TEMP/onyx.zip" "$url-command-line-20251011-windows-x64.zip"
+            unzip -q "$RUNNER_TEMP/onyx.zip" -d "$RUNNER_TEMP/onyx-windows"
+            mkdir -p resources/windows-amd64 resources/linux-amd64
+            mv "$RUNNER_TEMP"/onyx-windows/onyx-command-line-* resources/windows-amd64/onyx
+            curl -fL -o "$RUNNER_TEMP/onyx.AppImage" "$url-20251011-linux-x64.AppImage"
+            chmod +x "$RUNNER_TEMP/onyx.AppImage"
+            (cd "$RUNNER_TEMP" && ./onyx.AppImage --appimage-extract >/dev/null)
+            mv "$RUNNER_TEMP/squashfs-root" resources/linux-amd64/onyx
+            test -x resources/linux-amd64/onyx/usr/bin/onyx
+          fi
+
+      - name: Build
+        env:
+          GH_TOKEN: ${{ github.token }}
+          MYGO_UPDATER_PUBLIC_KEY: ${{ vars.MYGO_UPDATER_PUBLIC_KEY }}
+          # macOS builds do not update themselves, so they need no update files.
+          MYGO_UPDATER_PRIVATE_KEY: ${{ runner.os == 'Linux' && secrets.MYGO_UPDATER_PRIVATE_KEY || '' }}
+          SENTRY_DSN: ${{ secrets.SENTRY_DSN || vars.SENTRY_DSN }}
+        run: |
+          if [ -n "$SENTRY_DSN" ]; then
+            export MYGO_LDFLAGS="-X github.com/auron-labs/mygo/framework/errorreport.buildDSN=$SENTRY_DSN"
+          fi
+          go tool mygo build -platform "${{ matrix.platforms }}"
+
+      - name: Pack the portable Windows build
+        if: runner.os == 'Linux'
+        run: |
+          version=$(node -p "require('./package.json').version")
+          cp ../release-assets/README.txt dist/windows-amd64/
+          cd dist/windows-amd64
+          zip -qr "../chm-$version-windows-portable.zip" . -x 'chm-*' 'update-*' install.ps1
+
+      - name: Collect release files
+        run: |
+          mkdir release
+          for f in dist/*/{*-setup-*.exe,*.dmg,*.AppImage,*.deb,*.rpm,*.tar.gz,*.delta,update-*.json,install.sh,install.ps1} dist/*.zip; do
+            if [ -f "$f" ]; then cp "$f" release/; fi
+          done
+          if [ -f dist/SHA256SUMS ]; then cp dist/SHA256SUMS release/; fi
+
+      # Windows installs up to 1.7 (electron-updater) find updates through this.
+      - name: Write latest.yml
+        if: runner.os == 'Linux'
+        run: |
+          version=$(node -p "require('./package.json').version")
+          setup=chm-setup-$version-amd64.exe
+          sha512=$(openssl dgst -sha512 -binary "release/$setup" | base64 -w0)
+          cat > release/latest.yml <<EOF
+          version: $version
+          files:
+            - url: $setup
+              sha512: $sha512
+              size: $(stat -c %s "release/$setup")
+          path: $setup
+          sha512: $sha512
+          releaseDate: '$(date -u +%Y-%m-%dT%H:%M:%S.000Z)'
+          EOF
+
+      - name: Upload workflow artifacts
+        uses: actions/upload-artifact@v4
+        with:
+          name: chm-${{ matrix.name }}
+          path: app/release/
+          if-no-files-found: error
+
+  release:
+    if: startsWith(github.ref, 'refs/tags/')
+    needs: build
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write # needed to attach the files to the release
+    steps:
+      - name: Download the builds
+        uses: actions/download-artifact@v4
+        with:
+          path: builds
+
+      # Each build job lists only its own files in SHA256SUMS.
+      - name: Merge the builds
+        run: |
+          mkdir release
+          for build in builds/*; do cp "$build"/* release/; done
+          if ls builds/*/SHA256SUMS >/dev/null 2>&1; then
+            sort -u -k2 builds/*/SHA256SUMS > release/SHA256SUMS
+          fi
+
+      - name: Attach to the release
+        uses: softprops/action-gh-release@v2
+        with:
+          files: release/*
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}

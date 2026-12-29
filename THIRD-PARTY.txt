@@ -4,22 +4,70 @@ THIRD-PARTY SOFTWARE
 This application's own code (the app/ folder) is licensed under the MIT
 license (see the LICENSE file).
 
-The application invokes / bundles the following separate programs, which
-keep THEIR OWN licenses:
-
-1) Onyx Music Game Toolkit
+1) Onyx Music Game Toolkit (bundled, a separate program)
    - Use: converting Rock Band CON / .rb3con into the Clone Hero format.
-   - Runs as a separate program via the command line (onyx.exe).
+   - Runs as a separate program via the command line.
    - License: GNU GPL v3 (full text in onyx/.../LICENSE.txt).
    - Source code: https://github.com/mtolly/onyx
 
-2) 7-Zip (7z.exe, 7z.dll)
-   - Use: extracting downloaded archives (zip/7z/rar).
-   - License: GNU LGPL (plus the unRAR restriction for RAR parts).
-   - Source / info: https://www.7-zip.org
+2) 7-Zip 26.06 (bundled, a separate program)
+   - Use: extracting downloaded archives (zip, 7z, rar, tar, gzip).
+   - Runs as a separate program via the command line (7z.exe with 7z.dll on
+     Windows, 7zz on macOS and Linux).
+   - Copyright (C) 1999-2026 Igor Pavlov.
+   - License: GNU LGPL, with the unRAR license restriction for the RAR code
+     (it may not be used to recreate the RAR compression algorithm), and BSD
+     licenses for some parts. The full text of the GNU LGPL 2.1 is in
+     LGPL-2.1.txt; the notices, the unRAR restriction and the BSD licenses
+     are in 7zip/License.txt.
+   - Source code: https://www.7-zip.org and https://github.com/ip7z/7zip
 
-3) Electron, React and other npm packages
-   - License: mostly MIT (see each package in node_modules).
+3) Compiled into the application
+   Go and its standard library (BSD-3-Clause), https://go.dev
+
+   MyGo (MIT), https://github.com/auron-labs/mygo
+
+   Go modules, each at https://pkg.go.dev/<module path>:
+
+   MIT:
+     github.com/djherbis/times
+     github.com/dustin/go-humanize
+     github.com/getsentry/sentry-go
+     github.com/go-ole/go-ole
+     github.com/mattn/go-isatty
+     github.com/natefinch/atomic
+     github.com/ncruces/go-strftime
+     github.com/otiai10/copy
+     github.com/otiai10/mint
+     github.com/tphakala/go-mp3
+     github.com/tphakala/simd
+     github.com/yusufpapurcu/wmi
+     gopkg.in/natefinch/lumberjack.v2
+     gorm.io/gorm
+
+   BSD:
+     github.com/PuerkitoBio/goquery
+     github.com/andybalholm/cascadia
+     github.com/gen2brain/vorbis
+     github.com/google/uuid
+     github.com/remyoudompheng/bigfft
+     github.com/shirou/gopsutil/v4
+     github.com/tklauser/go-sysconf
+     github.com/tphakala/go-opus
+     golang.org/x/image, net, sync, sys, text
+     modernc.org/libc, mathutil, memory, sqlite (SQLite itself is public
+     domain)
+
+   Apache-2.0:
+     github.com/ebitengine/purego
+     github.com/tklauser/numcpus
+
+4) User interface
+   React, Zustand, Sentry JavaScript SDK and mygo-runtime (all MIT).
+   Geist font (SIL Open Font License 1.1), https://github.com/vercel/geist-font
+
+The window is drawn by the system's web view (Microsoft Edge WebView2,
+Apple WebKit or WebKitGTK), which is not part of this application.
 
 Song data comes from RhythmVerse (https://rhythmverse.co) via its publicly
 available web interface; this application is not officially affiliated with it.

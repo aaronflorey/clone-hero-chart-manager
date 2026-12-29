@@ -1,5 +1,5 @@
 /**
- * Práce s chybami typu `unknown` — JEDEN zdroj pravdy sdílený main i rendererem.
+ * Práce s chybami typu `unknown` — JEDEN zdroj pravdy sdílený celým rendererem.
  *
  * `catch (e)` má v TS typ `unknown`, takže na každém místě, kde chceme text nebo
  * skutečný `Error`, se opakoval tentýž ternární výraz. Tady je jednou; volání pak
@@ -17,12 +17,6 @@ export function asError(e: unknown): Error {
   return e instanceof Error ? e : new Error(String(e))
 }
 
-/**
- * Electron u chyb přes IPC obalí původní text vlastní hlavičkou:
- * `Error invoking remote method 'search': Error: …`. Uživateli to nic neříká.
- */
-const IPC_WRAP = /^Error invoking remote method '[^']*':\s*(?:\w*Error:\s*)?/
-
 /** Hláška „nemáš připojení" — JEDEN zdroj pravdy. Používá ji jak `userMsg`
  *  (překlad chycené síťové chyby), tak rychlý offline‑fail v rendereru, který
  *  request vůbec neodešle, když `navigator.onLine === false` (jinak by uživatel
@@ -30,12 +24,12 @@ const IPC_WRAP = /^Error invoking remote method '[^']*':\s*(?:\w*Error:\s*)?/
 export const OFFLINE_MSG = 'No connection to the internet. Check your network and try again.'
 
 /**
- * Text chyby určený UŽIVATELI — bez vnitřností Electronu a s vysvětlením tam,
+ * Text chyby určený UŽIVATELI — s vysvětlením tam,
  * kde příčina není u nás. Výpadek katalogu je nejčastější případ: uživatel by
  * jinak viděl „HTTP 502" a myslel si, že je rozbitá appka.
  */
 export function userMsg(e: unknown): string {
-  const raw = errMsg(e).replace(IPC_WRAP, '').trim()
+  const raw = errMsg(e).trim()
 
   const api = /(RhythmVerse|Chorus Encore) API returned HTTP (\d{3})/i.exec(raw)
   if (api) {

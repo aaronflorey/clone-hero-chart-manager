@@ -17,7 +17,7 @@ export function TitleBar(): JSX.Element {
   const [maximized, setMaximized] = useState(false)
 
   // Drž ikonu tlačítka v syncu se skutečným stavem okna (i když se maximalizuje
-  // jinak — Aero Snap, Win+↑, dvojklik): main posílá `overlay:maximized`.
+  // jinak — Aero Snap, Win+↑, dvojklik): backend posílá `overlay:maximized`.
   useEffect(() => {
     void window.api.isMaximized().then(setMaximized)
     return window.api.onMaximizeChange(setMaximized)
@@ -27,6 +27,9 @@ export function TitleBar(): JSX.Element {
   // Interaktivní prvky (tlačítka, tipy) přeskoč, ať se nepřekrývá s jejich akcí.
   const onDoubleClick = (e: React.MouseEvent): void => {
     if ((e.target as HTMLElement).closest('button, a, input, [role="button"]')) return
+    // MyGo already toggles on a double click in a drag region.
+    const region = getComputedStyle(e.target as HTMLElement).getPropertyValue('--app-region')
+    if (region.trim() === 'drag') return
     window.api.toggleMaximize()
   }
 

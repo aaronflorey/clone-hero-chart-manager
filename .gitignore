@@ -2,7 +2,12 @@
 app/node_modules/
 app/out/
 app/dist/
+app/dist-web/
+app/.mygo/
+app/mygo_windows_*.syso
 app/*.tsbuildinfo
+# What ships with the app: Onyx and 7-Zip per platform and the copied license
+app/resources/
 
 # Velké binárky třetích stran — uživatel si je dolije lokálně (viz README)
 native/
@@ -37,5 +42,5 @@ how it works video/
 # Náhodné screenshoty
 pages/Screenshot*.png
 
-# Seed lokalniho katalogu (generuje build/build-catalog-seed.cjs, ~40 MB - negitovat)
+# Seed lokalniho katalogu (generuje `npm run seed`, ~40 MB - negitovat)
 app/build/catalog-seed.db.gz

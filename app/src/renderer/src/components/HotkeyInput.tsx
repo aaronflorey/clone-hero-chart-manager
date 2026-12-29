@@ -8,8 +8,8 @@ interface Props {
 
 const MODS = ['Control', 'Shift', 'Alt', 'Meta']
 
-/** Zobrazení akcelerátoru pro uživatele. Na macu přeložíme Electron tokeny na
- *  nativní symboly (⌘⌥⌃⇧); uložená hodnota (Electron accelerator) zůstává stejná. */
+/** Zobrazení akcelerátoru pro uživatele. Na macu přeložíme tokeny na
+ *  nativní symboly (⌘⌥⌃⇧); uložená hodnota (accelerator) zůstává stejná. */
 const MAC_SYMBOLS: Record<string, string> = {
   Command: '⌘',
   Cmd: '⌘',
@@ -26,7 +26,7 @@ function displayAccel(accel: string): string {
   return accel.split('+').map((p) => MAC_SYMBOLS[p] ?? p).join('+')
 }
 
-/** Electron globalShortcut povoluje jen ASCII printable znaky + speciální tokeny. */
+/** Globální zkratka povoluje jen ASCII printable znaky + speciální tokeny. */
 function isAsciiPrintable(s: string): boolean {
   return /^[\x20-\x7e]+$/.test(s)
 }
@@ -36,7 +36,7 @@ export function isAcceleratorValid(s: string): boolean {
   return s.split('+').every((part) => isAsciiPrintable(part))
 }
 
-/** Převede stisk klávesy na Electron akcelerátor (např. "Control+Shift+H", "F10"). */
+/** Převede stisk klávesy na akcelerátor (např. "Control+Shift+H", "F10"). */
 function toAccelerator(e: React.KeyboardEvent): { accel: string | null; reason?: string } {
   const k = e.key
   if (MODS.includes(k)) return { accel: null } // čekáme na nemodifikátorovou klávesu
@@ -45,16 +45,16 @@ function toAccelerator(e: React.KeyboardEvent): { accel: string | null; reason?:
   if (e.ctrlKey) mods.push('Control')
   if (e.altKey) mods.push('Alt')
   if (e.shiftKey) mods.push('Shift')
-  // Meta = Command na macu (Electron token „Command"), jinde Windows/Super klávesa.
+  // Meta = Command na macu (token „Command"), jinde Windows/Super klávesa.
   if (e.metaKey) mods.push(IS_MAC ? 'Command' : 'Super')
 
   let main: string
   if (k.length === 1) {
-    // Non-ASCII (§, °, č, ě, …): Electron globalShortcut je nepřijme.
+    // Non-ASCII (§, °, č, ě, …): globální zkratka je nepřijme.
     if (!isAsciiPrintable(k)) {
       return {
         accel: null,
-        reason: `“${k}” isn't supported — Electron global shortcuts allow only ASCII keys. Try F-keys (F1–F12) or a combo like ${IS_MAC ? '⌘⇧H' : 'Ctrl+Shift+H'}.`
+        reason: `“${k}” can't be used in a shortcut: only English letters, digits and symbols work. Try F-keys (F1–F12) or a combo like ${IS_MAC ? '⌘⇧H' : 'Ctrl+Shift+H'}.`
       }
     }
     main = k.toUpperCase()
@@ -67,7 +67,7 @@ function toAccelerator(e: React.KeyboardEvent): { accel: string | null; reason?:
   return { accel: [...mods, main].join('+') }
 }
 
-/** Popisky kláves v keycapech (uložená hodnota zůstává Electron accelerator). */
+/** Popisky kláves v keycapech (uložená hodnota zůstává accelerator). */
 const KEY_LABELS: Record<string, string> = { Control: 'Ctrl', Super: 'Win', Meta: 'Win', Return: 'Enter' }
 function keyParts(accel: string): string[] {
   if (!accel) return []
@@ -198,8 +198,8 @@ export function HotkeyInput({ value, onChange }: Props): JSX.Element {
       {warn ? <p className="hotkey-warn">⚠ {warn}</p> : null}
       {invalid && !warn ? (
         <p className="hotkey-warn">
-          ⚠ Current hotkey contains characters that Electron can't register globally. Click and
-          press a new key, or remove it.
+          ⚠ The current hotkey uses a character that can't work as a shortcut. Click and press a
+          new key, or remove it.
         </p>
       ) : null}
     </div>

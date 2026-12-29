@@ -13,11 +13,13 @@ manually from MEGA, Mediafire or anywhere else.
 
 INSTALL (easy)
 --------------
-Just run the included "CHM-Setup-<version>.exe" installer.
+Run "chm-setup-<version>-amd64.exe" from the project's releases page.
 
-Everything the app needs (Onyx for CON conversion, modern 7-Zip for
-archives, .sng unpacker) is bundled inside, so there are no extra
-downloads. The installer creates Start-menu and desktop shortcuts.
+Everything the app needs is included: Onyx for CON conversion, 7-Zip for
+unpacking archives, and it reads .sng files itself. It draws its window with the
+Microsoft Edge WebView2 Runtime, which Windows 11 and up-to-date
+Windows 10 already have. The installer creates Start-menu and desktop
+shortcuts.
 
 On first launch, if your Clone Hero "Songs" folder isn't detected
 automatically, the app opens Settings — point it at your "Songs"
@@ -28,11 +30,11 @@ PORTABLE / FOLDER VARIANT
 -------------------------
 If you're using the zipped folder bundle instead of the installer:
 
-1) Copy this WHOLE folder somewhere on your PC.
+1) Unzip this WHOLE folder somewhere on your PC.
 2) Run "Clone Hero Chart Manager.exe" inside it.
 
-   Note: keep the "onyx" and "tools" folders next to the .exe —
-   without them conversion and extraction won't work.
+   Note: keep the "onyx" and "7zip" folders next to the .exe — without
+   them conversion and unpacking archives won't work.
 
 
 CONTROLS

@@ -1,0 +1,222 @@
+[
+ {
+  "artist": "Ado",
+  "title": "<color=#00688f>Ado</color>",
+  "norm": "ado",
+  "key": "ado|ado",
+  "twoX": false,
+  "titled": "Ado",
+  "words": " ado ",
+  "strip": "Ado",
+  "merge": "ado|<color=#00688f>ado</color>||0,-,6|-"
+ },
+ {
+  "artist": "Está",
+  "title": "Está",
+  "norm": "esta",
+  "key": "esta|esta",
+  "twoX": false,
+  "titled": "Está",
+  "words": " está ",
+  "strip": "Está",
+  "merge": "está|está||0,-,6|-"
+ },
+ {
+  "artist": "Metallica",
+  "title": "One (2x Bass Pedal)",
+  "norm": "metallica",
+  "key": "metallica|one|2x",
+  "twoX": true,
+  "titled": "Metallica (2x)",
+  "words": " metallica ",
+  "strip": "Metallica",
+  "merge": "metallica|one (2x bass pedal)||0,-,6|-"
+ },
+ {
+  "artist": "Metallica",
+  "title": "One [2x]",
+  "norm": "metallica",
+  "key": "metallica|one|2x",
+  "twoX": true,
+  "titled": "Metallica (2x)",
+  "words": " metallica ",
+  "strip": "Metallica",
+  "merge": "metallica|one [2x]||0,-,6|-"
+ },
+ {
+  "artist": "Slayer",
+  "title": "Angel of Death ( 2 X Bass Version Expert+ )",
+  "norm": "slayer",
+  "key": "slayer|angelofdeath|2x",
+  "twoX": true,
+  "titled": "Slayer (2x)",
+  "words": " slayer ",
+  "strip": "Slayer",
+  "merge": "slayer|angel of death ( 2 x bass version expert+ )||0,-,6|-"
+ },
+ {
+  "artist": "Band",
+  "title": "12XU",
+  "norm": "band",
+  "key": "band|12xu",
+  "twoX": false,
+  "titled": "Band",
+  "words": " band ",
+  "strip": "Band",
+  "merge": "band|12xu||0,-,6|-"
+ },
+ {
+  "artist": "Band",
+  "title": "Song (2x Baſs)",
+  "norm": "band",
+  "key": "band|song2xbaſs",
+  "twoX": false,
+  "titled": "Band",
+  "words": " band ",
+  "strip": "Band",
+  "merge": "band|song (2x baſs)||0,-,6|-"
+ },
+ {
+  "artist": "Band",
+  "title": "Song (2x Kick) (2x Kick)",
+  "norm": "band",
+  "key": "band|song2xkick|2x",
+  "twoX": true,
+  "titled": "Band (2x)",
+  "words": " band ",
+  "strip": "Band",
+  "merge": "band|song (2x kick) (2x kick)||0,-,6|-"
+ },
+ {
+  "artist": "ΟΔΟΣ",
+  "title": "ͅΣ Σ",
+  "norm": "οδος",
+  "key": "οδος|σσ",
+  "twoX": false,
+  "titled": "ΟΔΟΣ",
+  "words": " οδος ",
+  "strip": "ΟΔΟΣ",
+  "merge": "οδος|ͅσ σ||0,-,6|-"
+ },
+ {
+  "artist": "İstanbul",
+  "title": "STRAẞE ǅ",
+  "norm": "istanbul",
+  "key": "istanbul|straßeǆ",
+  "twoX": false,
+  "titled": "İstanbul",
+  "words": " i̇stanbul ",
+  "strip": "İstanbul",
+  "merge": "i̇stanbul|straße ǆ||0,-,6|-"
+ },
+ {
+  "artist": "ヨルシカ",
+  "title": "だから僕は音楽を辞めた",
+  "norm": "ヨルシカ",
+  "key": "ヨルシカ|たから僕は音楽を辞めた",
+  "twoX": false,
+  "titled": "ヨルシカ",
+  "words": " ヨルシカ ",
+  "strip": "ヨルシカ",
+  "merge": "ヨルシカ|だから僕は音楽を辞めた||0,-,6|-"
+ },
+ {
+  "artist": "バ",
+  "title": "Ёжик Й",
+  "norm": "ハ",
+  "key": "ハ|ежики",
+  "twoX": false,
+  "titled": "バ",
+  "words": " バ ",
+  "strip": "バ",
+  "merge": "バ|ёжик й||0,-,6|-"
+ },
+ {
+  "artist": "【Ado】",
+  "title": "×÷ ½ Ⅻ",
+  "norm": "ado",
+  "key": "ado|½ⅻ",
+  "twoX": false,
+  "titled": "【Ado】",
+  "words": " 【ado】 ",
+  "strip": "【Ado】",
+  "merge": "【ado】|×÷ ½ ⅻ||0,-,6|-"
+ },
+ {
+  "artist": "<size=10><b>A</b></size>",
+  "title": "<ſize=1>x<br><bold>",
+  "norm": "a",
+  "key": "a|ſize1xbrbold",
+  "twoX": false,
+  "titled": "<size=10><b>A</b></size>",
+  "words": " <size=10><b>a< b>< size> ",
+  "strip": "A",
+  "merge": "<size=10><b>a</b></size>|<ſize=1>x<br><bold>||0,-,6|-"
+ },
+ {
+  "artist": "🎸 Band",
+  "title": "👨‍👩‍👧",
+  "norm": "band",
+  "key": "band|",
+  "twoX": false,
+  "titled": "🎸 Band",
+  "words": " 🎸 band ",
+  "strip": "🎸 Band",
+  "merge": "🎸 band|👨‍👩‍👧||0,-,6|-"
+ },
+ {
+  "artist": "a 　b",
+  "title": "﻿ Title  ",
+  "norm": "ab",
+  "key": "ab|title",
+  "twoX": false,
+  "titled": "a 　b",
+  "words": " a b ",
+  "strip": "a 　b",
+  "merge": "a 　b|title||0,-,6|-"
+ },
+ {
+  "artist": "",
+  "title": "",
+  "norm": "",
+  "key": "|",
+  "twoX": false,
+  "titled": "",
+  "words": "  ",
+  "strip": "",
+  "merge": "|||0,-,6|-"
+ },
+ {
+  "artist": "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxΣ",
+  "title": "AC/DC & Ozzy",
+  "norm": "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxς",
+  "key": "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxς|acdcozzy",
+  "twoX": false,
+  "titled": "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxΣ",
+  "words": " xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxς ",
+  "strip": "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxΣ",
+  "merge": "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxς|ac/dc & ozzy||0,-,6|-"
+ },
+ {
+  "artist": "Memetallica",
+  "title": "Metallica",
+  "norm": "memetallica",
+  "key": "memetallica|metallica",
+  "twoX": false,
+  "titled": "Memetallica",
+  "words": " memetallica ",
+  "strip": "Memetallica",
+  "merge": "memetallica|metallica||0,-,6|-"
+ },
+ {
+  "artist": "Nirvana (WaveGroup)",
+  "title": "nirvana",
+  "norm": "nirvanawavegroup",
+  "key": "nirvanawavegroup|nirvana",
+  "twoX": false,
+  "titled": "Nirvana (WaveGroup)",
+  "words": " nirvana wavegroup ",
+  "strip": "Nirvana (WaveGroup)",
+  "merge": "nirvana (wavegroup)|nirvana||0,-,6|-"
+ }
+]

@@ -1,4 +1,4 @@
-/** Obsažené obtížnosti chartu (písmena „emhx", viz main/core/chartlevels.ts). */
+/** Obsažené obtížnosti chartu (písmena „emhx", viz internal/chartlevels). */
 export type Level = 'e' | 'm' | 'h' | 'x'
 
 export const LEVELS: { id: Level; label: string }[] = [

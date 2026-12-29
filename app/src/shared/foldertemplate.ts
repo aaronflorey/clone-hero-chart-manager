@@ -10,7 +10,7 @@
  * složky chartu. V Clone Hero je název složky zároveň jejím místem v knihovně,
  * proto je to jedna šablona a ne dvě nastavení.
  *
- * BEZ node závislostí — modul sdílí main (skutečná instalace) i renderer (živý
+ * BEZ node závislostí — pravidla sdílí backend (skutečná instalace, internal/foldertmpl) i renderer (živý
  * náhled v Nastavení), takže náhled nikdy nemůže lhát oproti realitě.
  */
 
@@ -67,13 +67,13 @@ function tagValue(song: FolderTagSource, tag: string): string {
  * Na všech systémech stejně, ať knihovna zůstane přenositelná. Zakázané znaky
  * odstraňuje volající.
  */
-export function portableName(name: string): string {
+function portableName(name: string): string {
   const trimmed = name.replace(/[. ]+$/, '')
   return /^(con|prn|aux|nul|com[1-9]|lpt[1-9])(\..*)?$/i.test(trimmed) ? `${trimmed}_` : trimmed
 }
 
 /**
- * Očistí JEDEN segment cesty. Shodná pravidla jako `sanitize()` v library.ts,
+ * Očistí JEDEN segment cesty. Shodná pravidla jako `sanitize()` v internal/library,
  * ale prázdný vrací prázdný (ne 'Unknown') — prázdné segmenty se musí dát zahodit.
  *
  * BEZPEČNOST: zahazuje i `/` a `\`, takže hodnota tagu (např. interpret

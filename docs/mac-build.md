@@ -1,13 +1,15 @@
 # Building Chart Manager for macOS
 
-The macOS build is **unsigned** for now: Gatekeeper will block the first launch, so
-users open it with **right-click → Open** once. Auto-update is disabled on macOS
-(the app falls back to a "View release" banner that opens the download page).
+The macOS build is **unsigned** for now (signed ad hoc): Gatekeeper will block the first
+launch, so users open it with **right-click → Open** once. Auto-update is disabled on
+macOS (the app shows a "View release" banner that opens the download page).
 
-You must build on a **Mac** — electron-builder cannot produce a `.dmg` from Windows.
-Apple Silicon and Intel both work; the build targets your Mac's own architecture.
+The disk image needs a **Mac**. It runs on macOS 13.1 or later, and the build targets your
+Mac's own architecture.
 
 ## 1. Get the code and install deps
+
+Install Go 1.27.3 or later and Node.js 22.6 or later, then:
 
 ```bash
 git clone https://github.com/xlzipx/clone-hero-chart-manager
@@ -15,38 +17,40 @@ cd clone-hero-chart-manager/app
 npm install
 ```
 
-## 2. Drop in the native binaries
+## 2. Add Onyx (RB CON converter)
 
-`native/` is git-ignored, so these do not travel with the repo — place them by hand:
+Onyx is git-ignored, so it does not travel with the repo. It is required for conversion.
 
-### Onyx (RB CON converter) — required for conversion
 1. Download `onyx-<date>-macos-x64.zip` from
    <https://github.com/mtolly/onyx/releases/latest>.
-2. Unzip it and move the result (typically `Onyx.app`) into
-   `native/onyx-mac/`.
-   The app locates the `onyx` binary automatically (it searches for a file named
-   `onyx`), so the exact folder layout inside `native/onyx-mac/` doesn't matter.
+2. Unzip it into `app/resources/darwin/onyx/`. The app searches that folder for the
+   `onyx` binary, so the layout of the zip (`Onyx.app` and its documents) can stay.
 3. **Apple Silicon note:** the Onyx macOS build is Intel (x64). It runs through
    **Rosetta 2** on M-series Macs — install it once with
    `softwareupdate --install-rosetta --agree-to-license` if you don't have it.
 
-### 7-Zip (`7zz`) — required for extracting `.7z` / `.rar` downloads
-1. Download the macOS build from <https://www.7-zip.org/download.html>
-   (pick the version matching your Mac's architecture — there's a native arm64
-   `7zz` for Apple Silicon).
-2. Put the `7zz` binary directly in `native/7zip-mac/7zz`.
+## 3. Add 7-Zip (archive extraction)
 
-## 3. Build
+Also git-ignored, and required to unpack downloads.
 
 ```bash
-npm run dist:mac
+curl -fL -o /tmp/7zz-mac.tar.xz https://github.com/ip7z/7zip/releases/download/26.06/7z2606-mac.tar.xz
+mkdir -p resources/darwin/7zip
+tar -xf /tmp/7zz-mac.tar.xz -C resources/darwin/7zip 7zz License.txt
 ```
 
-Output lands in `app/dist/`:
-- `CHM-<version>-mac-<arch>.dmg` — the installer disk image
-- a `.zip` — used by electron-updater (harmless even though auto-update is off on mac)
+That `7zz` is built for Apple Silicon only. On an Intel Mac put an x64 `7zz` in the folder
+instead, for example the one from `brew install sevenzip`.
 
-## 4. First launch on a clean Mac
+## 4. Build
+
+```bash
+npm run dist
+```
+
+Output lands in `app/dist/darwin-<arch>/`: the app and `chm-<version>-<arch>.dmg`.
+
+## 5. First launch on a clean Mac
 
 Because the build is unsigned:
 1. Open the `.dmg`, drag **Clone Hero Chart Manager** to Applications.

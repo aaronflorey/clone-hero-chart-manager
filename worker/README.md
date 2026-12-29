@@ -34,8 +34,8 @@ Response:
    ```
 4. **Deploy:** `npx wrangler deploy`
    Wrangler prints the URL (e.g. `https://chm-spotify.<subdomain>.workers.dev`).
-5. Put that URL into `SPOTIFY_WORKER_URL` in
-   `app/src/main/core/spotify.ts`.
+5. Put that URL into `spotifyWorkerURL` in
+   `app/internal/sources/spotify.go`.
 
 ## Notes
 

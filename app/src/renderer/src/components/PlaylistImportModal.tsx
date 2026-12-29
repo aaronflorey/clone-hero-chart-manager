@@ -235,8 +235,6 @@ export function PlaylistImportModal(): JSX.Element | null {
     try {
       res = await window.api.resolvePlaylist(u)
     } catch (e) {
-      // Nejčastěji: běžící dev build ještě nemá nový IPC handler / preload
-      // (main + preload se nehotreloadují — nutný restart `npm run dev`).
       console.error('[playlist import] resolvePlaylist failed:', e)
       if (runId.current === myRun) {
         setPhase('input')

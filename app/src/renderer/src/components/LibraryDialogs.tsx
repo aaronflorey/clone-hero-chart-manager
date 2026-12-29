@@ -49,7 +49,7 @@ function buildPreview(
   }
   const selected = new Set(items.map((i) => i.name.toLowerCase()))
   // Obsazené názvy = sourozenci, kteří se nepřejmenovávají, + nově přidělené.
-  // `siblings` jsou jen z aktuální složky; v podsložkách kolizi ohlásí main.
+  // `siblings` jsou jen z aktuální složky; v podsložkách kolizi ohlásí backend.
   const taken = new Set(siblings.filter((n) => !selected.has(n.toLowerCase())).map((n) => n.toLowerCase()))
   return items.map((item) => {
     const { dir, leaf } = split(item.name)

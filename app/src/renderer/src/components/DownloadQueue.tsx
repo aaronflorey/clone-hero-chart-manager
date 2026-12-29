@@ -28,7 +28,7 @@ export function DownloadQueue(): JSX.Element | null {
   const [open, setOpen] = useState(true)
   // ID úloh, u kterých uživatel klikl zrušit, ale běžící krok (konverze) ještě
   // dobíhá. Dává OKAMŽITOU zpětnou vazbu „Canceling…", než dorazí finální stav
-  // z main procesu — jinak by se po kliknutí zdánlivě nic nedělo.
+  // z backendu — jinak by se po kliknutí zdánlivě nic nedělo.
   const [canceling, setCanceling] = useState<Set<string>>(new Set())
   const markCanceling = (ids: string[]): void =>
     setCanceling((prev) => new Set([...prev, ...ids]))
@@ -118,7 +118,7 @@ export function DownloadQueue(): JSX.Element | null {
           <div className="queue__list">
           {display.map((job) => {
             // „Canceling" = uživatel klikl zrušit, ale krok ještě dobíhá (job
-            // není terminální). Ukáž to hned, i než dorazí finální stav z main.
+            // není terminální). Ukáž to hned, i než dorazí finální stav z backendu.
             const isCanceling = canceling.has(job.id) && !TERMINAL.has(job.stage)
             return (
             <div className={`qjob qjob--${job.stage} ${isCanceling ? 'qjob--canceling' : ''}`} key={job.id}>
