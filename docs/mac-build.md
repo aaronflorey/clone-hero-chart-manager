@@ -9,12 +9,13 @@ Mac's own architecture.
 
 ## 1. Get the code and install deps
 
-Install Go 1.27.3 or later and Node.js 22.6 or later, then:
+Install [mise](https://mise.jdx.dev), then:
 
 ```bash
 git clone https://github.com/xlzipx/clone-hero-chart-manager
-cd clone-hero-chart-manager/app
-npm install
+cd clone-hero-chart-manager
+mise trust
+mise run setup
 ```
 
 ## 2. Add Onyx (RB CON converter)
@@ -35,8 +36,8 @@ Also git-ignored, and required to unpack downloads.
 
 ```bash
 curl -fL -o /tmp/7zz-mac.tar.xz https://github.com/ip7z/7zip/releases/download/26.06/7z2606-mac.tar.xz
-mkdir -p resources/darwin/7zip
-tar -xf /tmp/7zz-mac.tar.xz -C resources/darwin/7zip 7zz License.txt
+mkdir -p app/resources/darwin/7zip
+tar -xf /tmp/7zz-mac.tar.xz -C app/resources/darwin/7zip 7zz License.txt
 ```
 
 That `7zz` is built for Apple Silicon only. On an Intel Mac put an x64 `7zz` in the folder
@@ -45,10 +46,10 @@ instead, for example the one from `brew install sevenzip`.
 ## 4. Build
 
 ```bash
-npm run dist
+mise run build
 ```
 
-Output lands in `app/dist/darwin-<arch>/`: the app and `chm-<version>-<arch>.dmg`.
+Output lands in `app/build/darwin-<arch>/`: the app and `chm-<version>-<arch>.dmg`.
 
 ## 5. First launch on a clean Mac
 

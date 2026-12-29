@@ -1,0 +1,57 @@
+#!/usr/bin/env bash
+#MISE description="Build Clone Hero Chart Manager (mise run build) and install it for the current user. macOS: replaces Clone Hero Chart Manager.app in CHM_APP_DIR (default /Applications). Linux: installs into ~/.local with the build's install.sh. Windows (from Git Bash): runs the per-user installer silently"
+#MISE dir="{{config_root}}/app"
+#MISE depends=["build"]
+set -euo pipefail
+
+app_name="Clone Hero Chart Manager" # "name" in the MyGo configuration
+slug="chm"                          # its "slug", by default the name in lower case with hyphens
+out="build"                         # its "out"
+
+goos="$(go env GOOS)"
+goarch="$(go env GOARCH)"
+dir="$out/$goos-$goarch"
+
+case "$goos" in
+  darwin)
+    src="$dir/$app_name.app"
+    app_dir="${CHM_APP_DIR:-/Applications}"
+    app="$app_dir/$app_name.app"
+    if [ ! -d "$src" ]; then
+      echo "$src is missing: 'mise run build' did not produce the app bundle." >&2
+      exit 1
+    fi
+    mkdir -p "$app_dir"
+    rm -rf "$app"
+    # ditto keeps the bundle's signature, symlinks and extended attributes.
+    ditto "$src" "$app"
+    echo "app: $app"
+    ;;
+  linux)
+    archive=("$dir/$slug"-*-"linux-$goarch.tar.gz")
+    if [ ! -f "${archive[0]}" ]; then
+      echo "the archive is missing from $dir: 'mise run build' did not produce it." >&2
+      exit 1
+    fi
+    # install.sh puts the app and its desktop entry under ~/.local, and refuses
+    # to run as root.
+    sh "$dir/install.sh" "${archive[0]}"
+    ;;
+  windows)
+    setup=("$dir/$slug"-setup-*-"$goarch.exe")
+    if [ ! -f "${setup[0]}" ]; then
+      echo "the installer is missing from $dir: 'mise run build' did not produce it." >&2
+      exit 1
+    fi
+    # A silent per-user install into %LOCALAPPDATA%\Programs, or into the folder
+    # of the installed version. Start-Process -Wait because the installer is a
+    # GUI program that Git Bash does not wait for.
+    setup_path="$(cygpath -w "${setup[0]}")"
+    powershell.exe -NoProfile -Command "Start-Process -Wait -FilePath '$setup_path' -ArgumentList '/S'"
+    echo "installed: ${setup[0]}"
+    ;;
+  *)
+    echo "no install steps for $goos." >&2
+    exit 1
+    ;;
+esac

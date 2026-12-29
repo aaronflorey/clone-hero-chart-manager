@@ -1,0 +1,51 @@
+[tools]
+betterleaks = "2.0.3"
+go = "1.27.3"
+golangci-lint = "2.16.0"
+hk = "2.19.0"
+ls-lint = "2.3.2"
+node = "24.24.0"
+"npm:sort-package-json" = "4.2.1"
+pinact = "5.0.2"
+pkl = "0.33.2"
+shellcheck = "0.12.0"
+shfmt = "3.15.0"
+tombi = "1.12.9"
+zizmor = "1.33.1"
+
+[env]
+BETTERLEAKS_CONFIG = "{{ config_root }}/.betterleaks.toml"
+# The hooks call the linters installed in app/ by name.
+_.path = ["{{ config_root }}/app/node_modules/.bin"]
+
+[tasks.setup]
+description = "Install dependencies and Git hooks"
+depends = ["deps"]
+run = "hk install --mise"
+
+[tasks.deps]
+description = "Install all project dependencies"
+run = ["npm ci --prefix app", "npm ci --prefix worker", "go -C app mod download"]
+
+[tasks.dev]
+description = "Run the app from source with live reload; on macOS, signed so it keeps its permissions"
+dir = "app"
+run = "go tool mygo dev"
+
+[tasks.seed]
+description = "Build the bundled catalog snapshot from both databases, unless it is younger than a week"
+dir = "app"
+run = "go run ./cmd/seedgen"
+
+[tasks.generate]
+description = "Rewrite the TypeScript client after a change to the methods the UI calls"
+dir = "app"
+run = "go tool mygo generate"
+
+[tasks.check]
+description = "Run every lint, format and type check"
+run = ["hk check --all", "npm run typecheck --prefix app"]
+
+[tasks.fix]
+description = "Apply automatic lint and format fixes"
+run = "hk fix --all"

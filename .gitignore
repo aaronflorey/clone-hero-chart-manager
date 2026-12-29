@@ -1,7 +1,9 @@
 # Dependencies & build output
 app/node_modules/
 app/out/
-app/dist/
+app/build/*-*/
+app/build/*.zip
+app/build/SHA256SUMS
 app/dist-web/
 app/.mygo/
 app/mygo_windows_*.syso
@@ -42,5 +44,5 @@ how it works video/
 # Náhodné screenshoty
 pages/Screenshot*.png
 
-# Seed lokalniho katalogu (generuje `npm run seed`, ~40 MB - negitovat)
+# Seed lokalniho katalogu (generuje `mise run seed`, ~40 MB - negitovat)
 app/build/catalog-seed.db.gz

@@ -6,8 +6,8 @@ needs no separate install.
 
 ## Requirements
 
-- Go 1.27.3 or later.
-- Node.js 22.6 or later (CI uses 24).
+- [mise](https://mise.jdx.dev), which installs the pinned Go, Node.js and linters from
+  `mise.toml`.
 - Linux: GTK 4.14 or later and WebKitGTK 6.0 to run the app
   (`sudo apt install libwebkitgtk-6.0-4 gstreamer1.0-libav`; without the second,
   song previews stay silent).
@@ -43,25 +43,27 @@ a build without it cannot extract archives. The tests use it too: the copy below
 ## Build
 
 ```bash
-cd app
-npm install
-npm run dev     # run with live reload
-npm run dist    # package for this machine into app/dist/<os>-<arch>/
+mise run setup          # install dependencies and Git hooks
+mise run dev            # run with live reload
+mise run test
+mise run check          # lint, formatting and types; `mise run fix` applies fixes
+mise run build          # package for this machine into app/build/<os>-<arch>/
+mise run build:install  # build and install for the current user
 ```
 
 Windows and Linux can be built from any system:
 
 ```bash
-npm run seed
+mise run seed
+cd app
 go tool mygo build -platform windows/amd64,linux/amd64
 ```
 
-`npm run seed` crawls both databases into the bundled catalog snapshot
+`mise run seed` crawls both databases into the bundled catalog snapshot
 (`app/build/catalog-seed.db.gz`). It needs network access and takes a few minutes; a
-snapshot younger than a week is kept. `npm run dist` runs it for you.
+snapshot younger than a week is kept. `mise run build` runs it for you.
 
-`npm run typecheck` and `go test ./...` check the UI and the Go code. `npm run generate`
-rewrites `src/renderer/src/mygo.ts` after a change to the methods the UI calls.
+`mise run generate` rewrites `app/src/renderer/src/mygo.ts` after a change to the methods the UI calls.
 
 ## Releases
 
@@ -103,7 +105,7 @@ Errors are reported to Sentry only when there is a DSN. Release builds take the
 `SENTRY_DSN` from the environment the app starts in. To compile a DSN into a local build:
 
 ```bash
-MYGO_LDFLAGS="-X github.com/auron-labs/mygo/framework/errorreport.buildDSN=<dsn>" npm run dist
+MYGO_LDFLAGS="-X github.com/auron-labs/mygo/framework/errorreport.buildDSN=<dsn>" mise run build
 ```
 
 ## Project layout
