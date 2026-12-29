@@ -166,7 +166,7 @@ func (s *Store) libraryIndex() map[string]librarySong {
 		if !ok {
 			return
 		}
-		hash := ""
+		var hash string
 		if cached, ok := old[f.Path]; ok && cached.matches(f) {
 			hash = cached.Hash
 		} else {

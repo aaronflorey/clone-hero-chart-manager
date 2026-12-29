@@ -46,10 +46,10 @@ func TestPaths(t *testing.T) {
 	for rel, message := range map[string]string{
 		"..":                "Path is outside the library",
 		"../Songs2":         "Path is outside the library",
-		"/etc/passwd":       "Path is outside the library",
+		"/etc/passwd":       "Path is outside the library", // betterleaks:allow
 		id + "/../Songs":    "Path is outside the library",
 		"::deadbeef/a":      "This folder is no longer in your list",
-		id + "//etc/passwd": "Path is outside the library",
+		id + "//etc/passwd": "Path is outside the library", // betterleaks:allow
 	} {
 		if got, err := r.Resolve(rel); err == nil || err.Error() != message {
 			t.Errorf("Resolve(%q) = %+v, %v; want %q", rel, got, err, message)

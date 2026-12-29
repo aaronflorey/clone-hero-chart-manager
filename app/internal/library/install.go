@@ -281,9 +281,9 @@ func (l *Library) installFolders(sourceRoot string, folders []string, song model
 			return nil, err
 		}
 		// A link to a song elsewhere in the content stands for that song.
-		if real, err := filepath.EvalSymlinks(folder); err == nil {
-			if root, err := filepath.EvalSymlinks(sourceRoot); err == nil && (real == root || within(real, root)) {
-				folder = real
+		if resolved, err := filepath.EvalSymlinks(folder); err == nil {
+			if root, err := filepath.EvalSymlinks(sourceRoot); err == nil && (resolved == root || within(resolved, root)) {
+				folder = resolved
 			}
 		}
 		if err := copyTree(folder, dest, sourceRoot); err != nil {

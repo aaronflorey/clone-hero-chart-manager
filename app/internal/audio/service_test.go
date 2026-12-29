@@ -402,17 +402,21 @@ func TestSurroundVorbis(t *testing.T) {
 		left, right func(tone func(amplitude, hz float64) float64) float64
 	}{
 		// FL, FR, FC, LFE, BL, BR: the LFE is left out.
-		"surround51.ogg": {-17.0, 0.4066,
+		"surround51.ogg": {
+			-17.0, 0.4066,
 			func(tone func(a, hz float64) float64) float64 {
 				return tone(0.3, 400) + half*(tone(0.15, 800)+tone(0.1, 1000))
 			},
 			func(tone func(a, hz float64) float64) float64 {
 				return tone(0.2, 600) + half*(tone(0.15, 800)+tone(0.05, 1200))
-			}},
+			},
+		},
 		// FL, FR, FC: only the front pair is heard.
-		"surround30.ogg": {-18.5, 0.3087,
+		"surround30.ogg": {
+			-18.5, 0.3087,
 			func(tone func(a, hz float64) float64) float64 { return tone(0.3, 400) },
-			func(tone func(a, hz float64) float64) float64 { return tone(0.2, 600) }},
+			func(tone func(a, hz float64) float64) float64 { return tone(0.2, 600) },
+		},
 	} {
 		data := fixture(t, name)
 		path := filepath.Join(songs, name, "song.ogg")

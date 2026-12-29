@@ -1,61 +1,73 @@
-import { useEffect, useMemo, useState } from 'react'
-import { useStore } from '../store'
-import { Icon } from './Icon'
+import { useEffect, useMemo, useState } from "react";
+
+import { useStore } from "../store";
+import { Icon } from "./Icon";
 
 export function LocalDropModal(): JSX.Element | null {
-  const pending = useStore((s) => s.pendingLocal)
-  const folders = useStore((s) => s.folders)
-  const foldersLoading = useStore((s) => s.foldersLoading)
-  const lastSubfolder = useStore((s) => s.lastSubfolder)
-  const confirm = useStore((s) => s.confirmLocalDrop)
-  const cancel = useStore((s) => s.cancelLocalDrop)
+  const pending = useStore((s) => s.pendingLocal);
+  const folders = useStore((s) => s.folders);
+  const foldersLoading = useStore((s) => s.foldersLoading);
+  const lastSubfolder = useStore((s) => s.lastSubfolder);
+  const confirm = useStore((s) => s.confirmLocalDrop);
+  const cancel = useStore((s) => s.cancelLocalDrop);
 
-  const [artist, setArtist] = useState('')
-  const [title, setTitle] = useState('')
-  const [selected, setSelected] = useState<string>(lastSubfolder)
-  const [newFolder, setNewFolder] = useState('')
-  const [filter, setFilter] = useState('')
+  const [artist, setArtist] = useState("");
+  const [title, setTitle] = useState("");
+  const [selected, setSelected] = useState<string>(lastSubfolder);
+  const [newFolder, setNewFolder] = useState("");
+  const [filter, setFilter] = useState("");
 
   useEffect(() => {
     if (pending) {
-      setArtist(pending.suggestedArtist)
-      setTitle(pending.suggestedTitle)
-      setSelected(lastSubfolder)
-      setNewFolder('')
-      setFilter('')
+      setArtist(pending.suggestedArtist);
+      setTitle(pending.suggestedTitle);
+      setSelected(lastSubfolder);
+      setNewFolder("");
+      setFilter("");
     }
-  }, [pending, lastSubfolder])
+  }, [pending, lastSubfolder]);
 
   const filtered = useMemo(
     () => folders.filter((f) => f.toLowerCase().includes(filter.toLowerCase())),
     [folders, filter]
-  )
+  );
 
-  if (!pending) return null
-
-  const target = newFolder.trim() || selected
-  const submit = (): void => {
-    void confirm(artist, title, target)
+  if (!pending) {
+    return null;
   }
+
+  const target = newFolder.trim() || selected;
+
+  const submit = (): void => {
+    void confirm(artist, title, target);
+  };
 
   return (
     <div
       className="modal-overlay"
       onMouseDown={(e) => {
-        if (e.target === e.currentTarget) cancel()
+        if (e.target === e.currentTarget) {
+          cancel();
+        }
       }}
     >
       <div
         className="modal modal--folder"
         onMouseDown={(e) => e.stopPropagation()}
         onKeyDown={(e) => {
-          if (e.key === 'Enter' && (e.target as HTMLElement).tagName !== 'INPUT') {
-            e.preventDefault()
-            e.stopPropagation() // nesmí propadnout na window handler
-            if (!e.repeat) submit()
-          } else if (e.key === 'Escape') {
-            e.stopPropagation() // jinak window handler schová celé okno aplikace
-            cancel()
+          if (
+            e.key === "Enter" &&
+            (e.target as HTMLElement).tagName !== "INPUT"
+          ) {
+            e.preventDefault();
+            e.stopPropagation(); // nesmí propadnout na window handler
+
+            if (!e.repeat) {
+              submit();
+            }
+          } else if (e.key === "Escape") {
+            e.stopPropagation(); // jinak window handler schová celé okno aplikace
+            cancel();
           }
         }}
       >
@@ -100,10 +112,10 @@ export function LocalDropModal(): JSX.Element | null {
 
           <div className="folder-list">
             <button
-              className={`folder-item ${selected === '' && !newFolder ? 'folder-item--sel' : ''}`}
+              className={`folder-item ${selected === "" && !newFolder ? "folder-item--sel" : ""}`}
               onClick={() => {
-                setSelected('')
-                setNewFolder('')
+                setSelected("");
+                setNewFolder("");
               }}
             >
               <Icon name="folder" size={15} /> <em>(Songs root)</em>
@@ -116,15 +128,15 @@ export function LocalDropModal(): JSX.Element | null {
               filtered.map((f) => (
                 <button
                   key={f}
-                  className={`folder-item ${selected === f && !newFolder ? 'folder-item--sel' : ''}`}
+                  className={`folder-item ${selected === f && !newFolder ? "folder-item--sel" : ""}`}
                   onClick={() => {
-                    setSelected(f)
-                    setNewFolder('')
+                    setSelected(f);
+                    setNewFolder("");
                   }}
                   onDoubleClick={() => {
-                    setSelected(f)
-                    setNewFolder('')
-                    void confirm(artist, title, f)
+                    setSelected(f);
+                    setNewFolder("");
+                    void confirm(artist, title, f);
                   }}
                 >
                   <Icon name="folder" size={15} /> {f}
@@ -152,10 +164,10 @@ export function LocalDropModal(): JSX.Element | null {
               ? `Create & install → ${newFolder.trim()}`
               : target
                 ? `Install → ${target}`
-                : 'Install to root'}
+                : "Install to root"}
           </button>
         </div>
       </div>
     </div>
-  )
+  );
 }

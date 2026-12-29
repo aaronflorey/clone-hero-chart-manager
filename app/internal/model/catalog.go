@@ -1,3 +1,4 @@
+// Package model holds the types shared by the services and the UI.
 package model
 
 // Database is a chart source database.

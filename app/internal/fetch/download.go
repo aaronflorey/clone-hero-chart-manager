@@ -462,7 +462,7 @@ func (d *Downloader) attempt(ctx context.Context, link, destPath string, onProgr
 	case body.err == nil && err != nil:
 		return transfer{}, fmt.Errorf("save download: %w", err)
 	// A body shorter than announced is judged by its size.
-	case body.err != nil && !(body.total > 0 && errors.Is(body.err, io.ErrUnexpectedEOF)):
+	case body.err != nil && (body.total <= 0 || !errors.Is(body.err, io.ErrUnexpectedEOF)):
 		return transfer{}, unreachable(ctx, body.err)
 	}
 

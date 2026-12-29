@@ -32,14 +32,14 @@ type thumbCache struct {
 	items map[string]*string
 }
 
-func (c *thumbCache) get(key string, make func() *string) *string {
+func (c *thumbCache) get(key string, render func() *string) *string {
 	c.mu.Lock()
 	v, ok := c.items[key]
 	c.mu.Unlock()
 	if ok {
 		return v
 	}
-	v = make()
+	v = render()
 	c.mu.Lock()
 	defer c.mu.Unlock()
 	if c.items == nil {

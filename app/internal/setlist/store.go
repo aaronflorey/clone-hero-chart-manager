@@ -260,8 +260,10 @@ func (s *Store) Songs(name string) ([]model.PlaylistSong, error) {
 		if now := (knownName{song.artist, song.title}); song.title != "" && (!remembered || known != now) {
 			s.names.Put(e.Hash, now)
 		}
-		out = append(out, model.PlaylistSong{Hash: e.Hash, Artist: song.artist, Title: song.title, Found: true,
-			Rel: filepath.ToSlash(relative(root, song.dir))})
+		out = append(out, model.PlaylistSong{
+			Hash: e.Hash, Artist: song.artist, Title: song.title, Found: true,
+			Rel: filepath.ToSlash(relative(root, song.dir)),
+		})
 	}
 	return out, nil
 }

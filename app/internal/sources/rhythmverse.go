@@ -340,11 +340,13 @@ func levels(diffs any) *string {
 
 func joinLevels(found map[string]bool) string {
 	out := ""
+	var outSb343 strings.Builder
 	for _, l := range []string{"e", "m", "h", "x"} {
 		if found[l] {
-			out += l
+			outSb343.WriteString(l)
 		}
 	}
+	out += outSb343.String()
 	return out
 }
 

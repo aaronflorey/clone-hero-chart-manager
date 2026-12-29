@@ -179,14 +179,16 @@ func service(t *testing.T, updater *fakeUpdater, goos string, handler http.Handl
 }
 
 func TestCheckDownloadAndRestart(t *testing.T) {
-	updater := &fakeUpdater{enabled: true, found: &update.Available{Version: "2.0.0",
+	updater := &fakeUpdater{enabled: true, found: &update.Available{
+		Version: "2.0.0",
 		Install: func(_ context.Context, progress func(int64, int64)) error {
 			progress(1, 0) // size unknown
 			progress(1, 3)
 			progress(1, 3)
 			progress(3, 3)
 			return nil
-		}}}
+		},
+	}}
 	s, events := service(t, updater, "windows", latest("v9.9.9"))
 	ctx := context.Background()
 
@@ -217,8 +219,10 @@ func TestCheckDownloadAndRestart(t *testing.T) {
 }
 
 func TestFailedDownloadOffersTheReleasePage(t *testing.T) {
-	updater := &fakeUpdater{enabled: true, found: &update.Available{Version: "2.0.0",
-		Install: func(context.Context, func(int64, int64)) error { return errors.New("bad signature") }}}
+	updater := &fakeUpdater{enabled: true, found: &update.Available{
+		Version: "2.0.0",
+		Install: func(context.Context, func(int64, int64)) error { return errors.New("bad signature") },
+	}}
 	s, events := service(t, updater, "linux", latest("v2.0.0"))
 	ctx := context.Background()
 	s.CheckNow(ctx)
@@ -242,8 +246,10 @@ func TestFailedDownloadOffersTheReleasePage(t *testing.T) {
 // Installing again would replace the version kept for rolling back with the new one.
 func TestInstalledVersionIsNotInstalledAgain(t *testing.T) {
 	var installs atomic.Int32
-	updater := &fakeUpdater{enabled: true, found: &update.Available{Version: "2.0.0",
-		Install: func(context.Context, func(int64, int64)) error { installs.Add(1); return nil }}}
+	updater := &fakeUpdater{enabled: true, found: &update.Available{
+		Version: "2.0.0",
+		Install: func(context.Context, func(int64, int64)) error { installs.Add(1); return nil },
+	}}
 	s, events := service(t, updater, "windows", latest("v2.0.0"))
 	ctx := context.Background()
 	s.CheckNow(ctx)
@@ -295,6 +301,9 @@ func TestCheckNowWithoutANewerVersion(t *testing.T) {
 	s, events := service(t, &fakeUpdater{enabled: true}, "windows", latest("v9.0.0"))
 	if got := s.CheckNow(context.Background()); got.Status != model.UpdateStatusUpToDate || got.Version != "1.0.0" {
 		t.Errorf("updater up to date: %+v", got)
+	}
+	if got := events.drain(); len(got) != 0 {
+		t.Errorf("updater events = %+v", got)
 	}
 	s, events = service(t, &fakeUpdater{}, "linux", latest("v1.0.0"))
 	if got := s.CheckNow(context.Background()); got.Status != model.UpdateStatusUpToDate || got.Version != "1.0.0" {

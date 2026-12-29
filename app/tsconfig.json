@@ -17,5 +17,10 @@
       "@shared/*": ["src/shared/*"]
     }
   },
-  "include": ["src/renderer/**/*", "src/shared/**/*", "vite.config.ts", "mygo.config.ts"]
+  "include": [
+    "src/renderer/**/*",
+    "src/shared/**/*",
+    "vite.config.ts",
+    "mygo.config.ts"
+  ]
 }

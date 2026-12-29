@@ -8,20 +8,21 @@
 
 /** Bezpečně vytáhne lidsky čitelný text z chycené chyby. */
 export function errMsg(e: unknown): string {
-  return e instanceof Error ? e.message : String(e)
+  return e instanceof Error ? e.message : String(e);
 }
 
 /** Zaručí `Error` instanci — hodí se před `reject(...)` / `throw ...`, kde chceme
  *  vždy pořádný Error (se stackem), i když nám přišlo něco jiného. */
 export function asError(e: unknown): Error {
-  return e instanceof Error ? e : new Error(String(e))
+  return e instanceof Error ? e : new Error(String(e));
 }
 
 /** Hláška „nemáš připojení" — JEDEN zdroj pravdy. Používá ji jak `userMsg`
  *  (překlad chycené síťové chyby), tak rychlý offline‑fail v rendereru, který
  *  request vůbec neodešle, když `navigator.onLine === false` (jinak by uživatel
  *  koukal na skeleton až do 30–45s timeoutu, než by se tahle věta objevila). */
-export const OFFLINE_MSG = 'No connection to the internet. Check your network and try again.'
+export const OFFLINE_MSG =
+  "No connection to the internet. Check your network and try again.";
 
 /**
  * Text chyby určený UŽIVATELI — s vysvětlením tam,
@@ -29,23 +30,32 @@ export const OFFLINE_MSG = 'No connection to the internet. Check your network an
  * jinak viděl „HTTP 502" a myslel si, že je rozbitá appka.
  */
 export function userMsg(e: unknown): string {
-  const raw = errMsg(e).trim()
+  const raw = errMsg(e).trim();
 
-  const api = /(RhythmVerse|Chorus Encore) API returned HTTP (\d{3})/i.exec(raw)
+  const api = /(RhythmVerse|Chorus Encore) API returned HTTP (\d{3})/i.exec(
+    raw
+  );
+
   if (api) {
-    const service = api[1]
-    const code = Number(api[2])
+    const service = api[1];
+    const code = Number(api[2]);
+
     if (code >= 500) {
-      return `${service} is temporarily down (server error ${code}). Nothing is wrong on your side, try again later.`
+      return `${service} is temporarily down (server error ${code}). Nothing is wrong on your side, try again later.`;
     }
+
     if (code === 429) {
-      return `${service} is getting too many requests right now. Wait a moment and try again.`
+      return `${service} is getting too many requests right now. Wait a moment and try again.`;
     }
-    return `${service} could not be reached (HTTP ${code}).`
+
+    return `${service} could not be reached (HTTP ${code}).`;
   }
 
-  if (/fetch failed|ENOTFOUND|ECONNREFUSED|ETIMEDOUT|EAI_AGAIN|network/i.test(raw)) {
-    return OFFLINE_MSG
+  if (
+    /fetch failed|ENOTFOUND|ECONNREFUSED|ETIMEDOUT|EAI_AGAIN|network/i.test(raw)
+  ) {
+    return OFFLINE_MSG;
   }
-  return raw
+
+  return raw;
 }

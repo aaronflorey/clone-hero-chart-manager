@@ -27,7 +27,8 @@ type Search struct {
 
 // Search searches one chart database, or both.
 func (s *Search) Search(ctx context.Context, text string, page, records int, system model.RhythmVerseSystem, database model.Database,
-	filters *model.SearchFilters, sort model.SortKey, sortDir model.SortDir) (model.SearchResponse, error) {
+	filters *model.SearchFilters, sort model.SortKey, sortDir model.SortDir,
+) (model.SearchResponse, error) {
 	return sources.Search(ctx, s.rv, s.enchor, sources.Query{
 		Text: text, Page: page, Records: records, System: system, Database: database,
 		Filters: filters, Sort: sort, SortDir: sortDir,

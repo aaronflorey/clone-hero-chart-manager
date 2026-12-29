@@ -412,8 +412,10 @@ func TestDriveFolder(t *testing.T) {
 	link := "https://drive.google.com/drive/folders/ROOT"
 	id := f.m.Enqueue(model.SongResult{Artist: "A", Title: "T", DownloadURL: &link}, "Sub", model.EnqueueOptions{})
 	f.end(id)
-	want := []string{"queued", "downloading Downloading Google Drive folder…", "downloading Downloading song.ini",
-		"installing Installing into library…", "done Done (1 song)"}
+	want := []string{
+		"queued", "downloading Downloading Google Drive folder…", "downloading Downloading song.ini",
+		"installing Installing into library…", "done Done (1 song)",
+	}
 	if got := f.steps(id); !slices.Equal(got, want) {
 		t.Errorf("steps %q", got)
 	}

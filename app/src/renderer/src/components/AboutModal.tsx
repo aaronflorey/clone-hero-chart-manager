@@ -1,16 +1,17 @@
-import { useEffect, useState } from 'react'
-import githubLogo from '../assets/github.svg'
-import redditLogo from '../assets/reddit_logo.png'
-import xLogo from '../assets/X_logo.jpg'
-import zipeekLogo from '../assets/zipeek_logo.webp'
-import { useStore } from '../store'
-import { IS_LINUX, IS_MAC } from '../platform'
-import { Icon } from './Icon'
+import { useEffect, useState } from "react";
 
-const REPO_URL = 'https://github.com/xlzipx/clone-hero-chart-manager'
-const STUDIO_URL = 'https://github.com/xlzipx/clone-hero-chart-studio'
-const X_URL = 'https://x.com/xlZiPx'
-const REDDIT_URL = 'https://www.reddit.com/user/xlZiPx/'
+import githubLogo from "../assets/github.svg";
+import redditLogo from "../assets/reddit_logo.png";
+import xLogo from "../assets/X_logo.jpg";
+import zipeekLogo from "../assets/zipeek_logo.webp";
+import { IS_LINUX, IS_MAC } from "../platform";
+import { useStore } from "../store";
+import { Icon } from "./Icon";
+
+const REPO_URL = "https://github.com/xlzipx/clone-hero-chart-manager";
+const STUDIO_URL = "https://github.com/xlzipx/clone-hero-chart-studio";
+const X_URL = "https://x.com/xlZiPx";
+const REDDIT_URL = "https://www.reddit.com/user/xlZiPx/";
 
 // GitHub logo přes CSS masku (ne <img>): jednobarevné SVG by přes <img> NEzdědilo
 // currentColor a vyšlo by natvrdo skoro černé = na tmavém neviditelné. Maskou barvu
@@ -21,43 +22,52 @@ const REDDIT_URL = 'https://www.reddit.com/user/xlZiPx/'
 // nevyjde najevo (tam se servíruje jako cesta k souboru).
 const GH_MASK = {
   WebkitMaskImage: `url("${githubLogo}")`,
-  maskImage: `url("${githubLogo}")`
-}
+  maskImage: `url("${githubLogo}")`,
+};
 
 // Hodnoty projektu jedním pohledem. Krátká slova schválně — je to signál, ne text.
-const VALUES = ['Free', 'Open source', 'No ads', 'No accounts']
+const VALUES = ["Free", "Open source", "No ads", "No accounts"];
 
 // Co appka umí. Odrážky místo odstavce: tohle si nikdo nečte, tohle si scanuje.
 const FEATURES = [
-  'Search RhythmVerse and Chorus Encore together, or one at a time.',
-  'Preview a song before you download it, so you know what you are getting.',
-  'Rock Band charts are converted to Clone Hero for you.',
-  'Paste a Spotify playlist and get a chart for every song that has one.',
-  'Keep the library tidy: duplicates, setlists, metadata and artwork.'
-]
+  "Search RhythmVerse and Chorus Encore together, or one at a time.",
+  "Preview a song before you download it, so you know what you are getting.",
+  "Rock Band charts are converted to Clone Hero for you.",
+  "Paste a Spotify playlist and get a chart for every song that has one.",
+  "Keep the library tidy: duplicates, setlists, metadata and artwork.",
+];
 
 /** About okno — otevírá se klikem na logo v titlebaru. */
 export function AboutModal(): JSX.Element | null {
-  const show = useStore((s) => s.showAbout)
-  const close = useStore((s) => s.setShowAbout)
-  const [version, setVersion] = useState('')
+  const show = useStore((s) => s.showAbout);
+  const close = useStore((s) => s.setShowAbout);
+  const [version, setVersion] = useState("");
 
   useEffect(() => {
-    if (show) void window.api.appVersion().then(setVersion)
-  }, [show])
+    if (show) {
+      void window.api.appVersion().then(setVersion);
+    }
+  }, [show]);
 
-  if (!show) return null
+  if (!show) {
+    return null;
+  }
 
-  const open = (url: string) => (): void => window.api.openExternal(url)
+  const open = (url: string) => (): void => window.api.openExternal(url);
 
   return (
     <div
       className="modal-overlay"
       onMouseDown={(e) => {
-        if (e.target === e.currentTarget) close(false)
+        if (e.target === e.currentTarget) {
+          close(false);
+        }
       }}
     >
-      <div className="modal modal--about" onMouseDown={(e) => e.stopPropagation()}>
+      <div
+        className="modal modal--about"
+        onMouseDown={(e) => e.stopPropagation()}
+      >
         <div className="modal__head">
           <h2>
             <Icon name="info" size={18} /> About
@@ -80,21 +90,22 @@ export function AboutModal(): JSX.Element | null {
                 <i />
               </span>
               <span className="brand-text about__name">
-                <span className="brand-w1">Chart</span> <span className="brand-w2">Manager</span>
+                <span className="brand-w1">Chart</span>{" "}
+                <span className="brand-w2">Manager</span>
                 <span className="brand-dot">.</span>
               </span>
             </div>
             <div className="about__meta">
               {version ? <span className="about__ver">v{version}</span> : null}
               <span>MIT licence</span>
-              <span>{IS_MAC ? 'macOS' : IS_LINUX ? 'Linux' : 'Windows'}</span>
+              <span>{IS_MAC ? "macOS" : IS_LINUX ? "Linux" : "Windows"}</span>
             </div>
           </div>
 
           <p className="about__lead">
-            One place to find, preview, download and organise charts for Clone Hero and YARG.
-            Search two catalogues at once, drop in a Spotify playlist, and keep your Songs folder
-            tidy.
+            One place to find, preview, download and organise charts for Clone
+            Hero and YARG. Search two catalogues at once, drop in a Spotify
+            playlist, and keep your Songs folder tidy.
           </p>
 
           <div className="about__values">
@@ -122,7 +133,11 @@ export function AboutModal(): JSX.Element | null {
               onClick={open(STUDIO_URL)}
               title="View Chart Studio on GitHub"
             >
-              <span className="about__ghicon" style={GH_MASK} aria-hidden="true" />
+              <span
+                className="about__ghicon"
+                style={GH_MASK}
+                aria-hidden="true"
+              />
               Chart Studio
               <Icon name="external" size={13} className="about__ghgo" />
             </button>
@@ -132,7 +147,11 @@ export function AboutModal(): JSX.Element | null {
               onClick={open(REPO_URL)}
               title="View Chart Manager on GitHub"
             >
-              <span className="about__ghicon" style={GH_MASK} aria-hidden="true" />
+              <span
+                className="about__ghicon"
+                style={GH_MASK}
+                aria-hidden="true"
+              />
               Chart Manager
               <Icon name="external" size={13} className="about__ghgo" />
             </button>
@@ -145,9 +164,9 @@ export function AboutModal(): JSX.Element | null {
               <span className="about__studiotag">Chart editor</span>
             </div>
             <p className="about__studiodesc">
-              Build and edit your own charts with a built‑in engine: drums and 5‑fret
-              guitar/bass, in 2D, 3D and split views. Pull audio from a link, sync
-              lyrics, and playtest without ever leaving the editor.
+              Build and edit your own charts with a built‑in engine: drums and
+              5‑fret guitar/bass, in 2D, 3D and split views. Pull audio from a
+              link, sync lyrics, and playtest without ever leaving the editor.
             </p>
           </div>
 
@@ -162,7 +181,9 @@ export function AboutModal(): JSX.Element | null {
                 <img className="about__avatar" src={zipeekLogo} alt="" />
                 <span className="about__whotexts">
                   <span className="about__whoname">ZIPEEK</span>
-                  <span className="about__whorole">Creator of Chart Manager</span>
+                  <span className="about__whorole">
+                    Creator of Chart Manager
+                  </span>
                 </span>
               </div>
               <div className="about__socials">
@@ -183,12 +204,18 @@ export function AboutModal(): JSX.Element | null {
           </div>
 
           <p className="about__credits">
-            Charts come from{' '}
-            <button className="about__link" onClick={open('https://rhythmverse.co')}>
+            Charts come from{" "}
+            <button
+              className="about__link"
+              onClick={open("https://rhythmverse.co")}
+            >
               RhythmVerse
-            </button>{' '}
-            and{' '}
-            <button className="about__link" onClick={open('https://www.enchor.us')}>
+            </button>{" "}
+            and{" "}
+            <button
+              className="about__link"
+              onClick={open("https://www.enchor.us")}
+            >
               Chorus Encore
             </button>
             . Not affiliated with either, nor with Clone Hero or Harmonix.
@@ -196,5 +223,5 @@ export function AboutModal(): JSX.Element | null {
         </div>
       </div>
     </div>
-  )
+  );
 }

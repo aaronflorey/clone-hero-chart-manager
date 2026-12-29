@@ -146,7 +146,7 @@ func firstTruthy(vs ...any) any {
 	return nil
 }
 
-// coalesce is a ?? b ?? …
+// coalesce is a ?? b ?? ….
 func coalesce(vs ...any) any {
 	for _, v := range vs {
 		if v != nil {

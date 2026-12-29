@@ -141,7 +141,7 @@ func TestDownloadCanceledMidway(t *testing.T) {
 	ctx, cancel := context.WithCancel(context.Background())
 	defer cancel()
 	_, err := downloader.DownloadTo(ctx, "https://host.test/a", filepath.Join(t.TempDir(), "f"), func(fetch.Progress) { cancel() })
-	if err != context.Canceled {
+	if !errors.Is(err, context.Canceled) {
 		t.Errorf("got %v", err)
 	}
 }

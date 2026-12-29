@@ -100,7 +100,7 @@ func TestSearchBoth(t *testing.T) {
 			provider := func(down bool, body string) string {
 				return serve(t, func(w http.ResponseWriter, _ *http.Request) {
 					if down {
-						w.WriteHeader(500)
+						w.WriteHeader(http.StatusInternalServerError)
 						return
 					}
 					io.WriteString(w, body)
@@ -136,7 +136,7 @@ func TestSearchBoth(t *testing.T) {
 
 func TestSpotifyFallsBackToTheEmbedPage(t *testing.T) {
 	worker := serve(t, func(w http.ResponseWriter, _ *http.Request) {
-		w.WriteHeader(404)
+		w.WriteHeader(http.StatusNotFound)
 		io.WriteString(w, `{"ok":false,"error":"not-found"}`)
 	})
 	embed := serve(t, func(w http.ResponseWriter, _ *http.Request) {

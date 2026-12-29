@@ -1,7 +1,8 @@
-import { useEffect, useState } from 'react'
-import { useStore } from '../store'
-import { Icon } from './Icon'
-import { TipsTicker } from './TipsTicker'
+import { useEffect, useState } from "react";
+
+import { useStore } from "../store";
+import { Icon } from "./Icon";
+import { TipsTicker } from "./TipsTicker";
 
 /**
  * Horní řádek obsahu (redesign v2): jen textový brand „Chart Manager" vlevo,
@@ -9,29 +10,41 @@ import { TipsTicker } from './TipsTicker'
  * jsou dole v Sidebaru. Celý pruh je drag oblast okna.
  */
 export function TitleBar(): JSX.Element {
-  const setShowSettings = useStore((s) => s.setShowSettings)
-  const showSettings = useStore((s) => s.showSettings)
-  const setShowLibrary = useStore((s) => s.setShowLibrary)
-  const showLibrary = useStore((s) => s.showLibrary)
-  const setShowAbout = useStore((s) => s.setShowAbout)
-  const [maximized, setMaximized] = useState(false)
+  const setShowSettings = useStore((s) => s.setShowSettings);
+  const showSettings = useStore((s) => s.showSettings);
+  const setShowLibrary = useStore((s) => s.setShowLibrary);
+  const showLibrary = useStore((s) => s.showLibrary);
+  const setShowAbout = useStore((s) => s.setShowAbout);
+  const [maximized, setMaximized] = useState(false);
 
   // Drž ikonu tlačítka v syncu se skutečným stavem okna (i když se maximalizuje
   // jinak — Aero Snap, Win+↑, dvojklik): backend posílá `overlay:maximized`.
   useEffect(() => {
-    void window.api.isMaximized().then(setMaximized)
-    return window.api.onMaximizeChange(setMaximized)
-  }, [])
+    void window.api.isMaximized().then(setMaximized);
+
+    return window.api.onMaximizeChange(setMaximized);
+  }, []);
 
   // Dvojklik na TAŽNOU část titlebaru = maximalizovat/obnovit (jako nativní okno).
   // Interaktivní prvky (tlačítka, tipy) přeskoč, ať se nepřekrývá s jejich akcí.
   const onDoubleClick = (e: React.MouseEvent): void => {
-    if ((e.target as HTMLElement).closest('button, a, input, [role="button"]')) return
+    if (
+      (e.target as HTMLElement).closest('button, a, input, [role="button"]')
+    ) {
+      return;
+    }
+
     // MyGo already toggles on a double click in a drag region.
-    const region = getComputedStyle(e.target as HTMLElement).getPropertyValue('--app-region')
-    if (region.trim() === 'drag') return
-    window.api.toggleMaximize()
-  }
+    const region = getComputedStyle(e.target as HTMLElement).getPropertyValue(
+      "--app-region"
+    );
+
+    if (region.trim() === "drag") {
+      return;
+    }
+
+    window.api.toggleMaximize();
+  };
 
   return (
     <div className="titlebar" onDoubleClick={onDoubleClick}>
@@ -50,7 +63,8 @@ export function TitleBar(): JSX.Element {
           <i />
         </span>
         <span className="brand-text">
-          <span className="brand-w1">Chart</span> <span className="brand-w2">Manager</span>
+          <span className="brand-w1">Chart</span>{" "}
+          <span className="brand-w2">Manager</span>
           <span className="brand-dot">.</span>
         </span>
       </button>
@@ -61,27 +75,27 @@ export function TitleBar(): JSX.Element {
         {/* Navigace Search / Library: zvýrazněné je tlačítko místa, kde právě
             jste (v Nastavení ani jedno). Obě fungují odkudkoli, i z Nastavení. */}
         <button
-          className={`titlebar__library titlebar__search ${!showLibrary && !showSettings ? '' : 'titlebar__library--idle'}`}
+          className={`titlebar__library titlebar__search ${!showLibrary && !showSettings ? "" : "titlebar__library--idle"}`}
           title="Search for charts (your search is kept)"
-          aria-current={!showLibrary && !showSettings ? 'page' : undefined}
+          aria-current={!showLibrary && !showSettings ? "page" : undefined}
           onClick={() => setShowLibrary(false)}
         >
           <Icon name="search" size={15} />
           <span>Search</span>
         </button>
         <button
-          className={`titlebar__library ${showLibrary && !showSettings ? '' : 'titlebar__library--idle'}`}
+          className={`titlebar__library ${showLibrary && !showSettings ? "" : "titlebar__library--idle"}`}
           title="Browse and manage your Songs library: folders, metadata, setlists, duplicates"
-          aria-current={showLibrary && !showSettings ? 'page' : undefined}
+          aria-current={showLibrary && !showSettings ? "page" : undefined}
           onClick={() => setShowLibrary(true)}
         >
           <Icon name="folder" size={15} />
           <span>Library</span>
         </button>
         <button
-          className={`titlebar__btn ${showSettings ? 'titlebar__btn--on' : ''}`}
+          className={`titlebar__btn ${showSettings ? "titlebar__btn--on" : ""}`}
           title="Settings"
-          aria-current={showSettings ? 'page' : undefined}
+          aria-current={showSettings ? "page" : undefined}
           // Jen otevírá; zpět se jde přes Search / Library (nebo Done, Esc).
           onClick={() => setShowSettings(true)}
         >
@@ -96,10 +110,10 @@ export function TitleBar(): JSX.Element {
         </button>
         <button
           className="titlebar__btn"
-          title={maximized ? 'Restore window' : 'Maximize window'}
+          title={maximized ? "Restore window" : "Maximize window"}
           onClick={() => window.api.toggleMaximize()}
         >
-          <Icon name={maximized ? 'restore' : 'maximize'} size={15} />
+          <Icon name={maximized ? "restore" : "maximize"} size={15} />
         </button>
         <button
           className="titlebar__btn titlebar__btn--close"
@@ -110,5 +124,5 @@ export function TitleBar(): JSX.Element {
         </button>
       </div>
     </div>
-  )
+  );
 }

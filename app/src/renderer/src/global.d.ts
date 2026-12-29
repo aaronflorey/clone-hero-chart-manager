@@ -1,18 +1,17 @@
-import type { RendererApi } from '../../shared/types'
+import type { RendererApi } from "../../shared/types";
 
 declare global {
   interface Window {
-    api: RendererApi
+    api: RendererApi;
   }
 }
 
-declare module '*.svg' {
-  const src: string
-  export default src
-}
-declare module '*.png' {
-  const src: string
-  export default src
+declare module "*.svg" {
+  const src: string;
+  export default src;
 }
 
-export {}
+declare module "*.png" {
+  const src: string;
+  export default src;
+}

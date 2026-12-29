@@ -288,12 +288,12 @@ func (f *filter) addTiers(q model.CatalogQuery) {
 	if chosen || (low <= 0 && high >= 6) {
 		return
 	}
-	var any_ []string
+	var ranges []string
 	for _, in := range instruments {
-		any_ = append(any_, `(`+in.column+` IS NOT NULL AND `+in.column+` BETWEEN ? AND ?)`)
+		ranges = append(ranges, `(`+in.column+` IS NOT NULL AND `+in.column+` BETWEEN ? AND ?)`)
 		f.args = append(f.args, low, high)
 	}
-	f.addAny(any_)
+	f.addAny(ranges)
 }
 
 // orderBy puts rows without the sorted value last. Unless byIndex, sorting by

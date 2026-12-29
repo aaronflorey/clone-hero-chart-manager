@@ -548,11 +548,9 @@ func TestCopyLeavesDanglingLinksAlone(t *testing.T) {
 func TestConcurrentCopiesDoNotMerge(t *testing.T) {
 	f := newFixture(t)
 	const n = 8
-	want := []string{}
 	for i := range n {
 		src := string(rune('a' + i))
 		write(t, f.songs, map[string]string{src + "/Song/" + src: strings.Repeat(src, 1<<20), "D/": ""})
-		want = append(want, src+"/Song/"+src)
 	}
 	var wg sync.WaitGroup
 	for i := range n {

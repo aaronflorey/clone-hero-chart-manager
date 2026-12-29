@@ -2,6 +2,7 @@ package fetch_test
 
 import (
 	"context"
+	"errors"
 	"os"
 	"path/filepath"
 	"runtime"
@@ -84,7 +85,7 @@ func TestConvertFailures(t *testing.T) {
 
 	ctx, cancel := context.WithTimeout(ctx, 100*time.Millisecond)
 	defer cancel()
-	if err := converter(t, `exec sleep 30`).ConvertCon(ctx, "a.con", t.TempDir(), nil); err != context.DeadlineExceeded {
+	if err := converter(t, `exec sleep 30`).ConvertCon(ctx, "a.con", t.TempDir(), nil); !errors.Is(err, context.DeadlineExceeded) {
 		t.Errorf("canceled: %v", err)
 	}
 }

@@ -6,7 +6,7 @@
  * jedna kopie změnila a ostatní ne, „už mám v knihovně" nebo dedup přestaly sedět.
  * Cokoli, co porovnává písně podle jména, má teď vycházet odsud.
  */
-import type { InstrumentDifficulties, SongResult, SortKey } from './types'
+import type { InstrumentDifficulties, SongResult, SortKey } from "./types";
 
 /**
  * Normalizace textu pro porovnání identity písně („stejná píseň, jiný zápis").
@@ -25,11 +25,14 @@ import type { InstrumentDifficulties, SongResult, SortKey } from './types'
  */
 export function normText(s: string): string {
   return s
-    .replace(/<\/?(?:color|b|i|u|s|size|material|quad|sprite|alpha|mark|noparse)\b[^>]*>/gi, '')
-    .normalize('NFD')
-    .replace(/[̀-ͯ]/g, '')
+    .replaceAll(
+      /<\/?(?:color|b|i|u|s|size|material|quad|sprite|alpha|mark|noparse)\b[^>]*>/gi,
+      ""
+    )
+    .normalize("NFD")
+    .replaceAll(/[̀-ͯ]/g, "")
     .toLowerCase()
-    .replace(/[^\p{L}\p{N}]/gu, '')
+    .replaceAll(/[^\p{L}\p{N}]/gu, "");
 }
 
 /**
@@ -37,10 +40,11 @@ export function normText(s: string): string {
  * „(2x)", „(2x Bass)", „(2x Pedal)", „(2x Kick)"… (zápisy podle katalogu).
  * Jen v závorkách, ať „12XU" a podobné názvy nespadnou mezi 2x verze.
  */
-const TWO_X_RE = /\s*[([]\s*2\s*x(?:\s+(?:bass(?:\s+(?:pedals?|version))?|pedals?|kick))?(?:\s+expert\+?)?\s*[)\]]/i
+const TWO_X_RE =
+  /\s*[([]\s*2\s*x(?:\s+(?:bass(?:\s+(?:pedals?|version))?|pedals?|kick))?(?:\s+expert\+?)?\s*[)\]]/i;
 
 /** Je to 2x Bass Pedal verze? */
-const hasTwoX = (s: string): boolean => TWO_X_RE.test(s)
+const hasTwoX = (s: string): boolean => TWO_X_RE.test(s);
 
 /**
  * Klíč „stejná píseň bez ohledu na verzi": `artist|title` (alfanum, lowercase).
@@ -50,24 +54,25 @@ const hasTwoX = (s: string): boolean => TWO_X_RE.test(s)
  * POZOR: backend (internal/songid) i renderer `songKey` MUSÍ vracet totéž — proto oba sem.
  */
 export function songKey(artist: string, title: string): string {
-  const twoX = hasTwoX(title)
-  return `${normText(artist)}|${normText(twoX ? title.replace(TWO_X_RE, ' ') : title)}${twoX ? '|2x' : ''}`
+  const twoX = hasTwoX(title);
+
+  return `${normText(artist)}|${normText(twoX ? title.replace(TWO_X_RE, " ") : title)}${twoX ? "|2x" : ""}`;
 }
 
 /** Pořadí nástrojů v podpisu obtížností (musí sedět s MergeKey v internal/songid). */
 const MERGE_DIFF_ORDER: (keyof InstrumentDifficulties)[] = [
-  'guitar',
-  'bass',
-  'drums',
-  'vocals',
-  'keys',
-  'proGuitar',
-  'proBass',
-  'proKeys',
-  'guitarghl',
-  'bassghl',
-  'band'
-]
+  "guitar",
+  "bass",
+  "drums",
+  "vocals",
+  "keys",
+  "proGuitar",
+  "proBass",
+  "proKeys",
+  "guitarghl",
+  "bassghl",
+  "band",
+];
 
 /**
  * Klíč „konkrétní chart" pro merge dvou databází v režimu „Both". Kromě
@@ -86,12 +91,13 @@ function mergeKeyRaw(
   tiers: (number | null | undefined)[],
   expertOnly: boolean | null
 ): string {
-  const t = (v: string): string => v.trim().toLowerCase()
-  const sig =
-    tiers.map((x) => (x == null ? '-' : String(x))).join(',') +
-    '|' +
-    (expertOnly == null ? '-' : expertOnly ? '1' : '0')
-  return `${t(artist)}|${t(title)}|${t(charter ?? '')}|${sig}`
+  const t = (v: string): string => v.trim().toLowerCase();
+
+  const sig = `${tiers.map((x) => (x == null ? "-" : String(x))).join(",")}|${
+    expertOnly == null ? "-" : expertOnly ? "1" : "0"
+  }`;
+
+  return `${t(artist)}|${t(title)}|${t(charter ?? "")}|${sig}`;
 }
 
 function mergeKey(s: SongResult): string {
@@ -101,7 +107,7 @@ function mergeKey(s: SongResult): string {
     s.charter,
     MERGE_DIFF_ORDER.map((k) => s.difficulties[k]),
     s.expertOnly
-  )
+  );
 }
 
 /**
@@ -119,16 +125,24 @@ export function mergeBoth(
   enSongs: SongResult[],
   sort?: SortKey
 ): SongResult[] {
-  const ordered = sort === 'downloads' ? [...rvSongs, ...enSongs] : [...enSongs, ...rvSongs]
-  const seen = new Set<string>()
-  const out: SongResult[] = []
+  const ordered =
+    sort === "downloads" ? [...rvSongs, ...enSongs] : [...enSongs, ...rvSongs];
+
+  const seen = new Set<string>();
+  const out: SongResult[] = [];
+
   for (const s of ordered) {
-    const k = mergeKey(s)
-    if (seen.has(k)) continue
-    seen.add(k)
-    out.push(s)
+    const k = mergeKey(s);
+
+    if (seen.has(k)) {
+      continue;
+    }
+
+    seen.add(k);
+    out.push(s);
   }
-  return out
+
+  return out;
 }
 
 /**
@@ -138,13 +152,35 @@ export function mergeBoth(
  * kapely, které ho mají jen uvnitř slova („Memetallica"). Oddělovače se berou
  * jako mezery — stejná pravidla používá SQL v katalogu (internal/catalog).
  */
-const ARTIST_SEPARATORS = [',', '&', '/', '(', ')', '[', ']', '+', ';', ':', '.', '-', '"', '|']
+const ARTIST_SEPARATORS = [
+  ",",
+  "&",
+  "/",
+  "(",
+  ")",
+  "[",
+  "]",
+  "+",
+  ";",
+  ":",
+  ".",
+  "-",
+  '"',
+  "|",
+];
+
 export function artistWords(s: string): string {
-  let out = s.toLowerCase()
-  for (const c of ARTIST_SEPARATORS) out = out.split(c).join(' ')
-  return ' ' + out.replace(/\s+/g, ' ').trim() + ' '
+  let out = s.toLowerCase();
+
+  for (const c of ARTIST_SEPARATORS) {
+    out = out.split(c).join(" ");
+  }
+
+  return ` ${out.replaceAll(/\s+/g, " ").trim()} `;
 }
+
 export function artistMatches(artist: string, filter: string): boolean {
-  const f = artistWords(filter)
-  return f.trim() !== '' && artistWords(artist).includes(f)
+  const f = artistWords(filter);
+
+  return f.trim() !== "" && artistWords(artist).includes(f);
 }

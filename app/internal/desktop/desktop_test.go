@@ -45,16 +45,31 @@ func TestPlacement(t *testing.T) {
 	}{
 		"first launch shrinks to the screen": {nil, work, 1, mygo.Rectangle{Width: 1440, Height: 875}, false},
 		"first launch at a small scale":      {nil, work, 0.5, mygo.Rectangle{Width: 830, Height: 522}, false},
-		"saved bounds": {&model.WindowState{X: 1500, Y: 100, Width: 1700, Height: 900}, large, 1,
-			mygo.Rectangle{X: 1500, Y: 100, Width: 1700, Height: 900}, true},
-		"pushed back onto its display": {&model.WindowState{X: 3800, Y: -100, Width: 1200, Height: 800}, large, 1,
-			mygo.Rectangle{X: 2800, Y: 0, Width: 1200, Height: 800}, true},
-		"grown to the minimum": {&model.WindowState{X: 1500, Y: 100, Width: 300, Height: 200}, large, 1,
-			mygo.Rectangle{X: 1500, Y: 100, Width: 1100, Height: 700}, true},
-		"on a display that is gone": {&model.WindowState{X: 5000, Y: 100, Width: 1200, Height: 800}, work, 1,
-			mygo.Rectangle{Width: 1440, Height: 875}, false},
-		"barely visible": {&model.WindowState{X: 1321, Y: 100, Width: 1200, Height: 800}, work, 1,
-			mygo.Rectangle{Width: 1440, Height: 875}, false},
+		"saved bounds": {
+			&model.WindowState{X: 1500, Y: 100, Width: 1700, Height: 900}, large, 1,
+			mygo.Rectangle{X: 1500, Y: 100, Width: 1700, Height: 900},
+			true,
+		},
+		"pushed back onto its display": {
+			&model.WindowState{X: 3800, Y: -100, Width: 1200, Height: 800}, large, 1,
+			mygo.Rectangle{X: 2800, Y: 0, Width: 1200, Height: 800},
+			true,
+		},
+		"grown to the minimum": {
+			&model.WindowState{X: 1500, Y: 100, Width: 300, Height: 200}, large, 1,
+			mygo.Rectangle{X: 1500, Y: 100, Width: 1100, Height: 700},
+			true,
+		},
+		"on a display that is gone": {
+			&model.WindowState{X: 5000, Y: 100, Width: 1200, Height: 800}, work, 1,
+			mygo.Rectangle{Width: 1440, Height: 875},
+			false,
+		},
+		"barely visible": {
+			&model.WindowState{X: 1321, Y: 100, Width: 1200, Height: 800}, work, 1,
+			mygo.Rectangle{Width: 1440, Height: 875},
+			false,
+		},
 	} {
 		got, positioned := placement(c.saved, work, c.nearest, c.scale)
 		if got != c.want || positioned != c.positioned {

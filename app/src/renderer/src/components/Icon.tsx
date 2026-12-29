@@ -1,72 +1,73 @@
-import type { CSSProperties } from 'react'
-import bassPng from '../assets/instruments/bass.png'
-import drumsPng from '../assets/instruments/drums.png'
-import guitarPng from '../assets/instruments/guitar.png'
-import keysPng from '../assets/instruments/keys.png'
-import vocalsPng from '../assets/instruments/vocals.png'
+import type { CSSProperties } from "react";
+
+import bassPng from "../assets/instruments/bass.png";
+import drumsPng from "../assets/instruments/drums.png";
+import guitarPng from "../assets/instruments/guitar.png";
+import keysPng from "../assets/instruments/keys.png";
+import vocalsPng from "../assets/instruments/vocals.png";
 
 const INSTRUMENT_PNGS: Partial<Record<string, string>> = {
   guitar: guitarPng,
   bass: bassPng,
   drums: drumsPng,
   keys: keysPng,
-  vocals: vocalsPng
-}
+  vocals: vocalsPng,
+};
 
 export type IconName =
-  | 'guitar'
-  | 'bass'
-  | 'drums'
-  | 'keys'
-  | 'vocals'
-  | 'search'
-  | 'download'
-  | 'settings'
-  | 'gamepad'
-  | 'minimize'
-  | 'maximize'
-  | 'restore'
-  | 'close'
-  | 'info'
-  | 'more'
-  | 'caret'
-  | 'chevronLeft'
-  | 'chevronRight'
-  | 'folder'
-  | 'charter'
-  | 'globe'
-  | 'link'
-  | 'copy'
-  | 'external'
-  | 'file'
-  | 'folderPlus'
-  | 'plus'
-  | 'trash'
-  | 'scissors'
-  | 'paste'
-  | 'refresh'
-  | 'note'
-  | 'check'
-  | 'filter'
-  | 'play'
-  | 'pause'
-  | 'previewOff'
-  | 'dice'
-  | 'lightbulb'
-  | 'playlist'
-  | 'skipBack'
-  | 'skipForward'
-  | 'shuffle'
-  | 'repeat'
-  | 'repeatOne'
-  | 'volume'
-  | 'volumeMute'
-  | 'levels'
-  | 'cards'
-  | 'list'
-  | 'arrowRight'
-  | 'alert'
-  | 'calendar'
+  | "guitar"
+  | "bass"
+  | "drums"
+  | "keys"
+  | "vocals"
+  | "search"
+  | "download"
+  | "settings"
+  | "gamepad"
+  | "minimize"
+  | "maximize"
+  | "restore"
+  | "close"
+  | "info"
+  | "more"
+  | "caret"
+  | "chevronLeft"
+  | "chevronRight"
+  | "folder"
+  | "charter"
+  | "globe"
+  | "link"
+  | "copy"
+  | "external"
+  | "file"
+  | "folderPlus"
+  | "plus"
+  | "trash"
+  | "scissors"
+  | "paste"
+  | "refresh"
+  | "note"
+  | "check"
+  | "filter"
+  | "play"
+  | "pause"
+  | "previewOff"
+  | "dice"
+  | "lightbulb"
+  | "playlist"
+  | "skipBack"
+  | "skipForward"
+  | "shuffle"
+  | "repeat"
+  | "repeatOne"
+  | "volume"
+  | "volumeMute"
+  | "levels"
+  | "cards"
+  | "list"
+  | "arrowRight"
+  | "alert"
+  | "calendar";
 
 // Obsah jednotlivých ikon (viewBox 0 0 24 24). Stroke dědí currentColor.
 const PATHS: Record<IconName, JSX.Element> = {
@@ -277,11 +278,29 @@ const PATHS: Record<IconName, JSX.Element> = {
       <path d="M3 10h18M8 3v4M16 3v4" />
     </>
   ),
-  play: <polygon points="7 4 20 12 7 20 7 4" fill="currentColor" stroke="none" />,
+  play: (
+    <polygon points="7 4 20 12 7 20 7 4" fill="currentColor" stroke="none" />
+  ),
   pause: (
     <>
-      <rect x="6.5" y="5" width="3.6" height="14" rx="1.2" fill="currentColor" stroke="none" />
-      <rect x="13.9" y="5" width="3.6" height="14" rx="1.2" fill="currentColor" stroke="none" />
+      <rect
+        x="6.5"
+        y="5"
+        width="3.6"
+        height="14"
+        rx="1.2"
+        fill="currentColor"
+        stroke="none"
+      />
+      <rect
+        x="13.9"
+        y="5"
+        width="3.6"
+        height="14"
+        rx="1.2"
+        fill="currentColor"
+        stroke="none"
+      />
     </>
   ),
   // „Bez ukázky" – přeškrtnutý kruh (univerzální „není k dispozici").
@@ -321,13 +340,29 @@ const PATHS: Record<IconName, JSX.Element> = {
   skipBack: (
     <>
       <polygon points="18 6 9 12 18 18" fill="currentColor" stroke="none" />
-      <rect x="5.4" y="5.5" width="2.2" height="13" rx="1" fill="currentColor" stroke="none" />
+      <rect
+        x="5.4"
+        y="5.5"
+        width="2.2"
+        height="13"
+        rx="1"
+        fill="currentColor"
+        stroke="none"
+      />
     </>
   ),
   skipForward: (
     <>
       <polygon points="6 6 15 12 6 18" fill="currentColor" stroke="none" />
-      <rect x="16.4" y="5.5" width="2.2" height="13" rx="1" fill="currentColor" stroke="none" />
+      <rect
+        x="16.4"
+        y="5.5"
+        width="2.2"
+        height="13"
+        rx="1"
+        fill="currentColor"
+        stroke="none"
+      />
     </>
   ),
   shuffle: (
@@ -369,7 +404,11 @@ const PATHS: Record<IconName, JSX.Element> = {
   // reproduktor + zvukové vlny
   volume: (
     <>
-      <polygon points="11 5 6 9 3 9 3 15 6 15 11 19 11 5" fill="currentColor" stroke="none" />
+      <polygon
+        points="11 5 6 9 3 9 3 15 6 15 11 19 11 5"
+        fill="currentColor"
+        stroke="none"
+      />
       <path d="M15.4 8.6a5 5 0 0 1 0 6.8" />
       <path d="M18.4 5.6a9 9 0 0 1 0 12.8" />
     </>
@@ -377,7 +416,11 @@ const PATHS: Record<IconName, JSX.Element> = {
   // reproduktor přeškrtnutý (ztlumeno)
   volumeMute: (
     <>
-      <polygon points="11 5 6 9 3 9 3 15 6 15 11 19 11 5" fill="currentColor" stroke="none" />
+      <polygon
+        points="11 5 6 9 3 9 3 15 6 15 11 19 11 5"
+        fill="currentColor"
+        stroke="none"
+      />
       <line x1="22" y1="9" x2="16" y2="15" />
       <line x1="16" y1="9" x2="22" y2="15" />
     </>
@@ -395,47 +438,56 @@ const PATHS: Record<IconName, JSX.Element> = {
       <line x1="9" y1="8" x2="15" y2="8" />
       <line x1="17" y1="16" x2="23" y2="16" />
     </>
-  )
-}
+  ),
+};
 
 interface Props {
-  name: IconName
-  size?: number
-  color?: string
-  className?: string
-  style?: CSSProperties
+  name: IconName;
+  size?: number;
+  color?: string;
+  className?: string;
+  style?: CSSProperties;
   /** Nativní tooltip. Ikona je jinak dekorativní (aria-hidden) — nastav jen tam,
    *  kde je ikona JEDINÝM nositelem informace (např. nástroje v importu playlistu). */
-  title?: string
+  title?: string;
 }
 
-export function Icon({ name, size = 16, color, className, style, title }: Props): JSX.Element {
+export function Icon({
+  name,
+  size = 16,
+  color,
+  className,
+  style,
+  title,
+}: Props): JSX.Element {
   // Pro 5 nástrojů (guitar/bass/drums/keys/vocals) používáme dodané PNG
   // jako CSS mask — díky tomu si zachovají per-nástroj barvu přes currentColor.
-  const pngSrc = INSTRUMENT_PNGS[name]
+  const pngSrc = INSTRUMENT_PNGS[name];
+
   if (pngSrc) {
     return (
       <span
         className={className}
         title={title}
         // S tooltipem už ikona nese informaci → nesmí být skrytá odečítačům.
-        aria-hidden={title ? undefined : 'true'}
-        role={title ? 'img' : undefined}
+        aria-hidden={title ? undefined : "true"}
+        role={title ? "img" : undefined}
         aria-label={title}
         style={{
           color,
           width: size,
           height: size,
-          display: 'inline-block',
+          display: "inline-block",
           flexShrink: 0,
-          background: 'currentColor',
+          background: "currentColor",
           WebkitMask: `url(${pngSrc}) center / contain no-repeat`,
           mask: `url(${pngSrc}) center / contain no-repeat`,
-          ...style
+          ...style,
         }}
       />
-    )
+    );
   }
+
   return (
     <svg
       className={className}
@@ -447,14 +499,20 @@ export function Icon({ name, size = 16, color, className, style, title }: Props)
       strokeWidth={2}
       strokeLinecap="round"
       strokeLinejoin="round"
-      style={{ color, flexShrink: 0, display: 'block', overflow: 'visible', ...style }}
-      aria-hidden={title ? undefined : 'true'}
-      role={title ? 'img' : undefined}
+      style={{
+        color,
+        flexShrink: 0,
+        display: "block",
+        overflow: "visible",
+        ...style,
+      }}
+      aria-hidden={title ? undefined : "true"}
+      role={title ? "img" : undefined}
       aria-label={title}
     >
       {/* <title> = nativní tooltip u SVG (atribut `title` na <svg> nefunguje). */}
       {title ? <title>{title}</title> : null}
       {PATHS[name]}
     </svg>
-  )
+  );
 }

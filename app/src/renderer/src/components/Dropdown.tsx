@@ -1,30 +1,44 @@
-import { useEffect, useRef, useState } from 'react'
-import { Icon } from './Icon'
+import { useEffect, useRef, useState } from "react";
+
+import { Icon } from "./Icon";
 
 interface Props {
-  value: number
-  options: number[]
-  disabled?: boolean
-  onChange: (v: number) => void
-  ariaLabel?: string
+  value: number;
+  options: number[];
+  disabled?: boolean;
+  onChange: (v: number) => void;
+  ariaLabel?: string;
 }
 
 /** Malý vlastní dropdown (tmavý, čitelný) – náhrada za nestylovatelný <select>. */
-export function Dropdown({ value, options, disabled, onChange, ariaLabel }: Props): JSX.Element {
-  const [open, setOpen] = useState(false)
-  const ref = useRef<HTMLDivElement>(null)
+export function Dropdown({
+  value,
+  options,
+  disabled,
+  onChange,
+  ariaLabel,
+}: Props): JSX.Element {
+  const [open, setOpen] = useState(false);
+  const ref = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
-    if (!open) return
-    const onDoc = (e: MouseEvent) => {
-      if (ref.current && !ref.current.contains(e.target as Node)) setOpen(false)
+    if (!open) {
+      return;
     }
-    document.addEventListener('mousedown', onDoc)
-    return () => document.removeEventListener('mousedown', onDoc)
-  }, [open])
+
+    const onDoc = (e: MouseEvent) => {
+      if (ref.current && !ref.current.contains(e.target as Node)) {
+        setOpen(false);
+      }
+    };
+
+    document.addEventListener("mousedown", onDoc);
+
+    return () => document.removeEventListener("mousedown", onDoc);
+  }, [open]);
 
   return (
-    <div className={`dd ${open ? 'dd--open' : ''}`} ref={ref}>
+    <div className={`dd ${open ? "dd--open" : ""}`} ref={ref}>
       <button
         type="button"
         className="dd__btn"
@@ -43,10 +57,10 @@ export function Dropdown({ value, options, disabled, onChange, ariaLabel }: Prop
                 type="button"
                 role="option"
                 aria-selected={o === value}
-                className={`dd__item ${o === value ? 'dd__item--sel' : ''}`}
+                className={`dd__item ${o === value ? "dd__item--sel" : ""}`}
                 onClick={() => {
-                  onChange(o)
-                  setOpen(false)
+                  onChange(o);
+                  setOpen(false);
                 }}
               >
                 {o}
@@ -56,5 +70,5 @@ export function Dropdown({ value, options, disabled, onChange, ariaLabel }: Prop
         </ul>
       ) : null}
     </div>
-  )
+  );
 }

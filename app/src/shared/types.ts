@@ -2,109 +2,115 @@
 
 /** Obtížnosti jednotlivých nástrojů (0–6). Chybějící part = undefined. */
 export interface InstrumentDifficulties {
-  guitar?: number
-  bass?: number
-  drums?: number
-  vocals?: number
-  keys?: number
-  proGuitar?: number
-  proBass?: number
-  proKeys?: number
-  guitarghl?: number
-  bassghl?: number
-  band?: number
+  guitar?: number;
+  bass?: number;
+  drums?: number;
+  vocals?: number;
+  keys?: number;
+  proGuitar?: number;
+  proBass?: number;
+  proKeys?: number;
+  guitarghl?: number;
+  bassghl?: number;
+  band?: number;
 }
 
 /** Normalizovaný výsledek vyhledávání z RhythmVerse. */
 export interface SongResult {
   /** Stabilní klíč pro UI (record_id nebo file_id). */
-  key: string
-  fileId: number | null
-  songId: number | null
-  title: string
-  artist: string
-  album: string
-  year: number | null
-  genre: string
+  key: string;
+  fileId: number | null;
+  songId: number | null;
+  title: string;
+  artist: string;
+  album: string;
+  year: number | null;
+  genre: string;
   /** Délka tracku v sekundách. */
-  lengthSeconds: number | null
+  lengthSeconds: number | null;
   /** Absolutní URL na obal alba, nebo null. */
-  albumArtUrl: string | null
-  difficulties: InstrumentDifficulties
+  albumArtUrl: string | null;
+  difficulties: InstrumentDifficulties;
   /**
    * Je chart jen na Expert (bez nižších obtížností)?
    * - true  = pouze Expert (žádné E/M/H reductions)
    * - false = má E/M/H/X
    * - null  = neznámé (zdroj to nehlásí, např. Chorus Encore)
    */
-  expertOnly: boolean | null
+  expertOnly: boolean | null;
   /**
    * Obsažené obtížnosti nástrojů (bez vokálů): podmnožina „emhx" (Easy /
    * Medium / Hard / Expert), stejně jako u písní v Library. null = neznámé.
    */
-  levels: string | null
-  charter: string | null
+  levels: string | null;
+  charter: string | null;
   /** Hostitel souboru (např. Google Drive, Mediafire). */
-  source: string | null
+  source: string | null;
   /** Primární formát staženého souboru (např. rb3xbox, clonehero). */
-  gameFormat: string | null
+  gameFormat: string | null;
   /** Všechny formáty dostupné pro skladbu. */
-  gameFormats: string[]
+  gameFormats: string[];
   /** True pokud je potřeba konverze (Rock Band CON apod.). */
-  needsConversion: boolean
+  needsConversion: boolean;
   /** True = oficiální DLC dostupné jen v obchodě (nelze stáhnout, jen otevřít). */
-  official: boolean
-  downloadUrl: string | null
-  downloadPageUrl: string | null
-  externalUrl: string | null
-  sizeBytes: number | null
+  official: boolean;
+  downloadUrl: string | null;
+  downloadPageUrl: string | null;
+  externalUrl: string | null;
+  sizeBytes: number | null;
   /** Počet stažení souboru (RhythmVerse `file.downloads`, živě aktuální). Chorus
    *  Encore počet stažení nevystavuje → null. */
-  downloads: number | null
+  downloads: number | null;
   /** Odkaz na Google Drive složku, kde chart leží (charterova sbírka). Jen Encore. */
-  driveFolderUrl?: string | null
+  driveFolderUrl?: string | null;
   /** Kdy chart v databázi přibyl nebo byl naposledy změněn (ms epoch). RV
    *  `update_date`, Encore `modifiedTime`; ani jedna nerozlišuje přidání a úpravu. */
-  updatedMs?: number | null
+  updatedMs?: number | null;
 }
 
 export interface SearchResponse {
-  songs: SongResult[]
+  songs: SongResult[];
   /** Základ pro STRÁNKOVÁNÍ (počet stránek = ceil(totalFiltered/records)). U
    *  „Both" = MAX obou katalogů, protože obě DB se posouvají po stránkách v
    *  zákrytu (stránka P ukazuje RV[P]+EN[P]) → stránek je co má delší katalog. */
-  totalFiltered: number
+  totalFiltered: number;
   /** Počet do LABELU „results found". Obvykle = totalFiltered; u „Both" = SOUČET
    *  obou katalogů (kolik chartů je dohromady k procházení), aby Both neukazoval
    *  stejné číslo jako samotný Encore. */
-  resultCount?: number
-  page: number
-  records: number
+  resultCount?: number;
+  page: number;
+  records: number;
 }
 
 /** Jedna skladba z importovaného playlistu (Spotify apod.) — jen metadata pro
  *  hledání chartu, ne odkaz ke stažení. */
 export interface PlaylistTrack {
-  title: string
-  artist: string
+  title: string;
+  artist: string;
   /** Délka v ms (jen orientační, ze Spotify embed), nebo null. */
-  durationMs: number | null
+  durationMs: number | null;
 }
 
 /** Výsledek načtení playlistu z odkazu. `truncated` = zdroj pravděpodobně ořízl
  *  delší playlist (embed strop ~100 stop). */
 export type PlaylistResolveResult =
-  | { ok: true; source: 'spotify'; name: string; tracks: PlaylistTrack[]; truncated: boolean }
-  | { ok: false; error: PlaylistResolveError }
+  | {
+      ok: true;
+      source: "spotify";
+      name: string;
+      tracks: PlaylistTrack[];
+      truncated: boolean;
+    }
+  | { ok: false; error: PlaylistResolveError };
 
 /** Důvody, proč se playlist nepodařilo načíst (renderer je přeloží na hlášku). */
 export type PlaylistResolveError =
-  | 'not-a-playlist'
-  | 'not-found'
-  | 'empty'
-  | 'network'
-  | 'parse'
-  | 'unknown'
+  | "not-a-playlist"
+  | "not-found"
+  | "empty"
+  | "network"
+  | "parse"
+  | "unknown";
 
 /**
  * Serverové filtry pro „advanced search / browse". Hodnoty jsou normalizované
@@ -116,17 +122,17 @@ export type PlaylistResolveError =
  */
 export interface SearchFilters {
   /** ID žánru (RhythmVerse číselník: 'rock', 'poprock', …). */
-  genre?: string[]
+  genre?: string[];
   /** 'guitar' | 'bass' | 'drums' | 'vocals' | 'keys' */
-  instrument?: string[]
+  instrument?: string[];
   /** Zahrané úrovně: 'expert' | 'hard' | 'medium' | 'easy'. */
-  difficulty?: string[]
+  difficulty?: string[];
   /** Dekáda (RhythmVerse: '80' = 80. léta). */
-  decade?: string[]
+  decade?: string[];
   /** Konkrétní rok vydání. */
-  year?: string[]
+  year?: string[];
   /** Rozsah délky (RhythmVerse: 'short_range' … 'epic_range'). */
-  songLength?: string[]
+  songLength?: string[];
 }
 
 /**
@@ -138,33 +144,40 @@ export interface SearchFilters {
  * 'relevance' = neposílá se nic (server default / textová relevance). 'downloads'
  * umí jen RhythmVerse — Encore počet stažení nemá, takže tam padne na default.
  */
-export type SortKey = 'relevance' | 'title' | 'artist' | 'downloads' | 'newest' | 'length'
-export type SortDir = 'asc' | 'desc'
+export type SortKey =
+  | "relevance"
+  | "title"
+  | "artist"
+  | "downloads"
+  | "newest"
+  | "length";
+
+export type SortDir = "asc" | "desc";
 
 /** Výchozí směr každého řazení (když si uživatel směr sám nepřepne). Sdílené
  *  mezi UI (šipka) a backendem (fallback), ať se nerozejdou. */
 export const SORT_DEFAULT_DIR: Record<SortKey, SortDir> = {
-  relevance: 'desc',
-  title: 'asc',
-  artist: 'asc',
-  downloads: 'desc',
-  newest: 'desc',
-  length: 'desc'
-}
+  relevance: "desc",
+  title: "asc",
+  artist: "asc",
+  downloads: "desc",
+  newest: "desc",
+  length: "desc",
+};
 
 export interface FilterOption {
-  id: string
-  label: string
+  id: string;
+  label: string;
 }
 
 /** Volby do dropdownů advanced panelu (z RhythmVerse číselníku). */
 export interface FilterOptions {
-  genre: FilterOption[]
-  instrument: FilterOption[]
-  difficulty: FilterOption[]
-  decade: FilterOption[]
-  year: FilterOption[]
-  songLength: FilterOption[]
+  genre: FilterOption[];
+  instrument: FilterOption[];
+  difficulty: FilterOption[];
+  decade: FilterOption[];
+  year: FilterOption[];
+  songLength: FilterOption[];
 }
 
 /**
@@ -177,26 +190,26 @@ export interface FilterOptions {
 /** Stav jednoho zdroje katalogu. `ready` = plný build doběhl → tenhle zdroj
  *  lze dotazovat (nezávisle na druhém — Encore se staví první a naskočí dřív). */
 export interface CatalogSourceStatus {
-  ready: boolean
+  ready: boolean;
   /** Průběh plného buildu 0..1 (mimo build drží 1). */
-  progress: number
+  progress: number;
 }
 
 export interface CatalogStatus {
-  state: 'empty' | 'syncing' | 'ready'
+  state: "empty" | "syncing" | "ready";
   /** True = OBA zdroje hotové. Per-zdroj použitelnost viz `sources` (Encore
    *  bývá hotový dřív). Zůstává true i během delta syncu (state='syncing'). */
-  usable: boolean
+  usable: boolean;
   /** Kombinovaný průběh běžícího syncu 0..1 (mimo `syncing` drží 1). */
-  progress: number
+  progress: number;
   /** Per-zdroj stav (rv = RhythmVerse, en = Chorus Encore). */
-  sources: { rv: CatalogSourceStatus; en: CatalogSourceStatus }
+  sources: { rv: CatalogSourceStatus; en: CatalogSourceStatus };
   /** Počty řádků per zdroj. */
-  counts: { rv: number; en: number }
+  counts: { rv: number; en: number };
   /** Čas posledního DOKONČENÉHO syncu (ms epoch), null = nikdy. */
-  lastSync: number | null
+  lastSync: number | null;
   /** Právě běží dlouhá operace (první build / obnova celého katalogu). */
-  longRun?: boolean
+  longRun?: boolean;
 }
 
 /**
@@ -206,382 +219,418 @@ export interface CatalogStatus {
  */
 /** Filtr „Added/modified": předvolba nebo vlastní rozsah (YYYY-MM-DD). */
 export interface DateFilter {
-  preset: 'any' | '1d' | '7d' | '30d' | '90d' | '365d' | 'custom'
-  from: string
-  to: string
+  preset: "any" | "1d" | "7d" | "30d" | "90d" | "365d" | "custom";
+  from: string;
+  to: string;
 }
 
 /** Rozsah v ms pro DateFilter; null = bez omezení. */
-export function dateFilterRange(f: DateFilter, now = Date.now()): { from?: number; to?: number } | null {
-  const DAY = 86_400_000
-  const days: Record<string, number> = { '1d': 1, '7d': 7, '30d': 30, '90d': 90, '365d': 365 }
-  if (f.preset === 'any') return null
-  if (f.preset !== 'custom') return { from: now - days[f.preset] * DAY }
-  const from = f.from ? Date.parse(`${f.from}T00:00:00`) : NaN
-  const to = f.to ? Date.parse(`${f.to}T23:59:59.999`) : NaN
-  if (!Number.isFinite(from) && !Number.isFinite(to)) return null
+export function dateFilterRange(
+  f: DateFilter,
+  now = Date.now()
+): { from?: number; to?: number } | null {
+  const DAY = 86_400_000;
+
+  const days: Record<string, number> = {
+    "1d": 1,
+    "7d": 7,
+    "30d": 30,
+    "90d": 90,
+    "365d": 365,
+  };
+
+  if (f.preset === "any") {
+    return null;
+  }
+
+  if (f.preset !== "custom") {
+    return { from: now - days[f.preset] * DAY };
+  }
+
+  const from = f.from ? Date.parse(`${f.from}T00:00:00`) : Number.NaN;
+  const to = f.to ? Date.parse(`${f.to}T23:59:59.999`) : Number.NaN;
+
+  if (!Number.isFinite(from) && !Number.isFinite(to)) {
+    return null;
+  }
+
   return {
     ...(Number.isFinite(from) ? { from } : {}),
-    ...(Number.isFinite(to) ? { to } : {})
-  }
+    ...(Number.isFinite(to) ? { to } : {}),
+  };
 }
 
 /** Kopírovaná / přesouvaná píseň, která už v cílové složce je. */
 export interface ExistingMatch {
-  rel: string
+  rel: string;
   /** Název kopírované složky. */
-  name: string
+  name: string;
   /** Název složky v cíli, se kterou se shoduje. */
-  match: string
+  match: string;
   /** identical = stejný soubor s notami, same-song = stejný interpret a název, jiný chart. */
-  kind: 'identical' | 'same-song'
+  kind: "identical" | "same-song";
 }
 
 /** Další složka s charty mimo Songs. `id` je předpona cest v ní (`::id/…`). */
 export interface ExtraFolderInfo {
-  id: string
-  path: string
-  name: string
+  id: string;
+  path: string;
+  name: string;
 }
 
 export interface CatalogQuery {
   /** Fulltext přes title+artist+album (každé slovo musí sedět někde). */
-  text?: string
-  database: Database
+  text?: string;
+  database: Database;
   /** Omezuje jen RhythmVerse řádky (Encore je vždy CH) — stejně jako živé API. */
-  system: RhythmVerseSystem
+  system: RhythmVerseSystem;
   /** Labely žánrů (katalog ukládá zobrazované řetězce, ne RV id). */
-  genreLabels?: string[]
-  year?: string[]
-  decade?: string[]
-  songLength?: string[]
+  genreLabels?: string[];
+  year?: string[];
+  decade?: string[];
+  songLength?: string[];
   /** Přesné jméno interpreta (case-insensitive) — klik na interpreta ve výsledcích. */
-  artist?: string
+  artist?: string;
   /** Podřetězec jména chartera (case-insensitive, bez <color=…> tagů). */
-  charter?: string
+  charter?: string;
   /** Podřetězec názvu alba (bez ohledu na velikost písmen). */
-  album?: string
+  album?: string;
   /** Vybrané nástroje — každý musí být nacharovaný a v tier rozsahu. */
-  instruments?: string[]
-  diffMin?: number
-  diffMax?: number
+  instruments?: string[];
+  diffMin?: number;
+  diffMax?: number;
   /** Jen charty bez nižších obtížností (obsahují jen Expert). */
-  reductions?: 'expert'
+  reductions?: "expert";
   /** Obsažené obtížnosti: chart musí mít všechny ('e' | 'm' | 'h' | 'x'). */
-  levels?: string[]
+  levels?: string[];
   /** Jen přímo stažitelné (bez official DLC a MEGA/Mediafire/zkracovačů). */
-  directOnly?: boolean
+  directOnly?: boolean;
   /** Skrýt písně, které už uživatel má v knihovně (dle setOwnedKeys). */
-  excludeOwned?: boolean
+  excludeOwned?: boolean;
   /** Přidáno / upraveno v databázi od–do (ms epoch, včetně). */
-  updatedFrom?: number
-  updatedTo?: number
-  sort?: SortKey
-  sortDir?: SortDir
-  page: number
-  records: number
+  updatedFrom?: number;
+  updatedTo?: number;
+  sort?: SortKey;
+  sortDir?: SortDir;
+  page: number;
+  records: number;
 }
 
 export type JobStage =
-  | 'queued'
-  | 'resolving'
-  | 'downloading'
-  | 'extracting'
-  | 'converting'
-  | 'installing'
-  | 'done'
-  | 'error'
-  | 'canceled'
+  | "queued"
+  | "resolving"
+  | "downloading"
+  | "extracting"
+  | "converting"
+  | "installing"
+  | "done"
+  | "error"
+  | "canceled";
 
 export interface DownloadJob {
-  id: string
-  song: SongResult
+  id: string;
+  song: SongResult;
   /** Cílová podsložka uvnitř Songs (prázdné = kořen Songs). */
-  targetSubfolder?: string
-  stage: JobStage
+  targetSubfolder?: string;
+  stage: JobStage;
   /** 0..1, nebo -1 pro neurčitý průběh. */
-  progress: number
-  message?: string
-  error?: string
-  installPath?: string
+  progress: number;
+  message?: string;
+  error?: string;
+  installPath?: string;
   /** Rock Band chart se uloží jako originální soubor (bez rozbalení a konverze).
    *  Rozhoduje se při zařazení podle `rbFormat`, změna nastavení frontu neovlivní. */
-  keepOriginal?: boolean
+  keepOriginal?: boolean;
 }
 
 export interface HotkeyConfig {
-  toggleOverlay: string
+  toggleOverlay: string;
 }
 
-export type ReminderPosition = 'top-left' | 'top-right' | 'bottom-left' | 'bottom-right'
+export type ReminderPosition =
+  | "top-left"
+  | "top-right"
+  | "bottom-left"
+  | "bottom-right";
 
 export interface AppConfig {
-  songsDir: string
-  c3BinDir: string
+  songsDir: string;
+  c3BinDir: string;
   /** Poslední zvolená databáze a systém — obnoví se po restartu appky. */
-  database: Database
-  system: RhythmVerseSystem
+  database: Database;
+  system: RhythmVerseSystem;
   /** Poslední stav přepínačů „Hide owned" / „Direct downloads only" (v liště výsledků). */
-  hideOwned: boolean
-  directOnly: boolean
+  hideOwned: boolean;
+  directOnly: boolean;
   /** Vyrovnávat hlasitost skladeb v přehrávači (EBU R128, konstantní gain — nemění dynamiku). */
-  normalizeLoudness: boolean
+  normalizeLoudness: boolean;
   /** Cesta k onyx.exe (CLI konvertor CON→CH). Prázdné = nenastaveno. */
-  onyxPath: string
+  onyxPath: string;
   /** Manuální cesta ke Clone Hero.exe. Prázdné = auto-detekce z `songsDir`. */
-  chExePath: string
+  chExePath: string;
   /** Manuální cesta k YARG.exe. Prázdné = auto-detekce v běžných instalech. */
-  yargExePath: string
-  recordsPerPage: number
+  yargExePath: string;
+  recordsPerPage: number;
   /** Ruční škála UI (multiplikátor nad základem). 1 = výchozí. Násobí se s Windows DPI scalingem. */
-  uiScale: number
-  hotkeys: HotkeyConfig
+  uiScale: number;
+  hotkeys: HotkeyConfig;
   /** Rotující tipy v horní liště (discoverability snadno přehlédnutelných funkcí). */
-  showTips: boolean
+  showTips: boolean;
   /** Omezit animace a přechody (slabší stroje, citlivost na pohyb). */
-  reduceMotion: boolean
+  reduceMotion: boolean;
   /** Nižší řádky výsledků hledání (menší obal, bez popisků nástrojů). */
-  compactRows: boolean
+  compactRows: boolean;
   /** Levý panel sbalený na úzký pruh s ikonami (víc místa pro výsledky). */
-  sidebarCompact: boolean
+  sidebarCompact: boolean;
   /** Hlasitost zvukových ukázek (0–1). */
-  previewVolume: number
+  previewVolume: number;
   /** Zobrazit malý reminder pill přes hru, když CH běží. */
-  showReminder: boolean
+  showReminder: boolean;
   /** Roh obrazovky, kde se reminder zobrazí. */
-  reminderPosition: ReminderPosition
+  reminderPosition: ReminderPosition;
   /** Poslední složka, kam se přesouvaly duplicity („Move to folder" místo koše). */
-  dupMoveDir: string
+  dupMoveDir: string;
   /** Duplicity, různé verze: upřednostnit verzi s těmito nástroji (guitar/bass/…). */
-  dupPreferInstruments: string[]
+  dupPreferInstruments: string[];
   /** Další složky s charty mimo Songs (archiv na jiném disku…), absolutní cesty. */
-  extraFolders: string[]
+  extraFolders: string[];
   /** Setlisty: kompaktní seznam bez obalů. */
-  setlistCompact: boolean
+  setlistCompact: boolean;
   /**
    * Šablona názvu/umístění složky chartu, `/` = podsložky uvnitř Songs.
    * Viz `shared/foldertemplate.ts`. Výchozí `{artist} - {title}` = formát, který
    * appka používala natvrdo, takže beze změny nastavení se chování nemění.
    */
-  folderTemplate: string
+  folderTemplate: string;
   /**
    * true = neptat se na cílovou složku, rovnou použít `folderTemplate`.
    * false (výchozí) = ukázat TargetFolderModal jako dosud.
    */
-  autoTargetFolder: boolean
+  autoTargetFolder: boolean;
   /**
    * Zapnout kontrolu nových verzí při startu appky. true (výchozí) = jako dosud —
    * po pár sekundách proběhne check a když je novější verze, vyskočí banner
    * v levém spodním rohu. false = při startu nic; nová verze se zjistí jen po
    * ručním kliknutí na „Check for updates" v Nastavení / v postranním pruhu.
    */
-  autoCheckUpdates: boolean
+  autoCheckUpdates: boolean;
   /** Zobrazení písní v Library: karty (obal, obtížnosti, ukázka) nebo kompaktní seznam. */
-  libraryView: 'cards' | 'list'
+  libraryView: "cards" | "list";
   /** Poslední řazení v Library (klíč z nabídky řazení + směr), obnoví se po restartu. */
-  librarySort: { key: string; dir: 1 | -1 }
+  librarySort: { key: string; dir: 1 | -1 };
   /** Poslední otevřená složka / nástroj Library a rozbalený panel filtrů, obnoví se po restartu. */
-  libraryLast: { cwd: string; tool: LibraryTool | null; filtersOpen: boolean; allSongs?: boolean } | null
+  libraryLast: {
+    cwd: string;
+    tool: LibraryTool | null;
+    filtersOpen: boolean;
+    allSongs?: boolean;
+  } | null;
   /** Poslední poloha a velikost hlavního okna (DIP); null = výchozí uprostřed. */
-  windowState: { x: number; y: number; width: number; height: number; maximized: boolean } | null
+  windowState: {
+    x: number;
+    y: number;
+    width: number;
+    height: number;
+    maximized: boolean;
+  } | null;
   /** Chart z Chorus Encore: 'folder' = rozbalit do složky písně (výchozí,
    *  jako .zip z webu Encore), 'sng' = nechat jeden .sng soubor (Clone Hero
    *  v1+ ho čte přímo). */
-  encoreFormat: 'folder' | 'sng'
+  encoreFormat: "folder" | "sng";
   /** Stahovat videa na pozadí (video.mp4 …). false = po stažení se smažou;
    *  platí pro RhythmVerse i Encore, ne pro soubory přetažené z disku. */
-  downloadVideos: boolean
+  downloadVideos: boolean;
   /** Rock Band charty (CON / RB3CON): 'convert' = převést na Clone Hero chart
    *  (výchozí), 'original' = uložit stažený soubor tak, jak je (např. pro
    *  Rock Band 3 na Xboxu 360), bez rozbalení i konverze. */
-  rbFormat: 'convert' | 'original'
+  rbFormat: "convert" | "original";
   /** Kolik stažení běží naráz (1–4). */
-  maxConcurrentDownloads: number
+  maxConcurrentDownloads: number;
   /** Hotová stažení zmizí z fronty samy po pár sekundách (jinak zůstanou do Clear). */
-  autoClearFinished: boolean
+  autoClearFinished: boolean;
   /** Co se stane se smazanými složkami: koš (lze obnovit) / trvalé smazání. */
-  deleteMode: 'trash' | 'permanent'
+  deleteMode: "trash" | "permanent";
 }
 
-export type RhythmVerseSystem = 'ch' | 'ps' | 'rb3' | 'all'
+export type RhythmVerseSystem = "ch" | "ps" | "rb3" | "all";
 
 /** Zdrojová databáze chartů. */
-export type Database = 'rhythmverse' | 'enchor' | 'both'
+export type Database = "rhythmverse" | "enchor" | "both";
 
-export type LibProblem = 'chart' | 'audio' | 'both'
+export type LibProblem = "chart" | "audio" | "both";
 
 /** Položka ve správci knihovny (složka/soubor). */
 export interface LibEntry {
-  name: string
-  type: 'dir' | 'file'
-  isSong: boolean
+  name: string;
+  type: "dir" | "file";
+  isSong: boolean;
   /** Rozbitá složka písně, co v ní chybí: 'chart' = notes.mid / notes.chart,
    *  'audio' = zvukové stopy, 'both' = obojí (zbyl jen song.ini). Clone Hero ji
    *  nezahraje. Typicky nedokončený převod nebo stahování. */
-  problem?: LibProblem
+  problem?: LibProblem;
   /** Velikost souboru v bajtech (u složek 0 — velikost se dopočítává jinak). */
-  size: number
+  size: number;
   /** Čas poslední změny (ms epoch) — pro řazení „naposledy změněné". */
-  mtimeMs: number
+  mtimeMs: number;
   /** Čas vytvoření (ms epoch) — pro řazení „naposledy přidané". */
-  birthtimeMs: number
+  birthtimeMs: number;
 }
 
 export interface LibListing {
-  path: string
-  entries: LibEntry[]
+  path: string;
+  entries: LibEntry[];
   /** Podsložka neexistuje (smazaná / přejmenovaná mimo appku). */
-  missing?: boolean
+  missing?: boolean;
 }
 
 /** Detailní info o písni z knihovny (pro bohaté řádky v Library manageru). */
 export interface LibSongInfo {
-  rel: string
-  title: string
-  artist: string
-  charter: string
-  album: string
-  genre: string
-  year: number | null
-  lengthSeconds: number | null
-  difficulties: InstrumentDifficulties
+  rel: string;
+  title: string;
+  artist: string;
+  charter: string;
+  album: string;
+  genre: string;
+  year: number | null;
+  lengthSeconds: number | null;
+  difficulties: InstrumentDifficulties;
 }
 
 /** Detail otevřené písně: metadata + obal alba jako data URI (nebo null). */
 export interface SongDetail {
-  info: LibSongInfo | null
-  albumArt: string | null
+  info: LibSongInfo | null;
+  albumArt: string | null;
 }
 
 /** Library tool shown in place of the folder list. */
-export type LibraryTool = 'setlists' | 'duplicates' | 'cleanup' | 'organize'
+export type LibraryTool = "setlists" | "duplicates" | "cleanup" | "organize";
 
 /** A song found by a whole-library scan. Texts have their color tags removed. */
 export interface LibScanSong {
-  rel: string
-  isSng: boolean
+  rel: string;
+  isSng: boolean;
   /** No tags in the song: artist and title are guessed from the folder name. */
-  guessed: boolean
-  title: string
-  artist: string
-  album: string
-  genre: string
-  year: number | null
-  charter: string | null
+  guessed: boolean;
+  title: string;
+  artist: string;
+  album: string;
+  genre: string;
+  year: number | null;
+  charter: string | null;
 }
 
 export interface LibScan {
   /** '' = Songs, `::id` = another library folder. */
-  root: string
-  songs: LibScanSong[]
+  root: string;
+  songs: LibScanSong[];
   /** Everything else in the library (folders and files), so nothing is moved onto it. */
-  others: string[]
+  others: string[];
 }
 
 export interface OrganizeMove {
-  from: string
-  to: string
+  from: string;
+  to: string;
 }
 
 export interface LibBulkFailure {
-  rel: string
-  error: string
+  rel: string;
+  error: string;
 }
 
 /** Editovatelná metadata písně (song.ini). */
 export interface SongMeta {
-  name?: string
-  artist?: string
-  album?: string
-  genre?: string
-  year?: string
-  charter?: string
+  name?: string;
+  artist?: string;
+  album?: string;
+  genre?: string;
+  year?: string;
+  charter?: string;
 }
 
 /** Píseň ve výsledku hledání duplicit. */
 /** Co navíc má složka kopie (pro rozhodnutí, kterou verzi si nechat). */
 export interface DupExtras {
-  background: boolean
-  highway: boolean
-  video: boolean
+  background: boolean;
+  highway: boolean;
+  video: boolean;
   /** Vícestopé audio (guitar/bass/drums… ne jen song.ogg) — lze ztlumit svůj part. */
-  stems: boolean
-  albumArt: boolean
+  stems: boolean;
+  albumArt: boolean;
 }
 
 export interface DupSong {
-  rel: string
-  name: string
-  artist: string
-  title: string
-  charter: string
-  extras: DupExtras
+  rel: string;
+  name: string;
+  artist: string;
+  title: string;
+  charter: string;
+  extras: DupExtras;
 }
 
 /** Skupina duplicit: `identical` = bajtově shodné, `same-song` = jiné verze téže písně. */
 export interface DupGroup {
-  reason: 'identical' | 'same-song'
-  songs: DupSong[]
+  reason: "identical" | "same-song";
+  songs: DupSong[];
 }
 
 /** Playlist (.setlist) — název + počet písní. */
 export interface PlaylistInfo {
-  name: string
-  count: number
+  name: string;
+  count: number;
 }
 
 /** Píseň v setlistu, rozřešená proti knihovně (`found:false` = v knihovně není). */
 export interface PlaylistSong {
-  hash: string
-  artist: string
-  title: string
-  found: boolean
+  hash: string;
+  artist: string;
+  title: string;
+  found: boolean;
   /** Složka písně v knihovně (relativně k Songs), jen u nalezených. */
-  rel?: string
+  rel?: string;
 }
 
 /** Výsledek přidání písní do playlistu. */
 export interface PlaylistAddResult {
-  added: number
-  skipped: number
-  missingHash: number
-  total: number
+  added: number;
+  skipped: number;
+  missingHash: number;
+  total: number;
 }
 
 export interface UpdateAvailable {
-  version: string
+  version: string;
   /** true = instalační verze umí self-update; false = portable → jen ruční odkaz. */
-  canAutoUpdate: boolean
+  canAutoUpdate: boolean;
   /** URL na release (jen u ručního fallbacku). */
-  url?: string
+  url?: string;
 }
 
 /** Výsledek ruční kontroly aktualizací (tlačítko „Check for updates"). */
 export interface UpdateCheckResult {
   /** available = je novější verze, uptodate = máš poslední, error = nešlo zkontrolovat. */
-  status: 'available' | 'uptodate' | 'error'
+  status: "available" | "uptodate" | "error";
   /** Verze — u `available` ta nová, u `uptodate` aktuální. */
-  version?: string
-  canAutoUpdate?: boolean
-  url?: string
+  version?: string;
+  canAutoUpdate?: boolean;
+  url?: string;
 }
 
 export interface ReleaseNotes {
-  version: string
-  name: string
+  version: string;
+  name: string;
   /** Markdown tělo poznámek k vydání z GitHubu. */
-  body: string
-  url: string
+  body: string;
+  url: string;
   /** ISO datum vydání (published_at) — pro zobrazení u víceverzového changelogu. */
-  date?: string
+  date?: string;
 }
 
 /** API backendu, jak ho vidí renderer (window.api). */
 export interface RendererApi {
   /** OS, na kterém běžíme — renderer podle toho ladí UI (mac vs Windows). */
-  platform: NodeJS.Platform
+  platform: NodeJS.Platform;
   /** DSN of the error tracker, empty when errors are not reported. */
-  sentryDsn(): Promise<string>
+  sentryDsn(): Promise<string>;
   search(
     text: string,
     page: number,
@@ -591,229 +640,244 @@ export interface RendererApi {
     filters?: SearchFilters,
     sort?: SortKey,
     sortDir?: SortDir
-  ): Promise<SearchResponse>
+  ): Promise<SearchResponse>;
   /** Volby filtrů (žánry, dekády, roky…) pro advanced panel; z RhythmVerse číselníku. */
-  getFilterOptions(system?: RhythmVerseSystem): Promise<FilterOptions>
+  getFilterOptions(system?: RhythmVerseSystem): Promise<FilterOptions>;
   /** Načte skladby z odkazu na playlist (v1: veřejný Spotify přes embed). */
-  resolvePlaylist(url: string): Promise<PlaylistResolveResult>
+  resolvePlaylist(url: string): Promise<PlaylistResolveResult>;
   /** `rbFormat` = volba pro tuto píseň (jinak platí nastavení); `convert: true`
    *  vynutí převod vždy (oprava rozbitého chartu). */
   enqueueDownload(
     song: SongResult,
     targetSubfolder?: string,
-    opts?: { convert?: boolean; rbFormat?: 'convert' | 'original' }
-  ): Promise<string>
+    opts?: { convert?: boolean; rbFormat?: "convert" | "original" }
+  ): Promise<string>;
   /** Spustí pipeline pro lokální soubor (drag-and-drop z disku). */
   enqueueLocalFile(
     localPath: string,
     song: SongResult,
     targetSubfolder?: string
-  ): Promise<string>
+  ): Promise<string>;
   /** Hromadně zařadí dropnuté soubory/složky (metadata z názvů). */
-  enqueueLocalBatch(paths: string[], targetSubfolder?: string): Promise<string[]>
+  enqueueLocalBatch(
+    paths: string[],
+    targetSubfolder?: string
+  ): Promise<string[]>;
   /** Vrátí názvy přímých podsložek v knihovně Songs. */
-  listSongFolders(): Promise<string[]>
+  listSongFolders(): Promise<string[]>;
   /** Normalizované klíče (artist|title) písní už v knihovně — pro „In library" nápovědu. */
-  ownedSongKeys(): Promise<string[]>
+  ownedSongKeys(): Promise<string[]>;
   /** Relativní cesty (k Songs) položek odpovídajících písni (duplikáty = víc než jedna). */
-  ownedFolders(artist: string, title: string): Promise<string[]>
+  ownedFolders(artist: string, title: string): Promise<string[]>;
   // Správce knihovny
-  libList(rel: string): Promise<LibListing>
+  libList(rel: string): Promise<LibListing>;
   /** Počty písní v PODsložkách dané složky (song složka = 1). Async — pro odznaky. */
-  libFolderCounts(rel: string): Promise<Record<string, number>>
-  libCreateFolder(rel: string, name: string): Promise<void>
-  libRename(relItem: string, newName: string): Promise<void>
-  libTrash(relItem: string): Promise<void>
+  libFolderCounts(rel: string): Promise<Record<string, number>>;
+  libCreateFolder(rel: string, name: string): Promise<void>;
+  libRename(relItem: string, newName: string): Promise<void>;
+  libTrash(relItem: string): Promise<void>;
   /** Rozbalí .sng do složky písně vedle něj; .sng jde do koše. Vrací rel nové složky. */
-  libUnpackSng(relItem: string): Promise<string>
+  libUnpackSng(relItem: string): Promise<string>;
   /** Rozbité písně ve složce a všech podsložkách; `name` = cesta relativně k `rel`. */
-  libFindBroken(rel: string): Promise<LibEntry[]>
+  libFindBroken(rel: string): Promise<LibEntry[]>;
   /** Všechny písně ve složce a podsložkách; `name` = cesta relativně k `rel`. */
-  libFindSongs(rel: string): Promise<LibEntry[]>
+  libFindSongs(rel: string): Promise<LibEntry[]>;
   /** Obsažené obtížnosti písní: rel → podmnožina „emhx" (Easy/Medium/Hard/Expert). */
-  libSongLevels(rels: string[]): Promise<Record<string, string>>
+  libSongLevels(rels: string[]): Promise<Record<string, string>>;
   /** Další složky s charty (cesty v nich mají předponu `::id`). */
-  libExtraFolders(): Promise<ExtraFolderInfo[]>
-  libAddExtraFolder(absPath: string): Promise<ExtraFolderInfo>
-  libRemoveExtraFolder(id: string): Promise<void>
+  libExtraFolders(): Promise<ExtraFolderInfo[]>;
+  libAddExtraFolder(absPath: string): Promise<ExtraFolderInfo>;
+  libRemoveExtraFolder(id: string): Promise<void>;
   /** Které z písní už v cílové složce jsou (před kopírováním / přesunem). */
-  libFindExisting(srcRels: string[], destRel: string): Promise<ExistingMatch[]>
+  libFindExisting(srcRels: string[], destRel: string): Promise<ExistingMatch[]>;
   /** „Fix it": rozbitou složku do koše, nově staženou na její místo. */
-  libReplaceBroken(brokenRel: string, installAbs: string): Promise<string>
+  libReplaceBroken(brokenRel: string, installAbs: string): Promise<string>;
   /** Přesune položky knihovny do složky MIMO knihovnu (karanténa duplicit — funguje i tam, kde koš ne, např. Wine). */
-  libMoveOut(relItems: string[], destAbsDir: string): Promise<void>
-  libScan(root: string): Promise<LibScan>
-  libRelocate(moves: OrganizeMove[]): Promise<{ moved: OrganizeMove[]; failed: LibBulkFailure[] }>
-  libRemoveSongs(rels: string[]): Promise<LibBulkFailure[]>
-  libMove(src: string, destDir: string): Promise<void>
-  libCopy(src: string, destDir: string): Promise<void>
-  libOpen(rel: string): void
-  libReveal(relItem: string): void
+  libMoveOut(relItems: string[], destAbsDir: string): Promise<void>;
+  libScan(root: string): Promise<LibScan>;
+  libRelocate(
+    moves: OrganizeMove[]
+  ): Promise<{ moved: OrganizeMove[]; failed: LibBulkFailure[] }>;
+  libRemoveSongs(rels: string[]): Promise<LibBulkFailure[]>;
+  libMove(src: string, destDir: string): Promise<void>;
+  libCopy(src: string, destDir: string): Promise<void>;
+  libOpen(rel: string): void;
+  libReveal(relItem: string): void;
   /** Přečte metadata (song.ini) písně. */
-  libReadMeta(relItem: string): Promise<SongMeta>
+  libReadMeta(relItem: string): Promise<SongMeta>;
   /** Detailní info (obtížnosti, charter, délka…) pro dávku písní. */
-  libSongInfo(rels: string[]): Promise<LibSongInfo[]>
+  libSongInfo(rels: string[]): Promise<LibSongInfo[]>;
   /** Detail otevřené písně (metadata + obal alba jako data URI). */
-  libSongDetail(rel: string): Promise<SongDetail>
+  libSongDetail(rel: string): Promise<SongDetail>;
   /** Malé náhledy obalů (JPEG data URI ~112 px) pro karty v Library; null = bez obalu. */
-  libAlbumThumbs(rels: string[]): Promise<Record<string, string | null>>
+  libAlbumThumbs(rels: string[]): Promise<Record<string, string | null>>;
   /** Větší obaly (~320 px) pro stoh vybraných písní v pravém panelu. */
-  libAlbumCovers(rels: string[]): Promise<Record<string, string | null>>
+  libAlbumCovers(rels: string[]): Promise<Record<string, string | null>>;
   /** Zapíše zadaná metadata do song.ini. */
-  libWriteMeta(relItem: string, fields: SongMeta): Promise<void>
+  libWriteMeta(relItem: string, fields: SongMeta): Promise<void>;
   /** Najde duplicity v knihovně (identické + varianty téže písně). */
   /** `scope` = relativní podsložky Songs; prázdné/neuvedené = celá knihovna. */
-  libFindDuplicates(scope?: string[]): Promise<DupGroup[]>
+  libFindDuplicates(scope?: string[]): Promise<DupGroup[]>;
   /** Vypíše Clone Hero playlisty (.setlist). */
-  libListPlaylists(): Promise<PlaylistInfo[]>
+  libListPlaylists(): Promise<PlaylistInfo[]>;
   /** Přidá písně do playlistu (vytvoří / doplní existující). */
-  libAddToPlaylist(name: string, relItems: string[]): Promise<PlaylistAddResult>
+  libAddToPlaylist(
+    name: string,
+    relItems: string[]
+  ): Promise<PlaylistAddResult>;
   /** Smaže celý playlist. */
-  libDeletePlaylist(name: string): Promise<void>
+  libDeletePlaylist(name: string): Promise<void>;
   /** Přejmenuje playlist. */
-  libRenamePlaylist(oldName: string, newName: string): Promise<void>
+  libRenamePlaylist(oldName: string, newName: string): Promise<void>;
   /** Vrátí písně v playlistu, rozřešené proti knihovně. */
-  libPlaylistSongs(name: string): Promise<PlaylistSong[]>
+  libPlaylistSongs(name: string): Promise<PlaylistSong[]>;
   /** Odebere z playlistu písně podle hashů. */
-  libRemoveFromPlaylist(name: string, hashes: string[]): Promise<void>
-  getJobs(): Promise<DownloadJob[]>
-  clearFinishedJobs(): Promise<void>
-  cancelJob(id: string): Promise<void>
-  cancelAllJobs(): Promise<void>
-  onJobUpdate(cb: (job: DownloadJob) => void): () => void
-  getConfig(): Promise<AppConfig>
-  setConfig(patch: Partial<AppConfig>): Promise<AppConfig>
+  libRemoveFromPlaylist(name: string, hashes: string[]): Promise<void>;
+  getJobs(): Promise<DownloadJob[]>;
+  clearFinishedJobs(): Promise<void>;
+  cancelJob(id: string): Promise<void>;
+  cancelAllJobs(): Promise<void>;
+  onJobUpdate(cb: (job: DownloadJob) => void): () => void;
+  getConfig(): Promise<AppConfig>;
+  setConfig(patch: Partial<AppConfig>): Promise<AppConfig>;
   /** True if the configured Songs folder exists. */
-  songsDirExists(): Promise<boolean>
-  chooseDirectory(defaultPath?: string): Promise<string | null>
+  songsDirExists(): Promise<boolean>;
+  chooseDirectory(defaultPath?: string): Promise<string | null>;
   /** Otevře nativní file picker pro chart/archiv. */
-  chooseSongFile(): Promise<{ path: string; name: string } | null>
+  chooseSongFile(): Promise<{ path: string; name: string } | null>;
   /** Files and folders dropped on the window, at CSS pixel coordinates. */
-  onFileDrop(cb: (drop: { paths: string[]; x: number; y: number }) => void): () => void
+  onFileDrop(
+    cb: (drop: { paths: string[]; x: number; y: number }) => void
+  ): () => void;
   /** Přečte artist+title z lokálního souboru (rychlé pro .sng). */
-  peekFileMeta(path: string): Promise<{ artist: string; title: string } | null>
+  peekFileMeta(path: string): Promise<{ artist: string; title: string } | null>;
   /** Rozbalí shortlink (bit.ly aj.) na finální URL. */
-  resolveUrl(url: string): Promise<string>
+  resolveUrl(url: string): Promise<string>;
   /** Která rhythm hra běží (CH nebo YARG), nebo null. */
-  runningGame(): Promise<'clone-hero' | 'yarg' | null>
+  runningGame(): Promise<"clone-hero" | "yarg" | null>;
   /** Přepne hru do popředí — pokud žádná neběží, spustí preferenci (default CH). */
   bringGameToFront(
-    prefer?: 'clone-hero' | 'yarg'
-  ): Promise<{ ok: true; game?: 'clone-hero' | 'yarg' } | { ok: false; error: string }>
+    prefer?: "clone-hero" | "yarg"
+  ): Promise<
+    { ok: true; game?: "clone-hero" | "yarg" } | { ok: false; error: string }
+  >;
   /** Status detekce Clone Hero.exe – `path: null` znamená, že nebyl nalezen. */
-  chExeStatus(): Promise<{ path: string | null; autoDetected: boolean }>
+  chExeStatus(): Promise<{ path: string | null; autoDetected: boolean }>;
   /** Status detekce YARG.exe. */
-  yargExeStatus(): Promise<{ path: string | null; autoDetected: boolean }>
+  yargExeStatus(): Promise<{ path: string | null; autoDetected: boolean }>;
   /** Znovu automaticky najít hru (bez ohledu na ruční cestu); null = nenalezeno. */
-  redetectGame(game: 'clone-hero' | 'yarg'): Promise<string | null>
+  redetectGame(game: "clone-hero" | "yarg"): Promise<string | null>;
   /** Otevře file picker pro `.exe`. */
-  chooseExeFile(): Promise<string | null>
+  chooseExeFile(): Promise<string | null>;
   /** Odběr změn stavu hry (poll 3s) — vrací která hra běží, nebo null. */
   /** Okno appky je aktivní (v popředí a viditelné) / v pozadí. */
-  onWindowActive(cb: (active: boolean) => void): () => void
-  onGameStatus(cb: (game: 'clone-hero' | 'yarg' | null) => void): () => void
-  hideOverlay(): void
+  onWindowActive(cb: (active: boolean) => void): () => void;
+  onGameStatus(cb: (game: "clone-hero" | "yarg" | null) => void): () => void;
+  hideOverlay(): void;
   /** Přepne maximalizaci hlavního okna. */
-  toggleMaximize(): void
+  toggleMaximize(): void;
   /** Aktuální stav maximalizace (počáteční ikona tlačítka). */
-  isMaximized(): Promise<boolean>
+  isMaximized(): Promise<boolean>;
   /** Odběr změn stavu maximalizace (přepnutí ikony). Vrací unsubscribe. */
-  onMaximizeChange(cb: (max: boolean) => void): () => void
-  quitApp(): void
+  onMaximizeChange(cb: (max: boolean) => void): () => void;
+  quitApp(): void;
   /** Dočasně pozastaví globální zkratky (při zachytávání nové zkratky). */
-  pauseHotkeys(): void
-  resumeHotkeys(): void
-  onHotkey(cb: (action: string) => void): () => void
-  openExternal(url: string): void
+  pauseHotkeys(): void;
+  resumeHotkeys(): void;
+  onHotkey(cb: (action: string) => void): () => void;
+  openExternal(url: string): void;
   // ---- Auto-update ----
   /** Spustí stažení aktualizace (jen instalační verze). */
-  downloadUpdate(): Promise<{ ok: true } | { ok: false; error: string }>
+  downloadUpdate(): Promise<{ ok: true } | { ok: false; error: string }>;
   /** Nainstaluje staženou aktualizaci a restartuje appku. */
-  installUpdate(): Promise<void>
+  installUpdate(): Promise<void>;
   /** Přišla nová verze (auto nebo ruční fallback). */
-  onUpdateAvailable(cb: (info: UpdateAvailable) => void): () => void
+  onUpdateAvailable(cb: (info: UpdateAvailable) => void): () => void;
   /** Průběh stahování aktualizace (procenta). */
-  onUpdateProgress(cb: (p: { percent: number }) => void): () => void
+  onUpdateProgress(cb: (p: { percent: number }) => void): () => void;
   /** Aktualizace stažená a připravená k instalaci. */
-  onUpdateDownloaded(cb: (info: { version: string }) => void): () => void
+  onUpdateDownloaded(cb: (info: { version: string }) => void): () => void;
   /** Aktuální verze aplikace. */
-  appVersion(): Promise<string>
+  appVersion(): Promise<string>;
   /** Údržba v Nastavení. */
-  catalogSyncNow(): Promise<void>
-  catalogRefreshAll(): Promise<void>
-  settingsExport(): Promise<boolean>
-  settingsImport(): Promise<AppConfig | null>
+  catalogSyncNow(): Promise<void>;
+  catalogRefreshAll(): Promise<void>;
+  settingsExport(): Promise<boolean>;
+  settingsImport(): Promise<AppConfig | null>;
   /** Vše na výchozí hodnoty (kromě knihovny a cest), po potvrzení; null = zrušeno. */
-  settingsReset(): Promise<AppConfig | null>
-  openDataFolder(): Promise<void>
+  settingsReset(): Promise<AppConfig | null>;
+  openDataFolder(): Promise<void>;
   /** Velikost mezipaměti Chromia v bajtech (obaly alb, ukázky). */
-  cacheSize(): Promise<number>
+  cacheSize(): Promise<number>;
   /** Vyčistí mezipaměť; vrací novou velikost. */
-  cacheClear(): Promise<number>
+  cacheClear(): Promise<number>;
   /** Ruční kontrola aktualizací (bez restartu). U instalační verze vyvolá i update banner. */
-  checkForUpdates(): Promise<UpdateCheckResult>
+  checkForUpdates(): Promise<UpdateCheckResult>;
   /** Živě přepne škálu UI (náhled z Nastavení; trvale se uloží přes config). */
-  setUiScale(scale: number): Promise<void>
+  setUiScale(scale: number): Promise<void>;
   /**
    * Poznámky k více vydáním. Se `since` vrátí vše novější než ta verze (co
    * uživatel od svého updatu minul), jinak posledních `max` vydání.
    */
-  getReleaseNotesSince(since?: string, max?: number): Promise<ReleaseNotes[]>
+  getReleaseNotesSince(since?: string, max?: number): Promise<ReleaseNotes[]>;
   /** Poznámky ke všem vydáním aktuální minor řady (od x.y.0 po nainstalovanou). */
-  getReleaseNotesMilestone(): Promise<ReleaseNotes[]>
+  getReleaseNotesMilestone(): Promise<ReleaseNotes[]>;
   /** Poznámky k nainstalované verzi (uložené na disku, jinak z GitHubu). */
-  getReleaseNotesCurrent(): Promise<ReleaseNotes | null>
+  getReleaseNotesCurrent(): Promise<ReleaseNotes | null>;
   // ---- Lokální katalog metadat ----
   /** Aktuální stav katalogu (empty/syncing/ready + progress + počty). */
-  catalogStatus(): Promise<CatalogStatus>
+  catalogStatus(): Promise<CatalogStatus>;
   /** Odběr změn stavu katalogu (průběh syncu, dokončení). Vrací unsubscribe. */
-  onCatalogStatus(cb: (s: CatalogStatus) => void): () => void
+  onCatalogStatus(cb: (s: CatalogStatus) => void): () => void;
   /** Dotaz do lokálního katalogu (jen když je `ready`; jinak vyhodí chybu). */
-  catalogQuery(q: CatalogQuery): Promise<SearchResponse>
+  catalogQuery(q: CatalogQuery): Promise<SearchResponse>;
   /** Žánry z lokálního katalogu (obě DB), nejčastější první — našeptávač filtru. */
-  catalogGenres(): Promise<{ label: string; count: number }[]>
+  catalogGenres(): Promise<{ label: string; count: number }[]>;
   /** Nastaví normalizované klíče vlastněných písní pro katalogový „Hide owned". */
-  catalogSetOwned(keys: string[]): Promise<void>
+  catalogSetOwned(keys: string[]): Promise<void>;
   /** 30s zvuková ukázka spárovaná podle interpreta + názvu (iTunes → Deezer). */
-  preview(artist: string, title: string): Promise<PreviewResult>
+  preview(artist: string, title: string): Promise<PreviewResult>;
   /** Zvuk už stažené písně (stopy + odkud pouštět ukázku). `rel` je cesta v knihovně. */
-  songAudio(rel: string): Promise<SongAudio>
+  songAudio(rel: string): Promise<SongAudio>;
   /** Skutečná ukázka přímo z chartu na Encore. `null` = nepovedlo se, zkus online. */
-  sngPreview(url: string): Promise<SngPreview | null>
+  sngPreview(url: string): Promise<SngPreview | null>;
   /** Rekurzivně vyjmenuje VŠECHNY písně (song složky) pod danou složkou knihovny —
    *  pro přehrávač „Listen as a playlist". Metadata bez obalu (ten se dohrává líně). */
-  playerListFolder(rel: string): Promise<PlayerTrack[]>
+  playerListFolder(rel: string): Promise<PlayerTrack[]>;
   /** Písně setlistu jako fronta pro přehrávač (jen nalezené v knihovně, v pořadí). */
-  playerListPlaylist(name: string): Promise<PlayerTrack[]>
+  playerListPlaylist(name: string): Promise<PlayerTrack[]>;
   /** Cache naměřené hlasitosti písně (LUFS + peak). `null` = nezměřeno nebo se
    *  soubory od měření změnily (renderer pak nechá přeměřit). */
-  loudnessGet(rel: string): Promise<{ lufs: number; peak: number } | null>
+  loudnessGet(rel: string): Promise<{ lufs: number; peak: number } | null>;
   /** Measures and caches the loudness of a song; `lufs` is -Infinity for silence. */
-  loudnessMeasure(rel: string, signal?: AbortSignal): Promise<{ lufs: number; peak: number }>
+  loudnessMeasure(
+    rel: string,
+    signal?: AbortSignal
+  ): Promise<{ lufs: number; peak: number }>;
 }
 
 /** Jedna položka fronty přehrávače (odkaz na složku písně + základní metadata). */
 export interface PlayerTrack {
   /** Cesta ke složce písně relativně ke knihovně (pro `songAudio`/`libSongDetail`). */
-  rel: string
-  title: string
-  artist: string
+  rel: string;
+  title: string;
+  artist: string;
 }
 
 /** Výsledek hledání zvukové ukázky (30s klip oficiální nahrávky). */
 export interface PreviewResult {
-  ok: boolean
+  ok: boolean;
   /** MIME typ audia (audio/mp4, audio/mpeg…). */
-  mime?: string
+  mime?: string;
   /** Bajty 30s ukázky (přehrají se v rendereru přes blob URL). */
-  data?: ArrayBuffer
+  data?: ArrayBuffer;
   /** Co se reálně spárovalo — pro popisek „přehrávám: …". */
-  matchedArtist?: string
-  matchedTitle?: string
+  matchedArtist?: string;
+  matchedTitle?: string;
   /** Zdroj ukázky (atribuce / ladění). */
-  source?: 'itunes' | 'deezer'
+  source?: "itunes" | "deezer";
   /** Důvod při ok=false: 'notfound' = nespárováno, 'error' = síť/stažení selhalo. */
-  reason?: 'notfound' | 'error'
+  reason?: "notfound" | "error";
 }
 
 /**
@@ -821,17 +885,17 @@ export interface PreviewResult {
  * z hudební služby). Bajty jdou rovnou do přehrávače, nikam se neukládají.
  */
 export interface SngPreview {
-  data: ArrayBuffer
-  mime: string
+  data: ArrayBuffer;
+  mime: string;
   /** true = hraje se od začátku skladby (chart neměl `preview_start_time`). */
-  fromStart: boolean
+  fromStart: boolean;
 }
 
 /** Jedna zvuková stopa písně v knihovně (URL na lokálním audio serveru). */
 export interface SongAudioTrack {
   /** Název souboru (guitar.ogg, song.ogg…) — jen pro ladění a popisky. */
-  name: string
-  url: string
+  name: string;
+  url: string;
 }
 
 /**
@@ -840,7 +904,7 @@ export interface SongAudioTrack {
  * chartu jen doprovod bez nástrojů.
  */
 export interface SongAudio {
-  tracks: SongAudioTrack[]
+  tracks: SongAudioTrack[];
   /** `preview_start_time` ze song.ini v ms — odkud ukázku pouštět (null = od začátku). */
-  previewStartMs: number | null
+  previewStartMs: number | null;
 }

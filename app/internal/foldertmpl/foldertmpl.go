@@ -93,14 +93,14 @@ func CleanSegment(segment string) string {
 	return PortableName(songid.Trim(out))
 }
 
-// truncate cuts to max UTF-16 units. A surrogate pair cut in half becomes
+// truncate cuts to limit UTF-16 units. A surrogate pair cut in half becomes
 // U+FFFD, as the file system would store it.
-func truncate(v string, max int) string {
+func truncate(v string, limit int) string {
 	units := 0
 	for i, r := range v {
 		n := utf16.RuneLen(r)
-		if units+n > max {
-			if units < max {
+		if units+n > limit {
+			if units < limit {
 				return v[:i] + "\ufffd"
 			}
 			return v[:i]
