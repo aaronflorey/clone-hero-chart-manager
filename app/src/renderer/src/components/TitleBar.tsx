@@ -5,9 +5,8 @@ import { Icon } from "./Icon";
 import { TipsTicker } from "./TipsTicker";
 
 /**
- * Horní řádek obsahu (redesign v2): jen textový brand „Chart Manager" vlevo,
- * vpravo Search / Library / Settings / minimize / close. Verze + „check for updates"
- * jsou dole v Sidebaru. Celý pruh je drag oblast okna.
+ * Horní řádek obsahu: textový brand „Chart Studio" vlevo, vpravo Search / Library /
+ * Settings / minimize / maximize / close. Verze je dole v Sidebaru. Celý pruh je drag oblast okna.
  */
 export function TitleBar(): JSX.Element {
   const setShowSettings = useStore((s) => s.setShowSettings);
@@ -51,8 +50,8 @@ export function TitleBar(): JSX.Element {
       {/* Logo = vstup do About. Titlebar je drag oblast, takže tlačítko musí mít
           `no-drag` (v CSS), jinak by ho okno „snědlo" a klik by netrefil. */}
       <button
-        className="titlebar__left titlebar__brandbtn"
-        title="About Chart Manager"
+        className="titlebar__brandbtn"
+        title="About Chart Studio"
         onClick={() => setShowAbout(true)}
       >
         {/* Rytmická značka = 4 EQ pruhy v barvách nástrojů (matchuje brand/ikonu). */}
@@ -64,8 +63,7 @@ export function TitleBar(): JSX.Element {
         </span>
         <span className="brand-text">
           <span className="brand-w1">Chart</span>{" "}
-          <span className="brand-w2">Manager</span>
-          <span className="brand-dot">.</span>
+          <span className="brand-w2">Studio.</span>
         </span>
       </button>
 
@@ -75,7 +73,7 @@ export function TitleBar(): JSX.Element {
         {/* Navigace Search / Library: zvýrazněné je tlačítko místa, kde právě
             jste (v Nastavení ani jedno). Obě fungují odkudkoli, i z Nastavení. */}
         <button
-          className={`titlebar__library titlebar__search ${!showLibrary && !showSettings ? "" : "titlebar__library--idle"}`}
+          className={`titlebar__library ${!showLibrary && !showSettings ? "" : "titlebar__library--idle"}`}
           title="Search for charts (your search is kept)"
           aria-current={!showLibrary && !showSettings ? "page" : undefined}
           onClick={() => setShowLibrary(false)}
@@ -93,34 +91,34 @@ export function TitleBar(): JSX.Element {
           <span>Library</span>
         </button>
         <button
-          className={`titlebar__btn ${showSettings ? "titlebar__btn--on" : ""}`}
+          className={`titlebar__btn titlebar__btn--settings ${showSettings ? "titlebar__btn--on" : ""}`}
           title="Settings"
           aria-current={showSettings ? "page" : undefined}
           // Jen otevírá; zpět se jde přes Search / Library (nebo Done, Esc).
           onClick={() => setShowSettings(true)}
         >
-          <Icon name="settings" size={16} />
+          <Icon name="settings" size={15} />
         </button>
         <button
           className="titlebar__btn"
           title="Hide window"
           onClick={() => window.api.hideOverlay()}
         >
-          <Icon name="minimize" size={16} />
+          <Icon name="minimize" size={14} />
         </button>
         <button
           className="titlebar__btn"
           title={maximized ? "Restore window" : "Maximize window"}
           onClick={() => window.api.toggleMaximize()}
         >
-          <Icon name={maximized ? "restore" : "maximize"} size={15} />
+          <Icon name={maximized ? "restore" : "maximize"} size={14} />
         </button>
         <button
           className="titlebar__btn titlebar__btn--close"
           title="Quit program"
           onClick={() => window.api.quitApp()}
         >
-          <Icon name="close" size={15} />
+          <Icon name="close" size={14} />
         </button>
       </div>
     </div>

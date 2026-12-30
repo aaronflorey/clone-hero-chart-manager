@@ -13,7 +13,7 @@ import (
 	"strings"
 	"testing"
 
-	"github.com/xlzipx/clone-hero-chart-manager/app/internal/fetch"
+	"github.com/aaronflorey/clone-hero-chart-manager/app/internal/fetch"
 )
 
 type roundTrip func(*http.Request) (*http.Response, error)

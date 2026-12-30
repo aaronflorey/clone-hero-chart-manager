@@ -8,12 +8,12 @@ import (
 
 	"github.com/auron-labs/mygo"
 
-	"github.com/xlzipx/clone-hero-chart-manager/app/internal/audio"
-	"github.com/xlzipx/clone-hero-chart-manager/app/internal/catalog"
-	"github.com/xlzipx/clone-hero-chart-manager/app/internal/fetch"
-	"github.com/xlzipx/clone-hero-chart-manager/app/internal/model"
-	"github.com/xlzipx/clone-hero-chart-manager/app/internal/sng"
-	"github.com/xlzipx/clone-hero-chart-manager/app/internal/sources"
+	"github.com/aaronflorey/clone-hero-chart-manager/app/internal/audio"
+	"github.com/aaronflorey/clone-hero-chart-manager/app/internal/catalog"
+	"github.com/aaronflorey/clone-hero-chart-manager/app/internal/fetch"
+	"github.com/aaronflorey/clone-hero-chart-manager/app/internal/model"
+	"github.com/aaronflorey/clone-hero-chart-manager/app/internal/sng"
+	"github.com/aaronflorey/clone-hero-chart-manager/app/internal/sources"
 )
 
 // Search looks songs up in the online services.

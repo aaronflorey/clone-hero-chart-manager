@@ -14,7 +14,7 @@ import (
 
 // bundleID is the identifier in mygo.config.ts, under which macOS keeps the web
 // view's cache.
-const bundleID = "com.zipeek.chm"
+const bundleID = "com.aaronflorey.chartstudio"
 
 // webCacheDirs are where the web view keeps what mygo.SiteDataCaches clears:
 // downloaded images and responses, not what the page stored. No web view tells

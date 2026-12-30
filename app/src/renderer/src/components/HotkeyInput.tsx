@@ -1,6 +1,7 @@
 import { useEffect, useRef, useState } from "react";
 
 import { IS_MAC } from "../platform";
+import { Icon } from "./Icon";
 
 interface Props {
   value: string;
@@ -151,7 +152,7 @@ function Keys({ parts }: { parts: string[] }): JSX.Element {
   return (
     <span className="hkrec__keys">
       {parts.map((p, i) => (
-        <span key={i} className="hkrec__keywrap">
+        <span key={i} className="hkrec__combo">
           {i ? <span className="hkrec__plus">+</span> : null}
           <kbd className="hkrec__key">{p}</kbd>
         </span>
@@ -180,7 +181,7 @@ export function HotkeyInput({ value, onChange }: Props): JSX.Element {
   const invalid = value !== "" && !isAcceleratorValid(value);
 
   return (
-    <div className="hotkey-wrap">
+    <div>
       <div
         className={`hkrec ${capturing ? "hkrec--rec" : ""} ${invalid ? "hkrec--invalid" : ""}`}
       >
@@ -262,23 +263,26 @@ export function HotkeyInput({ value, onChange }: Props): JSX.Element {
         {value && !capturing ? (
           <button
             type="button"
-            className="hkrec__clear"
-            title="Remove shortcut"
-            aria-label="Remove shortcut"
+            className="btn-secondary"
             onClick={() => {
               onChange("");
               setWarn("");
             }}
           >
-            ×
+            Remove
           </button>
         ) : null}
       </div>
-      {warn ? <p className="hotkey-warn">⚠ {warn}</p> : null}
+      {warn ? (
+        <p className="hkrec__warn">
+          <Icon name="alert" size={14} /> {warn}
+        </p>
+      ) : null}
       {invalid && !warn ? (
-        <p className="hotkey-warn">
-          ⚠ The current hotkey uses a character that can't work as a shortcut.
-          Click and press a new key, or remove it.
+        <p className="hkrec__warn">
+          <Icon name="alert" size={14} /> The current hotkey uses a character
+          that can't work as a shortcut. Click and press a new key, or remove
+          it.
         </p>
       ) : null}
     </div>

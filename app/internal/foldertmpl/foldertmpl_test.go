@@ -7,7 +7,7 @@ import (
 	"slices"
 	"testing"
 
-	"github.com/xlzipx/clone-hero-chart-manager/app/internal/foldertmpl"
+	"github.com/aaronflorey/clone-hero-chart-manager/app/internal/foldertmpl"
 )
 
 // testdata/golden.json is what the UI's preview renders for these songs. A

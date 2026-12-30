@@ -14,9 +14,9 @@ import (
 
 	"github.com/auron-labs/mygo/framework/errorreport"
 
-	"github.com/xlzipx/clone-hero-chart-manager/app/internal/config"
-	"github.com/xlzipx/clone-hero-chart-manager/app/internal/jobs"
-	"github.com/xlzipx/clone-hero-chart-manager/app/internal/model"
+	"github.com/aaronflorey/clone-hero-chart-manager/app/internal/config"
+	"github.com/aaronflorey/clone-hero-chart-manager/app/internal/jobs"
+	"github.com/aaronflorey/clone-hero-chart-manager/app/internal/model"
 )
 
 // brokenInstaller panics on the song titled "bad".

@@ -38,6 +38,12 @@ export function LocalDropModal(): JSX.Element | null {
 
   const target = newFolder.trim() || selected;
 
+  const goLabel = newFolder.trim()
+    ? "Create & install →"
+    : target
+      ? "Install →"
+      : "Install to root";
+
   const submit = (): void => {
     void confirm(artist, title, target);
   };
@@ -52,7 +58,7 @@ export function LocalDropModal(): JSX.Element | null {
       }}
     >
       <div
-        className="modal modal--folder"
+        className="modal modal--wide"
         onMouseDown={(e) => e.stopPropagation()}
         onKeyDown={(e) => {
           if (
@@ -74,16 +80,16 @@ export function LocalDropModal(): JSX.Element | null {
         <div className="modal__head">
           <h2>Add dropped file</h2>
           <button className="modal__close" onClick={cancel}>
-            ✕
+            <Icon name="close" size={15} />
           </button>
         </div>
 
         <div className="modal__body">
-          <div className="folder-song">
-            <Icon name="file" size={14} /> {pending.fileName}
-          </div>
+          <p className="folder-song">
+            <Icon name="file" size={13} /> {pending.fileName}
+          </p>
 
-          <div className="drop-fields">
+          <div className="metadlg__grid">
             <label className="field">
               <span>Artist</span>
               <input
@@ -118,7 +124,7 @@ export function LocalDropModal(): JSX.Element | null {
                 setNewFolder("");
               }}
             >
-              <Icon name="folder" size={15} /> <em>(Songs root)</em>
+              <Icon name="folder" size={13} /> (Songs root)
             </button>
             {foldersLoading ? (
               <div className="folder-empty">Loading folders…</div>
@@ -139,7 +145,8 @@ export function LocalDropModal(): JSX.Element | null {
                     void confirm(artist, title, f);
                   }}
                 >
-                  <Icon name="folder" size={15} /> {f}
+                  <Icon name="folder" size={13} />
+                  <span className="folder-item__name">{f}</span>
                 </button>
               ))
             )}
@@ -156,15 +163,16 @@ export function LocalDropModal(): JSX.Element | null {
         </div>
 
         <div className="modal__foot">
+          <button
+            className="btn-primary tfm__go"
+            onClick={submit}
+            title={target ? `${goLabel} ${target}` : undefined}
+          >
+            <span>{goLabel}</span>
+            {target ? <span className="tfm__goname">{target}</span> : null}
+          </button>
           <button className="btn-secondary" onClick={cancel}>
             Cancel
-          </button>
-          <button className="btn-primary" onClick={submit}>
-            {newFolder.trim()
-              ? `Create & install → ${newFolder.trim()}`
-              : target
-                ? `Install → ${target}`
-                : "Install to root"}
           </button>
         </div>
       </div>

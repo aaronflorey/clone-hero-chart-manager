@@ -5,10 +5,10 @@ import (
 	"log/slog"
 	"strings"
 
-	"github.com/xlzipx/clone-hero-chart-manager/app/internal/chartlevels"
-	"github.com/xlzipx/clone-hero-chart-manager/app/internal/model"
-	"github.com/xlzipx/clone-hero-chart-manager/app/internal/roots"
-	"github.com/xlzipx/clone-hero-chart-manager/app/internal/songmeta"
+	"github.com/aaronflorey/clone-hero-chart-manager/app/internal/chartlevels"
+	"github.com/aaronflorey/clone-hero-chart-manager/app/internal/model"
+	"github.com/aaronflorey/clone-hero-chart-manager/app/internal/roots"
+	"github.com/aaronflorey/clone-hero-chart-manager/app/internal/songmeta"
 )
 
 // ReadMeta reads the editable song.ini fields of a song.

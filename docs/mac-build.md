@@ -1,4 +1,4 @@
-# Building Chart Manager for macOS
+# Building Chart Studio for macOS
 
 The macOS build is **unsigned** for now (signed ad hoc): Gatekeeper will block the first
 launch, so users open it with **right-click → Open** once. Auto-update is disabled on
@@ -12,7 +12,7 @@ Mac's own architecture.
 Install [mise](https://mise.jdx.dev), then:
 
 ```bash
-git clone https://github.com/xlzipx/clone-hero-chart-manager
+git clone https://github.com/aaronflorey/clone-hero-chart-manager
 cd clone-hero-chart-manager
 mise trust
 mise run setup
@@ -49,12 +49,12 @@ instead, for example the one from `brew install sevenzip`.
 mise run build
 ```
 
-Output lands in `app/build/darwin-<arch>/`: the app and `chm-<version>-<arch>.dmg`.
+Output lands in `app/build/darwin-<arch>/`: the app and `chart-studio-<version>-<arch>.dmg`.
 
 ## 5. First launch on a clean Mac
 
 Because the build is unsigned:
-1. Open the `.dmg`, drag **Clone Hero Chart Manager** to Applications.
+1. Open the `.dmg`, drag **Chart Studio** to Applications.
 2. In Applications, **right-click the app → Open**, then confirm in the dialog.
    (A normal double-click shows "cannot be opened because the developer cannot be
    verified" and only offers *Cancel* — right-click → Open adds the *Open* button.)
@@ -65,7 +65,7 @@ Because the build is unsigned:
   (AppleScript `activate`) all work. Songs auto-detects from `~/Clone Hero/Songs`
   and other common locations.
 - **YARG** is supported too — it has an official macOS universal build (via the
-  YARC Launcher). CHM detects `YARG.app` (in /Applications or under the YARC
+  YARC Launcher). Chart Studio detects `YARG.app` (in /Applications or under the YARC
   Launcher folder), launches it and brings it back to the foreground, same as
   Clone Hero. Set the path manually in Settings if it isn't found.
 - **Auto-update** is off (unsigned) — manual "View release" banner instead.

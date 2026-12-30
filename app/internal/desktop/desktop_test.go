@@ -14,8 +14,8 @@ import (
 	"github.com/auron-labs/mygo"
 	"github.com/auron-labs/mygo/apptest"
 
-	"github.com/xlzipx/clone-hero-chart-manager/app/internal/config"
-	"github.com/xlzipx/clone-hero-chart-manager/app/internal/model"
+	"github.com/aaronflorey/clone-hero-chart-manager/app/internal/config"
+	"github.com/aaronflorey/clone-hero-chart-manager/app/internal/model"
 )
 
 func TestMain(m *testing.M) { os.Exit(apptest.Run(m)) }

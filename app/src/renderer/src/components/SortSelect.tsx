@@ -26,14 +26,13 @@ const OPTIONS: {
     rvOnly: true,
     hint: "By RhythmVerse download count",
   },
-  { id: "newest", label: "Added", hint: "By date added / last updated" },
+  { id: "newest", label: "Date added", hint: "By date added / last updated" },
   { id: "length", label: "Length", hint: "By song length" },
 ];
 
 export function SortSelect(): JSX.Element {
   const sort = useStore((s) => s.sort);
   const sortDir = useStore((s) => s.sortDir);
-  const sortTouched = useStore((s) => s.sortTouched);
   const setSort = useStore((s) => s.setSort);
   const setSortDir = useStore((s) => s.setSortDir);
   const database = useStore((s) => s.database);
@@ -70,8 +69,7 @@ export function SortSelect(): JSX.Element {
           onClick={() => setOpen((o) => !o)}
           title={current.hint}
         >
-          {/* Dokud uživatel sort AKTIVNĚ nezvolil, ukaž „Sort by" jako pozvánku. */}
-          <span>{sortTouched ? current.label : "Sort by"}</span>
+          <span>{current.label}</span>
           <Icon name="caret" size={11} className="dd__caret" />
         </button>
         {open ? (
@@ -108,11 +106,7 @@ export function SortSelect(): JSX.Element {
         }
         onClick={() => setSortDir(sortDir === "asc" ? "desc" : "asc")}
       >
-        <Icon
-          name="caret"
-          size={12}
-          style={{ transform: sortDir === "asc" ? "rotate(180deg)" : "none" }}
-        />
+        <Icon name={sortDir === "asc" ? "sortAsc" : "sortDesc"} size={14} />
       </button>
     </div>
   );

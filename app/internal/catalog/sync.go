@@ -11,7 +11,7 @@ import (
 	"github.com/auron-labs/mygo/framework/errorreport"
 	"golang.org/x/sync/errgroup"
 
-	"github.com/xlzipx/clone-hero-chart-manager/app/internal/model"
+	"github.com/aaronflorey/clone-hero-chart-manager/app/internal/model"
 )
 
 // A sync reads both APIs newest first. The first one walks the whole catalog

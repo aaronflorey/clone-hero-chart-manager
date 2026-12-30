@@ -17,9 +17,9 @@ import (
 
 	"github.com/natefinch/atomic"
 
-	"github.com/xlzipx/clone-hero-chart-manager/app/internal/foldertmpl"
-	"github.com/xlzipx/clone-hero-chart-manager/app/internal/model"
-	"github.com/xlzipx/clone-hero-chart-manager/app/internal/platform"
+	"github.com/aaronflorey/clone-hero-chart-manager/app/internal/foldertmpl"
+	"github.com/aaronflorey/clone-hero-chart-manager/app/internal/model"
+	"github.com/aaronflorey/clone-hero-chart-manager/app/internal/platform"
 )
 
 // document is config.json. Keys this version does not know are kept.

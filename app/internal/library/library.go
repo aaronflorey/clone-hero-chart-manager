@@ -21,11 +21,11 @@ import (
 	"golang.org/x/text/collate"
 	"golang.org/x/text/language"
 
-	"github.com/xlzipx/clone-hero-chart-manager/app/internal/chartlevels"
-	"github.com/xlzipx/clone-hero-chart-manager/app/internal/config"
-	"github.com/xlzipx/clone-hero-chart-manager/app/internal/roots"
-	"github.com/xlzipx/clone-hero-chart-manager/app/internal/setlist"
-	"github.com/xlzipx/clone-hero-chart-manager/app/internal/songid"
+	"github.com/aaronflorey/clone-hero-chart-manager/app/internal/chartlevels"
+	"github.com/aaronflorey/clone-hero-chart-manager/app/internal/config"
+	"github.com/aaronflorey/clone-hero-chart-manager/app/internal/roots"
+	"github.com/aaronflorey/clone-hero-chart-manager/app/internal/setlist"
+	"github.com/aaronflorey/clone-hero-chart-manager/app/internal/songid"
 )
 
 // workers bounds the folders and files read at once.

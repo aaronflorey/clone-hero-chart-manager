@@ -17,10 +17,10 @@ import (
 	"testing"
 	"time"
 
-	"github.com/xlzipx/clone-hero-chart-manager/app/internal/audio"
-	"github.com/xlzipx/clone-hero-chart-manager/app/internal/config"
-	"github.com/xlzipx/clone-hero-chart-manager/app/internal/model"
-	"github.com/xlzipx/clone-hero-chart-manager/app/internal/roots"
+	"github.com/aaronflorey/clone-hero-chart-manager/app/internal/audio"
+	"github.com/aaronflorey/clone-hero-chart-manager/app/internal/config"
+	"github.com/aaronflorey/clone-hero-chart-manager/app/internal/model"
+	"github.com/aaronflorey/clone-hero-chart-manager/app/internal/roots"
 )
 
 type memoryCache map[string]struct {

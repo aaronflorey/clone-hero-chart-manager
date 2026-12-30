@@ -3,10 +3,10 @@ package main
 import (
 	"context"
 
-	"github.com/xlzipx/clone-hero-chart-manager/app/internal/games"
-	"github.com/xlzipx/clone-hero-chart-manager/app/internal/jobs"
-	"github.com/xlzipx/clone-hero-chart-manager/app/internal/model"
-	"github.com/xlzipx/clone-hero-chart-manager/app/internal/sng"
+	"github.com/aaronflorey/clone-hero-chart-manager/app/internal/games"
+	"github.com/aaronflorey/clone-hero-chart-manager/app/internal/jobs"
+	"github.com/aaronflorey/clone-hero-chart-manager/app/internal/model"
+	"github.com/aaronflorey/clone-hero-chart-manager/app/internal/sng"
 )
 
 // Jobs is the download and install queue.

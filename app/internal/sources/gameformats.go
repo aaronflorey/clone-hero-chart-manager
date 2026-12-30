@@ -4,7 +4,7 @@ import (
 	"regexp"
 	"strings"
 
-	"github.com/xlzipx/clone-hero-chart-manager/app/internal/songid"
+	"github.com/aaronflorey/clone-hero-chart-manager/app/internal/songid"
 )
 
 // RhythmVerse sends `gameformats` as a PHP-serialized list such as

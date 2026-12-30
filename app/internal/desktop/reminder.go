@@ -8,7 +8,7 @@ import (
 
 	"github.com/auron-labs/mygo"
 
-	"github.com/xlzipx/clone-hero-chart-manager/app/internal/model"
+	"github.com/aaronflorey/clone-hero-chart-manager/app/internal/model"
 )
 
 // The window is larger than the pill in it, which leaves room for the shadow.

@@ -138,10 +138,8 @@ export function DownloadQueue(): JSX.Element | null {
             <div className="queue__body-inner">
               {anyDone ? (
                 <div className="queue__rescan">
-                  <span>
-                    New songs appear in-game after you scan the library
-                    (Settings → Scan Songs).
-                  </span>
+                  New songs appear in-game after you scan the library (Settings
+                  → Scan Songs).
                 </div>
               ) : null}
               <div className="queue__list">
@@ -194,7 +192,9 @@ export function DownloadQueue(): JSX.Element | null {
                         <div className="qjob__msg">{job.message}</div>
                       ) : null}
                       {job.error ? (
-                        <div className="qjob__err">⚠ {job.error}</div>
+                        <div className="qjob__err">
+                          <Icon name="alert" size={12} /> {job.error}
+                        </div>
                       ) : null}
                       {job.stage === "error" ? (
                         <QueueLinks song={job.song} />
@@ -234,7 +234,7 @@ function QueueLinks({
           className="qjob__link"
           onClick={() => window.api.openExternal(pageUrl)}
         >
-          <Icon name="globe" size={12} /> Open in browser
+          <Icon name="globe" size={14} /> Open in browser
         </button>
       ) : null}
       {song.driveFolderUrl ? (
@@ -243,7 +243,7 @@ function QueueLinks({
           title="Open the Google Drive folder this chart lives in (the charter's collection)"
           onClick={() => window.api.openExternal(song.driveFolderUrl as string)}
         >
-          <Icon name="folder" size={12} /> Charter&apos;s Google Drive
+          <Icon name="folder" size={14} /> Charter&apos;s Google Drive
         </button>
       ) : null}
     </div>

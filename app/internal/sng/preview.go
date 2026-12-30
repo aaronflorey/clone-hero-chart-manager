@@ -15,8 +15,8 @@ import (
 	"strconv"
 	"time"
 
-	"github.com/xlzipx/clone-hero-chart-manager/app/internal/model"
-	"github.com/xlzipx/clone-hero-chart-manager/app/internal/songid"
+	"github.com/aaronflorey/clone-hero-chart-manager/app/internal/model"
+	"github.com/aaronflorey/clone-hero-chart-manager/app/internal/songid"
 )
 
 const (
@@ -71,7 +71,7 @@ func (p previewer) fetch(start uint64, size int) ([]byte, error) {
 // file with a few range requests, without downloading it. It returns nil when
 // that is not possible; the caller then falls back to an online preview.
 func FetchPreview(ctx context.Context, client *http.Client, appVersion, url string) *model.SNGPreview {
-	preview, err := previewer{ctx, client, "CHM/" + appVersion, url}.cut()
+	preview, err := previewer{ctx, client, "ChartStudio/" + appVersion, url}.cut()
 	if err != nil {
 		slog.Warn("no .sng preview", "url", url, "error", err)
 		return nil

@@ -8,8 +8,8 @@ import { IS_LINUX, IS_MAC } from "../platform";
 import { useStore } from "../store";
 import { Icon } from "./Icon";
 
-const REPO_URL = "https://github.com/xlzipx/clone-hero-chart-manager";
-const STUDIO_URL = "https://github.com/xlzipx/clone-hero-chart-studio";
+const REPO_URL = "https://github.com/aaronflorey/clone-hero-chart-manager";
+const EDITOR_URL = "https://github.com/xlzipx/clone-hero-chart-studio";
 const X_URL = "https://x.com/xlZiPx";
 const REDDIT_URL = "https://www.reddit.com/user/xlZiPx/";
 
@@ -24,9 +24,6 @@ const GH_MASK = {
   WebkitMaskImage: `url("${githubLogo}")`,
   maskImage: `url("${githubLogo}")`,
 };
-
-// Hodnoty projektu jedním pohledem. Krátká slova schválně — je to signál, ne text.
-const VALUES = ["Free", "Open source", "No ads", "No accounts"];
 
 // Co appka umí. Odrážky místo odstavce: tohle si nikdo nečte, tohle si scanuje.
 const FEATURES = [
@@ -54,6 +51,11 @@ export function AboutModal(): JSX.Element | null {
   }
 
   const open = (url: string) => (): void => window.api.openExternal(url);
+  const platform = IS_MAC ? "macOS" : IS_LINUX ? "Linux" : "Windows";
+
+  const ghIcon = (
+    <span className="about__ghicon" style={GH_MASK} aria-hidden="true" />
+  );
 
   return (
     <div
@@ -64,158 +66,102 @@ export function AboutModal(): JSX.Element | null {
         }
       }}
     >
-      <div
-        className="modal modal--about"
-        onMouseDown={(e) => e.stopPropagation()}
-      >
+      <div className="modal" onMouseDown={(e) => e.stopPropagation()}>
         <div className="modal__head">
           <h2>
-            <Icon name="info" size={18} /> About
+            <Icon name="info" size={16} /> About
           </h2>
           <button className="modal__close" onClick={() => close(false)}>
-            <Icon name="close" size={16} />
+            <Icon name="close" size={15} />
           </button>
         </div>
 
-        <div className="modal__body about__body">
-          <div className="about__hero">
-            {/* Značka PŘESNĚ jako v titlebaru: pruhy vlevo od textu, `brand-mark`
-                + `brand-text` = tytéž třídy. About si NESMÍ kreslit vlastní
-                variantu (font, řazení, velikosti) — hned by se to rozešlo. */}
-            <div className="about__logo">
-              <span className="brand-mark about__mark" aria-hidden="true">
-                <i />
-                <i />
-                <i />
-                <i />
-              </span>
-              <span className="brand-text about__name">
-                <span className="brand-w1">Chart</span>{" "}
-                <span className="brand-w2">Manager</span>
-                <span className="brand-dot">.</span>
-              </span>
-            </div>
-            <div className="about__meta">
-              {version ? <span className="about__ver">v{version}</span> : null}
-              <span>MIT licence</span>
-              <span>{IS_MAC ? "macOS" : IS_LINUX ? "Linux" : "Windows"}</span>
-            </div>
-          </div>
-
-          <p className="about__lead">
-            One place to find, preview, download and organise charts for Clone
-            Hero and YARG. Search two catalogues at once, drop in a Spotify
-            playlist, and keep your Songs folder tidy.
-          </p>
-
-          <div className="about__values">
-            {VALUES.map((v) => (
-              <span key={v} className="about__value">
-                <Icon name="check" size={10} /> {v}
-              </span>
-            ))}
-          </div>
-
-          <ul className="about__feats">
-            {FEATURES.map((f) => (
-              <li key={f}>
-                <Icon name="check" size={11} className="about__featicon" />
-                <span>{f}</span>
-              </li>
-            ))}
-          </ul>
-
-          {/* Dva zdrojáky: tahle appka + sesterský editor Chart Studio. Každé
-              tlačítko nese GitHub značku, ať je jasné, že vede na repo. */}
-          <div className="about__ghrow">
-            <button
-              className="about__gh"
-              onClick={open(STUDIO_URL)}
-              title="View Chart Studio on GitHub"
-            >
-              <span
-                className="about__ghicon"
-                style={GH_MASK}
-                aria-hidden="true"
-              />
-              Chart Studio
-              <Icon name="external" size={13} className="about__ghgo" />
-            </button>
-            <span className="about__ghdiv" aria-hidden="true" />
-            <button
-              className="about__gh"
-              onClick={open(REPO_URL)}
-              title="View Chart Manager on GitHub"
-            >
-              <span
-                className="about__ghicon"
-                style={GH_MASK}
-                aria-hidden="true"
-              />
-              Chart Manager
-              <Icon name="external" size={13} className="about__ghgo" />
-            </button>
-          </div>
-          {/* Krátké představení Chart Studia pod repo tlačítky. Popisné, ne
-              klikací — odkaz obstarává tlačítko „Chart Studio" nad tím. */}
-          <div className="about__studio">
-            <div className="about__studiohead">
-              <span className="about__studiotitle">Chart Studio</span>
-              <span className="about__studiotag">Chart editor</span>
-            </div>
-            <p className="about__studiodesc">
-              Build and edit your own charts with a built‑in engine: drums and
-              5‑fret guitar/bass, in 2D, 3D and split views. Pull audio from a
-              link, sync lyrics, and playtest without ever leaving the editor.
-            </p>
-          </div>
-
-          {/* Kontaktní karta — vizitka na jednom řádku (avatar+jméno vlevo,
-              odkazy vpravo). Krátký lead nahoře říká, proč jsou tam odkazy. */}
-          <div className="about__contact">
-            <p className="about__contactlead">
-              Got a question or an issue? Feel free to reach out.
-            </p>
-            <div className="about__contactrow">
-              <div className="about__whohead">
-                <img className="about__avatar" src={zipeekLogo} alt="" />
-                <span className="about__whotexts">
-                  <span className="about__whoname">ZIPEEK</span>
-                  <span className="about__whorole">
-                    Creator of Chart Manager
-                  </span>
+        <div className="modal__body about">
+          <section className="about__section">
+            <div className="about__hero">
+              {/* Značka PŘESNĚ jako v titlebaru: `brand-mark` + `brand-text` =
+                  tytéž třídy. About si NESMÍ kreslit vlastní variantu. */}
+              <div className="about__logo">
+                <span className="brand-mark" aria-hidden="true">
+                  <i />
+                  <i />
+                  <i />
+                  <i />
+                </span>
+                <span className="brand-text">
+                  <span className="brand-w1">Chart</span> Studio.
                 </span>
               </div>
-              <div className="about__socials">
-                <button className="about__social" onClick={open(X_URL)}>
-                  {/* JPG (rastr), takže <img>. Bílé pozadí kolem loga je součást
-                      souboru — obarvit z CSS nejde, jen zaoblím rohy. */}
-                  <img className="about__socicon" src={xLogo} alt="" />
-                  <span>X</span>
-                  <span className="about__sochandle">@xlZiPx</span>
-                </button>
-                <button className="about__social" onClick={open(REDDIT_URL)}>
-                  <img className="about__socicon" src={redditLogo} alt="" />
-                  <span>Reddit</span>
-                  <span className="about__sochandle">u/xlZiPx</span>
-                </button>
-              </div>
+              <p>
+                {version ? (
+                  <span className="about__ver">v{version}</span>
+                ) : null}
+                for {platform}. Free and open source, MIT licence.
+              </p>
             </div>
-          </div>
 
-          <p className="about__credits">
+            <p className="about__lead">
+              One place to find, preview, download and organise charts for Clone
+              Hero and YARG.
+            </p>
+
+            <ul className="wn__list">
+              {FEATURES.map((f) => (
+                <li key={f}>{f}</li>
+              ))}
+            </ul>
+
+            <button className="about__gh" onClick={open(REPO_URL)}>
+              {ghIcon}
+              View Chart Studio on GitHub
+              <Icon name="external" size={11} />
+            </button>
+          </section>
+
+          <section className="about__section about__editor">
+            <div>
+              <h3>Chart editor</h3>
+              <p>
+                A separate app for building your own charts: drums and 5‑fret
+                guitar or bass, with lyric sync and playtesting.
+              </p>
+            </div>
+            <button className="about__gh" onClick={open(EDITOR_URL)}>
+              {ghIcon}
+              View on GitHub
+              <Icon name="external" size={11} />
+            </button>
+          </section>
+
+          <section className="about__section about__contact">
+            <p>Got a question or an issue? Feel free to reach out.</p>
+            <div className="about__contactrow">
+              <img className="about__avatar" src={zipeekLogo} alt="" />
+              <span className="about__who">
+                <strong>ZIPEEK</strong>
+                <span>Creator of Chart Studio</span>
+              </span>
+              <button className="about__social" onClick={open(X_URL)}>
+                <img src={xLogo} alt="" />
+                <strong>X</strong> @xlZiPx
+              </button>
+              <button className="about__social" onClick={open(REDDIT_URL)}>
+                <img src={redditLogo} alt="" />
+                <strong>Reddit</strong> u/xlZiPx
+              </button>
+            </div>
+          </section>
+
+          <p className="about__section about__credits">
             Charts come from{" "}
             <button
-              className="about__link"
+              className="linkbtn"
               onClick={open("https://rhythmverse.co")}
             >
               RhythmVerse
             </button>{" "}
             and{" "}
-            <button
-              className="about__link"
-              onClick={open("https://www.enchor.us")}
-            >
+            <button className="linkbtn" onClick={open("https://www.enchor.us")}>
               Chorus Encore
             </button>
             . Not affiliated with either, nor with Clone Hero or Harmonix.

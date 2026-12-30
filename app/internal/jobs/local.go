@@ -7,9 +7,9 @@ import (
 	"regexp"
 	"strings"
 
-	"github.com/xlzipx/clone-hero-chart-manager/app/internal/fetch"
-	"github.com/xlzipx/clone-hero-chart-manager/app/internal/model"
-	"github.com/xlzipx/clone-hero-chart-manager/app/internal/songid"
+	"github.com/aaronflorey/clone-hero-chart-manager/app/internal/fetch"
+	"github.com/aaronflorey/clone-hero-chart-manager/app/internal/model"
+	"github.com/aaronflorey/clone-hero-chart-manager/app/internal/songid"
 )
 
 // localScheme marks the download link of a job that takes a file from disk.

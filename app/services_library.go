@@ -4,10 +4,10 @@ import (
 	"context"
 	"log/slog"
 
-	"github.com/xlzipx/clone-hero-chart-manager/app/internal/audio"
-	"github.com/xlzipx/clone-hero-chart-manager/app/internal/library"
-	"github.com/xlzipx/clone-hero-chart-manager/app/internal/model"
-	"github.com/xlzipx/clone-hero-chart-manager/app/internal/setlist"
+	"github.com/aaronflorey/clone-hero-chart-manager/app/internal/audio"
+	"github.com/aaronflorey/clone-hero-chart-manager/app/internal/library"
+	"github.com/aaronflorey/clone-hero-chart-manager/app/internal/model"
+	"github.com/aaronflorey/clone-hero-chart-manager/app/internal/setlist"
 )
 
 // Library manages the song folders.

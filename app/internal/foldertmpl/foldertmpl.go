@@ -13,7 +13,7 @@ import (
 	"strings"
 	"unicode/utf16"
 
-	"github.com/xlzipx/clone-hero-chart-manager/app/internal/songid"
+	"github.com/aaronflorey/clone-hero-chart-manager/app/internal/songid"
 )
 
 // Default is the template used when none is set.

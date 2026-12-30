@@ -14,8 +14,8 @@ import (
 
 	"github.com/shirou/gopsutil/v4/process"
 
-	"github.com/xlzipx/clone-hero-chart-manager/app/internal/model"
-	"github.com/xlzipx/clone-hero-chart-manager/app/internal/platform"
+	"github.com/aaronflorey/clone-hero-chart-manager/app/internal/model"
+	"github.com/aaronflorey/clone-hero-chart-manager/app/internal/platform"
 )
 
 const (
@@ -98,7 +98,7 @@ func (g *Games) running(ctx context.Context) model.Game {
 			continue // gone already, or not ours to read
 		}
 		flat := strings.Join(strings.Fields(strings.ToLower(cmdline)), "")
-		// The second check keeps the app's own name from counting as the game.
+		// Clone Hero Chart Manager carries the game's name but is not the game.
 		if strings.Contains(flat, "chartmanager") {
 			continue
 		}

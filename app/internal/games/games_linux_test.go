@@ -11,9 +11,9 @@ import (
 
 	"github.com/shirou/gopsutil/v4/common"
 
-	"github.com/xlzipx/clone-hero-chart-manager/app/internal/config"
-	"github.com/xlzipx/clone-hero-chart-manager/app/internal/games"
-	"github.com/xlzipx/clone-hero-chart-manager/app/internal/model"
+	"github.com/aaronflorey/clone-hero-chart-manager/app/internal/config"
+	"github.com/aaronflorey/clone-hero-chart-manager/app/internal/games"
+	"github.com/aaronflorey/clone-hero-chart-manager/app/internal/model"
 )
 
 type fakeProcess struct {
@@ -69,7 +69,7 @@ func TestRunning(t *testing.T) {
 		{"wine", []fakeProcess{{args: []string{"wine", `C:\Games\Clone Hero.exe`}}}, model.GameCloneHero},
 		{"flatpak", []fakeProcess{{args: []string{"flatpak", "run", "net.clonehero.CloneHero"}}}, model.GameCloneHero},
 		{"clone hero preferred", []fakeProcess{{args: []string{"/g/YARG.x86_64"}}, {args: []string{"/g/CloneHero.x86_64"}}}, model.GameCloneHero},
-		{"the app itself", []fakeProcess{{args: []string{"/opt/Clone Hero Chart Manager/app"}}}, ""},
+		{"Clone Hero Chart Manager", []fakeProcess{{args: []string{"/opt/Clone Hero Chart Manager/app"}}}, ""},
 		{"own process tree", []fakeProcess{{args: []string{"helper", "--dir=/home/x/YARG"}, exe: own}}, ""},
 	} {
 		t.Run(tc.name, func(t *testing.T) {

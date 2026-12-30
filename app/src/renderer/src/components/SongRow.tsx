@@ -4,7 +4,6 @@ import type { DownloadJob, SongResult } from "../../../shared/types";
 import { getPreviewAudioEl, getPreviewProgress, useStore } from "../store";
 import {
   detectManualHost,
-  formatDownloads,
   formatLabel,
   formatLength,
   stripTags,
@@ -388,22 +387,16 @@ function SongRowBase({
           </span>
           {/* Zdrojová databáze. Encore má klíč „enchor:…", vše ostatní je RhythmVerse. */}
           {song.key.startsWith("enchor:") ? (
-            <span
-              className="badge badge--db badge--db-chorus"
-              title="From Chorus Encore"
-            >
-              Chorus
+            <span className="badge" title="From Chorus Encore">
+              Chorus Encore
             </span>
           ) : (
-            <span
-              className="badge badge--db badge--db-rv"
-              title="From RhythmVerse"
-            >
-              RV
+            <span className="badge" title="From RhythmVerse">
+              RhythmVerse
             </span>
           )}
           {song.official ? (
-            <span className="badge badge--dlc">Official DLC</span>
+            <span className="badge">Official DLC</span>
           ) :
           // Formát jen když něco říká: převod (RB3 → CH) nebo jiná hra než
           // Clone Hero. SNG / RV / Clone Hero jsou pro uživatele totéž (vše
@@ -425,9 +418,7 @@ function SongRowBase({
               </span>
             )
           ) : NATIVE_FORMATS.has(formatLabel(song.gameFormat)) ? null : (
-            <span className="badge badge--native">
-              {formatLabel(song.gameFormat)}
-            </span>
+            <span className="badge">{formatLabel(song.gameFormat)}</span>
           )}
           {/* Obtížnosti až za databází a formátem: hned vedle sebe s pilulkami
               formátu splývaly. Pak „In library" a původ (charter, stažení, datum). */}
@@ -472,12 +463,6 @@ function SongRowBase({
               </button>
             </span>
           ) : null}
-          {song.downloads != null && song.downloads > 0 ? (
-            <span className="song__dls" title="Downloads">
-              <Icon name="download" size={12} />{" "}
-              {formatDownloads(song.downloads)}
-            </span>
-          ) : null}
           {song.updatedMs ? (
             <span
               className="song__date"
@@ -511,7 +496,7 @@ function SongRowBase({
           </div>
         ) : song.official ? (
           <button
-            className="dl-btn dl-btn--store"
+            className="dl-btn"
             title="Official DLC — open the store page in your browser"
             onClick={(e) => {
               e.stopPropagation();
@@ -522,7 +507,7 @@ function SongRowBase({
           </button>
         ) : manualHost ? (
           <button
-            className="dl-btn dl-btn--store"
+            className="dl-btn"
             title={
               manualHost === "Shortener"
                 ? "Shortened link — open in browser, then drop the downloaded file into the drop zone above"

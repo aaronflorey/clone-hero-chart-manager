@@ -1,7 +1,7 @@
-# CHM Spotify resolver (Cloudflare Worker)
+# Chart Studio Spotify resolver (Cloudflare Worker)
 
 Reads a **full** Spotify playlist (any length) via the official Spotify Web API and
-returns a normalized track list for Clone Hero Chart Manager. The app's built-in
+returns a normalized track list for Chart Studio. The app's built-in
 embed reader only sees the first 100 tracks; this Worker removes that limit.
 
 The Spotify app credentials live only here as Worker secrets — never in the desktop

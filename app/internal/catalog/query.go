@@ -14,8 +14,8 @@ import (
 
 	jsonv2 "encoding/json/v2"
 
-	"github.com/xlzipx/clone-hero-chart-manager/app/internal/model"
-	"github.com/xlzipx/clone-hero-chart-manager/app/internal/songid"
+	"github.com/aaronflorey/clone-hero-chart-manager/app/internal/model"
+	"github.com/aaronflorey/clone-hero-chart-manager/app/internal/songid"
 )
 
 // errNotReady is returned while the queried source has not been built yet.

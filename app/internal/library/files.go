@@ -14,8 +14,8 @@ import (
 
 	copydir "github.com/otiai10/copy"
 
-	"github.com/xlzipx/clone-hero-chart-manager/app/internal/model"
-	"github.com/xlzipx/clone-hero-chart-manager/app/internal/platform"
+	"github.com/aaronflorey/clone-hero-chart-manager/app/internal/model"
+	"github.com/aaronflorey/clone-hero-chart-manager/app/internal/platform"
 )
 
 const (

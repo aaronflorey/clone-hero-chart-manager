@@ -6,7 +6,7 @@ import (
 	"context"
 	"os/exec"
 
-	"github.com/xlzipx/clone-hero-chart-manager/app/internal/model"
+	"github.com/aaronflorey/clone-hero-chart-manager/app/internal/model"
 )
 
 const (

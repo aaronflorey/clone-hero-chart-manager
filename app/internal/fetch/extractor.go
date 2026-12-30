@@ -13,7 +13,7 @@ import (
 	"slices"
 	"strings"
 
-	"github.com/xlzipx/clone-hero-chart-manager/app/internal/platform"
+	"github.com/aaronflorey/clone-hero-chart-manager/app/internal/platform"
 )
 
 // Damage to these alone leaves a chart playable, so they are dropped instead of

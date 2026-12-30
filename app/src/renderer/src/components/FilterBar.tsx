@@ -74,7 +74,7 @@ export function FilterBar(): JSX.Element {
 
   return (
     <div className="filterbar">
-      <div className="fgroup fgroup--instruments">
+      <div className="fgroup">
         <div className="fgroup__label">Instruments</div>
         <div className="instbtns">
           {INSTRUMENTS.map((inst) => {
@@ -101,7 +101,7 @@ export function FilterBar(): JSX.Element {
         </div>
       </div>
 
-      <div className="fgroup fgroup--difficulty">
+      <div className="fgroup">
         <div className="fgroup__label">
           Intensity
           <span
@@ -137,10 +137,10 @@ export function FilterBar(): JSX.Element {
         </div>
       </div>
 
-      <div className="fgroup fgroup--exact">
-        <div className="fgroup__label">Exact&nbsp;&nbsp;Intensity</div>
-        <div className="fgroup__row fgroup__row--dots">
-          <DifficultyDots disabled={false} />
+      <div className="fgroup">
+        <div className="fgroup__label">Exact intensity</div>
+        <div className="fgroup__row">
+          <DifficultyDots />
         </div>
       </div>
 
@@ -176,8 +176,7 @@ export function FilterBar(): JSX.Element {
         <span className="dropzone__main">
           <Icon name="download" size={20} />
           <strong>
-            Drop files or a folder,
-            <br />
+            Drop files or a folder, <br />
             or click to browse
           </strong>
         </span>

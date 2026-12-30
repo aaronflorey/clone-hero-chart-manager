@@ -20,11 +20,11 @@ import (
 
 	"github.com/natefinch/atomic"
 
-	"github.com/xlzipx/clone-hero-chart-manager/app/internal/model"
+	"github.com/aaronflorey/clone-hero-chart-manager/app/internal/model"
 )
 
 const (
-	repo         = "xlzipx/clone-hero-chart-manager"
+	repo         = "aaronflorey/clone-hero-chart-manager"
 	apiBase      = "https://api.github.com/repos/" + repo
 	releasesPage = "https://github.com/" + repo + "/releases/latest"
 
@@ -81,7 +81,7 @@ func (r *Releases) get(ctx context.Context, path, version string, into any) erro
 		return err
 	}
 	req.Header.Set("Accept", "application/vnd.github+json")
-	req.Header.Set("User-Agent", "CHM/"+version)
+	req.Header.Set("User-Agent", "ChartStudio/"+version)
 	res, err := r.client.Do(req)
 	if err != nil {
 		return err

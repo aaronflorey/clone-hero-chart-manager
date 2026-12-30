@@ -13,7 +13,7 @@ import (
 	"strings"
 	"time"
 
-	"github.com/xlzipx/clone-hero-chart-manager/app/internal/songid"
+	"github.com/aaronflorey/clone-hero-chart-manager/app/internal/songid"
 )
 
 // The services send loosely typed JSON (numbers as strings, empty arrays for

@@ -12,8 +12,8 @@ import (
 	"slices"
 	"strings"
 
-	"github.com/xlzipx/clone-hero-chart-manager/app/internal/foldertmpl"
-	"github.com/xlzipx/clone-hero-chart-manager/app/internal/songid"
+	"github.com/aaronflorey/clone-hero-chart-manager/app/internal/foldertmpl"
+	"github.com/aaronflorey/clone-hero-chart-manager/app/internal/songid"
 )
 
 var forbiddenRe = regexp.MustCompile(`[<>:"/\\|?*\x00-\x1f]`)

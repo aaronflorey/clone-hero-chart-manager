@@ -20,8 +20,9 @@ import (
 	"golang.org/x/text/collate"
 	"golang.org/x/text/language"
 
-	"github.com/xlzipx/clone-hero-chart-manager/app/internal/model"
-	"github.com/xlzipx/clone-hero-chart-manager/app/internal/songid"
+	"github.com/aaronflorey/clone-hero-chart-manager/app/internal/model"
+	"github.com/aaronflorey/clone-hero-chart-manager/app/internal/songid"
+	"github.com/aaronflorey/clone-hero-chart-manager/app/internal/songmeta"
 )
 
 const extension = ".setlist"
@@ -279,7 +280,11 @@ func (s *Store) Tracks(name string) ([]model.PlayerTrack, error) {
 	out := []model.PlayerTrack{}
 	for _, e := range entries {
 		if song, ok := index[e.Hash]; ok {
-			out = append(out, model.PlayerTrack{Rel: relative(root, song.dir), Title: song.title, Artist: song.artist})
+			info, _, _ := songmeta.ReadInfo(song.dir)
+			out = append(out, model.PlayerTrack{
+				Rel: relative(root, song.dir), Title: song.title, Artist: song.artist,
+				LengthSeconds: info.LengthSeconds,
+			})
 		}
 	}
 	return out, nil

@@ -13,10 +13,10 @@ import (
 	"slices"
 	"strings"
 
-	"github.com/xlzipx/clone-hero-chart-manager/app/internal/config"
-	"github.com/xlzipx/clone-hero-chart-manager/app/internal/model"
-	"github.com/xlzipx/clone-hero-chart-manager/app/internal/platform"
-	"github.com/xlzipx/clone-hero-chart-manager/app/internal/songid"
+	"github.com/aaronflorey/clone-hero-chart-manager/app/internal/config"
+	"github.com/aaronflorey/clone-hero-chart-manager/app/internal/model"
+	"github.com/aaronflorey/clone-hero-chart-manager/app/internal/platform"
+	"github.com/aaronflorey/clone-hero-chart-manager/app/internal/songid"
 )
 
 // ExtPrefix starts the relative paths of extra folders.

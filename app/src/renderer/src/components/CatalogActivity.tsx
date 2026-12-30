@@ -5,7 +5,7 @@ import { Icon } from "./Icon";
 
 /**
  * Co právě dělá lokální katalog — vlevo dole (postranní panel i Nastavení):
- *  - dlouhá práce (první build / „Refresh everything") = zelená pilulka s průběhem,
+ *  - dlouhá práce (první build / „Refresh everything") = řádek s průběhem,
  *  - běžná kontrola novinek = řádek se spinnerem „Checking for new charts…",
  *  - po dokončení na pár vteřin „Catalog up to date", pak zmizí.
  * V klidu nic neukazuje.
@@ -48,7 +48,7 @@ export function CatalogActivity({
 
     const inner = (
       <>
-        {/* Pilulka se plní zelenou zleva doprava (jako stahování updatu). */}
+        {/* Linka dole se plní zleva doprava (jako stahování updatu). */}
         <span
           className="side-catalog__fill"
           style={{ width: `${Math.max(4, pct)}%` }}
@@ -62,7 +62,7 @@ export function CatalogActivity({
     );
 
     const title =
-      "Chart Manager is downloading its local copy of both databases. Search keeps working meanwhile; filters get fast once it's done. Details in Settings → Maintenance.";
+      "Chart Studio is downloading its local copy of both databases. Search keeps working meanwhile; filters get fast once it's done. Details in Settings → Maintenance.";
 
     return onOpen ? (
       <button

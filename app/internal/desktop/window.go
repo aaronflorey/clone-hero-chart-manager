@@ -9,7 +9,7 @@ import (
 
 	"github.com/auron-labs/mygo"
 
-	"github.com/xlzipx/clone-hero-chart-manager/app/internal/model"
+	"github.com/aaronflorey/clone-hero-chart-manager/app/internal/model"
 )
 
 // The sizes the page is designed for, in CSS pixels. At the default width all
@@ -84,13 +84,13 @@ func (d *Desktop) open() {
 	bounds, positioned := placement(saved, primary, nearest, d.scale)
 
 	options := mygo.WindowOptions{
-		Title:           "Clone Hero Chart Manager",
+		Title:           "Chart Studio",
 		URL:             "/",
 		Width:           bounds.Width,
 		Height:          bounds.Height,
 		MinWidth:        scaled(designMinWidth, d.scale, primary.Width),
 		MinHeight:       scaled(designMinHeight, d.scale, primary.Height),
-		BackgroundColor: "#0e0e10", // --bg of the page
+		BackgroundColor: "#0e0e10", // --color-surface-page
 		Hidden:          true,
 		Page: mygo.PageOptions{
 			ZoomFactor: d.scale,

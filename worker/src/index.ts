@@ -1,4 +1,4 @@
-// CHM Spotify resolver (Cloudflare Worker).
+// Chart Studio Spotify resolver (Cloudflare Worker).
 //
 // Proč Worker: oficiální Spotify Web API umí přečíst CELÝ playlist (stránkuje po
 // 100 bez stropu) a dá i album — ale chce klíč aplikace, který NESMÍ do

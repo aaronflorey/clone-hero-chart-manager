@@ -3,7 +3,8 @@ import { useStore } from "../store";
 import { rvReachablePages } from "../utils";
 import { Icon } from "./Icon";
 
-const ISSUES_URL = "https://github.com/xlzipx/clone-hero-chart-manager/issues";
+const ISSUES_URL =
+  "https://github.com/aaronflorey/clone-hero-chart-manager/issues";
 
 /**
  * Ikona „nahlásit chybu" v pravém rohu spodní lišty. Samostatná komponenta,
@@ -97,7 +98,6 @@ export function Pager({
   const page = useStore((s) => s.page);
   const records = useStore((s) => s.records);
   const totalFiltered = useStore((s) => s.totalFiltered);
-  const resultCount = useStore((s) => s.resultCount);
   const database = useStore((s) => s.database);
   const instrumentFilters = useStore((s) => s.instrumentFilters);
   const goToPage = useStore((s) => s.goToPage);
@@ -126,11 +126,6 @@ export function Pager({
 
   return (
     <div className="pager">
-      <div className="pager__left">
-        {/* Aktivní filtry ukazuje počet u tlačítka Filters a vedle něj
-            „Clear filters" (jako v Library), tady už nic. */}
-      </div>
-
       <div className="pager__pages">
         <button
           className="pgbtn"
@@ -150,7 +145,7 @@ export function Pager({
               className={`pgnum ${p === page ? "pgnum--active" : ""}`}
               onClick={() => p !== page && goToPage(p)}
             >
-              {p}
+              {p.toLocaleString("en-US")}
             </button>
           )
         )}
@@ -167,7 +162,8 @@ export function Pager({
         <span>
           {deep ? (
             <>
-              Page {page} / {totalPages} · {matchTotal} matches
+              Page {page.toLocaleString("en-US")} of{" "}
+              {totalPages.toLocaleString("en-US")}
               {deepLoading
                 ? ` · scanning ${deepScannedPages}/${deepTotalPages}…`
                 : deepCapHit
@@ -176,8 +172,8 @@ export function Pager({
             </>
           ) : (
             <>
-              Page {page} / {totalPages} · {resultCount || totalFiltered}{" "}
-              results
+              Page {page.toLocaleString("en-US")} of{" "}
+              {totalPages.toLocaleString("en-US")}
               {instrumentFilters.length > 0 ? ` · ${visibleCount} shown` : ""}
             </>
           )}

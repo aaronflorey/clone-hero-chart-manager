@@ -55,6 +55,8 @@ export interface PlayerState {
   /** Řazení fronty: `index` = pořadí ze složky (výchozí), jinak podle názvu/umělce. */
   sortBy: "index" | "title" | "artist";
   sortDir: "asc" | "desc";
+  /** Je fronta vidět (v postranním panelu)? */
+  queueOpen: boolean;
 }
 
 const INITIAL_PLAYER: PlayerState = {
@@ -73,6 +75,7 @@ const INITIAL_PLAYER: PlayerState = {
   normalize: true,
   sortBy: "index",
   sortDir: "asc",
+  queueOpen: false,
 };
 
 interface AppState {
@@ -151,9 +154,6 @@ interface AppState {
   /** Směr řazení. Výchozí je odvozen z klíče (SORT_DEFAULT_DIR); uživatel ho
    *  může přepnout šipkou nezávisle na klíči. */
   sortDir: SortDir;
-  /** true = uživatel sort AKTIVNĚ zvolil z menu; false = jede výchozí a tlačítko
-   *  má stále ukazovat „Sort by" místo konkrétní volby. */
-  sortTouched: boolean;
 
   // ── „Surprise me" ────────────────────────────────────────────────────────
   /** Zobrazuje se právě jedna náhodně vylosovaná písnička? Jakékoli běžné
@@ -265,6 +265,7 @@ interface AppState {
   playerSetVolume: (v: number) => void;
   /** Zapne/vypne vyrovnávání hlasitosti mezi skladbami (EBU R128, konstantní gain). */
   playerToggleNormalize: () => void;
+  playerToggleQueue: () => void;
   playerClose: () => void;
   /** Před smazáním / přesunem / přejmenováním: zastaví přehrávač a náhled,
    *  pokud hrají píseň z některé z daných složek (jinak drží soubor otevřený). */
@@ -2024,6 +2025,7 @@ export const useStore = create<AppState>((set, get) => {
         state: "loading",
         volume: get().player.volume, // zachovej nastavenou hlasitost
         normalize: get().player.normalize, // i volbu normalizace
+        queueOpen: get().player.queueOpen,
       },
     });
     void loadPlayerTrack(0);
@@ -2074,11 +2076,8 @@ export const useStore = create<AppState>((set, get) => {
     ownedKeys: new Set<string>(),
     hideOwned: false,
     // Default = 'newest': první stránka se přirozeně mění, jak přibývají charty.
-    // Tlačítko pořád ukazuje „Sort by" (viz `sortTouched`), takže se uživatel
-    // nespletě, že by šlo o aktivní volbu z jeho strany.
     sort: "newest",
     sortDir: SORT_DEFAULT_DIR.newest,
-    sortTouched: false,
     surprise: false,
     marketplacePrompt: null,
     pendingSong: null,
@@ -2389,6 +2388,10 @@ export const useStore = create<AppState>((set, get) => {
       } else {
         setNormGain(1, true);
       }
+    },
+    playerToggleQueue: () => {
+      const p = get().player;
+      set({ player: { ...p, queueOpen: !p.queueOpen } });
     },
     releaseFiles: (rels) => {
       const under = (r: string | undefined): boolean =>
@@ -2726,7 +2729,6 @@ export const useStore = create<AppState>((set, get) => {
         if (revert) {
           patch.sort = "newest";
           patch.sortDir = SORT_DEFAULT_DIR.newest;
-          patch.sortTouched = false;
         }
       }
 
@@ -2880,20 +2882,17 @@ export const useStore = create<AppState>((set, get) => {
     // jedné) → změna sortu přenačte od stránky 1. V deep režimu se tím přeskenuje
     // se správným server sortem, v „Both" navíc klient srovná sloučenou stránku.
     setSort: (s) => {
-      // `sortTouched: true` = uživatel aktivně sáhnul do menu → tlačítko od teď
-      // ukazuje konkrétní volbu, ne „Sort by". Změna klíče resetuje směr na jeho
-      // výchozí (Title→A-Z, Downloads→nejvíc první…); šipkou ho pak lze přepnout.
+      // Změna klíče resetuje směr na jeho výchozí (Title→A-Z, Downloads→nejvíc první…); šipkou ho pak lze přepnout.
       set({
         sort: s,
         sortDir: SORT_DEFAULT_DIR[s],
-        sortTouched: true,
         selectedIndex: -1,
         page: 1,
       });
       void get().doSearch(1);
     },
     setSortDir: (d) => {
-      set({ sortDir: d, sortTouched: true, selectedIndex: -1, page: 1 });
+      set({ sortDir: d, selectedIndex: -1, page: 1 });
       void get().doSearch(1);
     },
     surpriseMe: async () => {

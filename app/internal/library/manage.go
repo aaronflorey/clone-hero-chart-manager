@@ -10,10 +10,10 @@ import (
 	"path/filepath"
 	"strings"
 
-	"github.com/xlzipx/clone-hero-chart-manager/app/internal/foldertmpl"
-	"github.com/xlzipx/clone-hero-chart-manager/app/internal/roots"
-	"github.com/xlzipx/clone-hero-chart-manager/app/internal/sng"
-	"github.com/xlzipx/clone-hero-chart-manager/app/internal/songid"
+	"github.com/aaronflorey/clone-hero-chart-manager/app/internal/foldertmpl"
+	"github.com/aaronflorey/clone-hero-chart-manager/app/internal/roots"
+	"github.com/aaronflorey/clone-hero-chart-manager/app/internal/sng"
+	"github.com/aaronflorey/clone-hero-chart-manager/app/internal/songid"
 )
 
 var errItemExists = errors.New("An item with that name already exists")

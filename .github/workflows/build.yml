@@ -36,7 +36,7 @@ jobs:
         with:
           persist-credentials: false
 
-      # The builds and latest.yml take their version from package.json.
+      # The builds take their version from package.json.
       - name: Check the tag
         if: startsWith(github.ref, 'refs/tags/')
         run: |
@@ -137,7 +137,7 @@ jobs:
           version=$(node -p "require('./package.json').version")
           cp ../release-assets/README.txt build/windows-amd64/
           cd build/windows-amd64
-          zip -qr "../chm-$version-windows-portable.zip" . -x 'chm-*' 'update-*' install.ps1
+          zip -qr "../chart-studio-$version-windows-portable.zip" . -x 'chart-studio-*' 'update-*' install.ps1
 
       - name: Collect release files
         run: |
@@ -147,28 +147,10 @@ jobs:
           done
           if [ -f build/SHA256SUMS ]; then cp build/SHA256SUMS release/; fi
 
-      # Windows installs up to 1.7 (electron-updater) find updates through this.
-      - name: Write latest.yml
-        if: runner.os == 'Linux'
-        run: |
-          version=$(node -p "require('./package.json').version")
-          setup=chm-setup-$version-amd64.exe
-          sha512=$(openssl dgst -sha512 -binary "release/$setup" | base64 -w0)
-          cat > release/latest.yml <<EOF
-          version: $version
-          files:
-            - url: $setup
-              sha512: $sha512
-              size: $(stat -c %s "release/$setup")
-          path: $setup
-          sha512: $sha512
-          releaseDate: '$(date -u +%Y-%m-%dT%H:%M:%S.000Z)'
-          EOF
-
       - name: Upload workflow artifacts
         uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         with:
-          name: chm-${{ matrix.name }}
+          name: chart-studio-${{ matrix.name }}
           path: app/release/
           if-no-files-found: error
 

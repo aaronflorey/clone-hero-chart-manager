@@ -10,8 +10,8 @@ import (
 	"slices"
 	"strings"
 
-	"github.com/xlzipx/clone-hero-chart-manager/app/internal/model"
-	"github.com/xlzipx/clone-hero-chart-manager/app/internal/songid"
+	"github.com/aaronflorey/clone-hero-chart-manager/app/internal/model"
+	"github.com/aaronflorey/clone-hero-chart-manager/app/internal/songid"
 )
 
 // Content is what a chart has. Levels is a subset of "emhx" (Easy to Expert),

@@ -11,9 +11,9 @@ import (
 	"testing"
 	"time"
 
-	"github.com/xlzipx/clone-hero-chart-manager/app/internal/config"
-	"github.com/xlzipx/clone-hero-chart-manager/app/internal/fetch"
-	"github.com/xlzipx/clone-hero-chart-manager/app/internal/model"
+	"github.com/aaronflorey/clone-hero-chart-manager/app/internal/config"
+	"github.com/aaronflorey/clone-hero-chart-manager/app/internal/fetch"
+	"github.com/aaronflorey/clone-hero-chart-manager/app/internal/model"
 )
 
 // converter returns a converter whose Onyx is the given shell script.

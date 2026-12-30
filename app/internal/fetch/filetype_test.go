@@ -6,7 +6,7 @@ import (
 	"slices"
 	"testing"
 
-	"github.com/xlzipx/clone-hero-chart-manager/app/internal/fetch"
+	"github.com/aaronflorey/clone-hero-chart-manager/app/internal/fetch"
 )
 
 func TestFindFiles(t *testing.T) {

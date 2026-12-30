@@ -285,15 +285,15 @@ export function BulkFixModal(): JSX.Element | null {
       }}
     >
       <div
-        className="modal modal--playlist"
+        className="modal modal--wide"
         onMouseDown={(e) => e.stopPropagation()}
       >
         <div className="modal__head">
           <h2>
-            <Icon name="alert" size={18} /> Fix broken songs
+            <Icon name="alert" size={16} /> Fix broken songs
           </h2>
           <button className="modal__close" onClick={close}>
-            <Icon name="close" size={16} />
+            <Icon name="close" size={15} />
           </button>
         </div>
 
@@ -310,7 +310,7 @@ export function BulkFixModal(): JSX.Element | null {
               </span>
             </div>
             {selectable.length > 0 ? (
-              <button className="plimport__selall" onClick={toggleAll}>
+              <button className="linkbtn" onClick={toggleAll}>
                 {allSelected ? "Deselect all" : "Select all"}
               </button>
             ) : null}
@@ -325,7 +325,7 @@ export function BulkFixModal(): JSX.Element | null {
               />
             </div>
           ) : null}
-          <p className="plimport__note bulkfix__note">
+          <p className="plimport__note">
             Each download replaces its broken folder, which is then deleted (to
             the Recycle Bin or permanently, as set in Settings). Check the
             suggested versions before you start.
@@ -378,11 +378,9 @@ export function BulkFixModal(): JSX.Element | null {
                         </span>
                       )
                     ) : r.status === "notfound" ? (
-                      <span className="plrow__x">
-                        <Icon name="close" size={12} />
-                      </span>
+                      <Icon name="close" size={12} />
                     ) : (
-                      <span className="plimport__spin plrow__spin" />
+                      <span className="plrow__spin" />
                     )}
                   </div>
 
@@ -402,7 +400,7 @@ export function BulkFixModal(): JSX.Element | null {
                             </span>
                           ) : null}
                           {chart.downloads != null && chart.downloads > 0 ? (
-                            <span className="plrow__meta plrow__meta--dls">
+                            <span className="plrow__meta">
                               <Icon name="download" size={10} />{" "}
                               {formatDownloads(chart.downloads)}
                             </span>
@@ -410,7 +408,7 @@ export function BulkFixModal(): JSX.Element | null {
                         </>
                       ) : null}
                       {parentOf(r.rel) ? (
-                        <span className="plrow__meta bulkfix__dir">
+                        <span className="plrow__meta">
                           in {parentOf(r.rel)}
                         </span>
                       ) : null}
@@ -482,8 +480,10 @@ export function BulkFixModal(): JSX.Element | null {
                             }
                           }}
                         >
-                          <span className="plver__radio">
-                            {ci === r.chosen ? "●" : "○"}
+                          <span className="plver__on">
+                            {ci === r.chosen ? (
+                              <Icon name="check" size={12} />
+                            ) : null}
                           </span>
                           {isAutoDownloadable(c) ? (
                             <span
@@ -519,21 +519,19 @@ export function BulkFixModal(): JSX.Element | null {
           </div>
         </div>
 
-        <div className="modal__foot plimport__foot">
+        <div className="modal__foot">
+          <span className="lvfoot-note">{toFix.length} selected</span>
+          <button
+            className="btn-primary"
+            onClick={doFix}
+            disabled={toFix.length === 0}
+          >
+            <Icon name="download" size={14} /> Fix {toFix.length}{" "}
+            {toFix.length === 1 ? "song" : "songs"}
+          </button>
           <button className="btn-secondary" onClick={close}>
             Cancel
           </button>
-          <div className="plimport__footright">
-            <span className="plimport__selcount">{toFix.length} selected</span>
-            <button
-              className="btn-primary"
-              onClick={doFix}
-              disabled={toFix.length === 0}
-            >
-              <Icon name="download" size={14} /> Fix {toFix.length}{" "}
-              {toFix.length === 1 ? "song" : "songs"}
-            </button>
-          </div>
         </div>
       </div>
     </div>

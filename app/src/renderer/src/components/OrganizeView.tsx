@@ -128,15 +128,11 @@ export function OrganizeView({
   };
 
   return (
-    <div
-      className="ltool"
-      style={{ "--sc": "var(--g-vocals)" } as React.CSSProperties}
-    >
+    <div className="ltool">
       <ToolHead
         icon="folder"
-        color="var(--g-vocals)"
         title="Organize"
-        sub="Rename your songs and sort them into one folder layout, using each song's own artist, title and album."
+        sub="Rename your songs and sort them into one folder layout, using each song’s own artist, title and album."
       />
 
       <div className="org__setup">
@@ -162,8 +158,8 @@ export function OrganizeView({
             onChange={setScope}
           />
         </div>
-        <label className="metadlg__field">
-          <span>Layout (use / for subfolders)</span>
+        <label className="org__template">
+          <span className="ltool__label">Layout (use / for subfolders)</span>
           <input
             value={template}
             spellCheck={false}
@@ -173,7 +169,7 @@ export function OrganizeView({
           />
         </label>
         <div className="org__row">
-          <div className="lvtags">
+          <div className="org__tags">
             {FOLDER_TAGS.map((t) => (
               <button
                 key={t}
@@ -203,41 +199,43 @@ export function OrganizeView({
         </div>
       </div>
 
-      <div className="ltool__body org__body">
-        {error ? <div className="lib__error lvpre">⚠ {error}</div> : null}
+      <div className="ltool__body">
+        {error ? (
+          <div className="ltool__error" role="alert">
+            {error}
+          </div>
+        ) : null}
         {notice ? (
           <div className="org__notice" role="status">
             <Icon name="check" size={14} /> {notice}
           </div>
         ) : null}
         {scanError ? (
-          <div className="lib__error">⚠ {scanError}</div>
+          <div className="ltool__error">{scanError}</div>
         ) : plan ? (
           <>
             {plan.skipped.length ? (
-              <div className="seg" role="group" aria-label="Show">
-                <button
-                  type="button"
-                  className={tab === "moves" ? "on" : ""}
-                  onClick={() => setTab("moves")}
-                >
-                  To move{" "}
-                  <span className="dpv__count">{plan.moves.length}</span>
-                </button>
-                <button
-                  type="button"
-                  className={tab === "skipped" ? "on" : ""}
-                  onClick={() => setTab("skipped")}
-                >
-                  Staying put{" "}
-                  <span className="dpv__count dpv__count--warn">
-                    {plan.skipped.length}
-                  </span>
-                </button>
+              <div className="ltool__controls">
+                <div className="seg" role="group" aria-label="Show">
+                  <button
+                    type="button"
+                    className={tab === "moves" ? "on" : ""}
+                    onClick={() => setTab("moves")}
+                  >
+                    To move {plan.moves.length.toLocaleString("en-US")}
+                  </button>
+                  <button
+                    type="button"
+                    className={tab === "skipped" ? "on" : ""}
+                    onClick={() => setTab("skipped")}
+                  >
+                    Staying put {plan.skipped.length.toLocaleString("en-US")}
+                  </button>
+                </div>
               </div>
             ) : null}
             {tab === "skipped" && plan.skipped.length ? (
-              <div className="org__list">
+              <div>
                 {plan.skipped.map((s) => (
                   <div key={s.rel} className="org__move org__move--skip">
                     <span title={shownPath(s.rel)}>{shownPath(s.rel)}</span>
@@ -256,13 +254,13 @@ export function OrganizeView({
                 ))}
               </div>
             ) : plan.moves.length ? (
-              <div className="org__list">
+              <div>
                 {plan.moves.map((m) => (
                   <div key={m.from} className="org__move">
                     <span className="ltool__dim" title={shownPath(m.from)}>
                       {shownPath(m.from)}
                     </span>
-                    <Icon name="arrowRight" size={13} />
+                    <Icon name="arrowRight" size={12} />
                     <strong title={shownPath(m.to)}>{shownPath(m.to)}</strong>
                   </div>
                 ))}
@@ -292,28 +290,29 @@ export function OrganizeView({
             </>
           ) : null}
         </span>
-        <div className="lib__spacer" />
-        {undo ? (
+        <div className="ltool__barend">
+          {undo ? (
+            <button
+              className="btn-secondary"
+              disabled={busy}
+              onClick={() =>
+                void relocate(
+                  undo.map((m) => ({ from: m.to, to: m.from })),
+                  true
+                )
+              }
+            >
+              Undo last move ({undo.length})
+            </button>
+          ) : null}
           <button
-            className="btn-secondary"
-            disabled={busy}
-            onClick={() =>
-              void relocate(
-                undo.map((m) => ({ from: m.to, to: m.from })),
-                true
-              )
-            }
+            className="btn-primary"
+            disabled={busy || !plan?.moves.length || deferred !== template}
+            onClick={() => void apply()}
           >
-            Undo last move ({undo.length})
+            {busy ? "Moving…" : `Move ${songs(plan?.moves.length ?? 0)}`}
           </button>
-        ) : null}
-        <button
-          className="btn-primary"
-          disabled={busy || !plan?.moves.length || deferred !== template}
-          onClick={() => void apply()}
-        >
-          {busy ? "Moving…" : `Move ${songs(plan?.moves.length ?? 0)}`}
-        </button>
+        </div>
       </div>
     </div>
   );

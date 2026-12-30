@@ -1,0 +1,886 @@
+{
+  "version": 1,
+  "enabled": true,
+  "links": [
+    {
+      "design": "App.ble",
+      "node": "frame-1",
+      "designHash": "6846570209263b33e523260487c862370e00832b0815f233cc8b4b29f7a2b9f5",
+      "code": [
+        {
+          "path": "app/src/renderer/src/components/AboutModal.tsx",
+          "hash": "45f7b6b04789f6e74acb821ad783977df98388f6c6fa10326e85309f3afaa39b"
+        },
+        {
+          "path": "app/src/renderer/src/styles/dialogs.css",
+          "hash": "4faa3742b81b207cd214533c2b9f7b196a0593c0d7e1fecffcdcd681c44fdccb"
+        }
+      ],
+      "stampedAt": "2026-12-30T05:47:12Z"
+    },
+    {
+      "design": "App.ble",
+      "node": "frame-49",
+      "designHash": "46eca5073b71ce0f9142b4d3417f9afa82b47ca6d8688a45b16c44b3b00c1394",
+      "code": [
+        {
+          "path": "app/src/renderer/src/components/WhatsNew.tsx",
+          "hash": "4b40f6a1207c8eb124a2d76c1d9b1dcdfd29e426511e731b1f0b26de3ec7e038"
+        },
+        {
+          "path": "app/src/renderer/src/styles/dialogs.css",
+          "hash": "4faa3742b81b207cd214533c2b9f7b196a0593c0d7e1fecffcdcd681c44fdccb"
+        }
+      ],
+      "stampedAt": "2026-12-30T05:47:12Z"
+    },
+    {
+      "design": "App.ble",
+      "node": "frame-87",
+      "designHash": "a81fe171c4b505827bd3159be1309a53615560f028d239464a455148861795f9",
+      "code": [
+        {
+          "path": "app/src/renderer/src/components/PlayerBar.tsx",
+          "hash": "3c1786dfc149703a3b8cc3b050990743010d5fa9a4b49c6a559434473207e2c9"
+        },
+        {
+          "path": "app/src/renderer/src/styles/player.css",
+          "hash": "e259a2593f2478dede2e7b06b952e2864b866a7588de7d1bf10240c50c18e253"
+        }
+      ],
+      "stampedAt": "2026-12-30T05:47:12Z"
+    },
+    {
+      "design": "App.ble",
+      "node": "frame-105",
+      "designHash": "34be1fbb17b07c9d81f1e2e7235dc1be36c2366fbba40552c7e2c58d574d3b24",
+      "code": [
+        {
+          "path": "app/src/renderer/src/components/PlayerBar.tsx",
+          "hash": "3c1786dfc149703a3b8cc3b050990743010d5fa9a4b49c6a559434473207e2c9"
+        },
+        {
+          "path": "app/src/renderer/src/components/PlayQueue.tsx",
+          "hash": "f396d304fd5e79486eb57724ec936caffd77a7b97b7d1b3d026afd44713b0e31"
+        },
+        {
+          "path": "app/src/renderer/src/components/Sidebar.tsx",
+          "hash": "e7d37f5a60d3706f15e0468276d8e457c217a954c4157630d1d1b6142425eb62"
+        },
+        {
+          "path": "app/src/renderer/src/styles/player.css",
+          "hash": "e259a2593f2478dede2e7b06b952e2864b866a7588de7d1bf10240c50c18e253"
+        },
+        {
+          "path": "app/src/renderer/src/styles/shell.css",
+          "hash": "4bd70735b7560d3dfd17f9603735a18b9ecf5b176dca175cbaf07282e8d9392b"
+        }
+      ],
+      "stampedAt": "2026-12-30T05:47:12Z"
+    },
+    {
+      "design": "Search.ble",
+      "node": "frame-1",
+      "designHash": "a89970ef70470fb90cbb488168c7874fa0aa6b3fc6f3774e9629f177cdc6b10d",
+      "code": [
+        {
+          "path": "app/src/renderer/src/App.tsx",
+          "hash": "289509ec772ee18445c30aba7fcb98aac01dd26f1a4b3b9346280efd0d895829"
+        },
+        {
+          "path": "app/src/renderer/src/components/FilterBar.tsx",
+          "hash": "ccd30c1f8ece86b71cfbad8b75ecf97b92060de6fc42059c952c65ae7a8db763"
+        },
+        {
+          "path": "app/src/renderer/src/components/SearchBar.tsx",
+          "hash": "6bd1a0a840e0b59a8ce2b356e70b4ffe616f335ad03c35d4a2525d17ab513b38"
+        },
+        {
+          "path": "app/src/renderer/src/components/SongRow.tsx",
+          "hash": "e74c324c28bfed802955b0a448f2be6e864b3fe9dd07301b7bff20a6add7fbf1"
+        },
+        {
+          "path": "app/src/renderer/src/components/Pager.tsx",
+          "hash": "8815e6ce36ced1b2bd92864ba832cba82717cd8033704c2c48774c939187326c"
+        },
+        {
+          "path": "app/src/renderer/src/styles/search.css",
+          "hash": "8d082681c80f428061581bb4a53ad261a303fcc8b6ce06cc510e13d804e5c643"
+        },
+        {
+          "path": "app/src/renderer/src/styles/shell.css",
+          "hash": "4bd70735b7560d3dfd17f9603735a18b9ecf5b176dca175cbaf07282e8d9392b"
+        }
+      ],
+      "stampedAt": "2026-12-30T05:47:17Z"
+    },
+    {
+      "design": "Search.ble",
+      "node": "frame-18",
+      "designHash": "37e2b26a66bd6365c6946ee7ae3a7e6130c9ac1b94181c8f3fe74f62e00b0c06",
+      "code": [
+        {
+          "path": "app/src/renderer/src/components/FilterPanel.tsx",
+          "hash": "4007a724f462ef8223ac7e676e76fdfe3677fc3a5a7a03f99264874770eb2b42"
+        },
+        {
+          "path": "app/src/renderer/src/components/SearchBar.tsx",
+          "hash": "6bd1a0a840e0b59a8ce2b356e70b4ffe616f335ad03c35d4a2525d17ab513b38"
+        },
+        {
+          "path": "app/src/renderer/src/styles/search.css",
+          "hash": "8d082681c80f428061581bb4a53ad261a303fcc8b6ce06cc510e13d804e5c643"
+        }
+      ],
+      "stampedAt": "2026-12-30T05:47:17Z"
+    },
+    {
+      "design": "Search.ble",
+      "node": "frame-104",
+      "designHash": "422503af741a5357105748c08a2fd6ebf20bd9ad97f74abe7c2bca4ca9934ef4",
+      "code": [
+        {
+          "path": "app/src/renderer/src/components/DownloadQueue.tsx",
+          "hash": "6bef5ab901fffbd003a57a7d8d23ea0b73f524addc7dc557fff86862ca22aed2"
+        },
+        {
+          "path": "app/src/renderer/src/styles/player.css",
+          "hash": "e259a2593f2478dede2e7b06b952e2864b866a7588de7d1bf10240c50c18e253"
+        }
+      ],
+      "stampedAt": "2026-12-30T05:47:17Z"
+    },
+    {
+      "design": "Search.ble",
+      "node": "frame-105",
+      "designHash": "3dbf495d83501a39994960d344d1b404eed34b0f48230629142054e5b8dd2855",
+      "code": [
+        {
+          "path": "app/src/renderer/src/components/PlaylistImportModal.tsx",
+          "hash": "3a11fe9324c863fe2c9e67a3557935ca3849919b0d67edb0cae0879969c8e46e"
+        },
+        {
+          "path": "app/src/renderer/src/styles/dialogs.css",
+          "hash": "4faa3742b81b207cd214533c2b9f7b196a0593c0d7e1fecffcdcd681c44fdccb"
+        }
+      ],
+      "stampedAt": "2026-12-30T05:47:17Z"
+    },
+    {
+      "design": "Search.ble",
+      "node": "frame-131",
+      "designHash": "6889a86b495063d1806289e1af3f9a8ff1de78a4a4dbdbc141780d64ae8e9e32",
+      "code": [
+        {
+          "path": "app/src/renderer/src/components/TargetFolderModal.tsx",
+          "hash": "aede13e04221ff5769e0d3b60eb19f76f429c8303d842619f5685a236592c88a"
+        },
+        {
+          "path": "app/src/renderer/src/styles/dialogs.css",
+          "hash": "4faa3742b81b207cd214533c2b9f7b196a0593c0d7e1fecffcdcd681c44fdccb"
+        }
+      ],
+      "stampedAt": "2026-12-30T05:47:17Z"
+    },
+    {
+      "design": "Search.ble",
+      "node": "frame-173",
+      "designHash": "9e66a85b1fdf777b9da52b4046457aed9610f9856b447af5f800ad2056cbe0ba",
+      "code": [
+        {
+          "path": "app/src/renderer/src/components/MarketplaceModal.tsx",
+          "hash": "6e88d7f437d4758806106e9b5b5acf210fe9aa0e0abe81244616af74a36be420"
+        },
+        {
+          "path": "app/src/renderer/src/styles/dialogs.css",
+          "hash": "4faa3742b81b207cd214533c2b9f7b196a0593c0d7e1fecffcdcd681c44fdccb"
+        }
+      ],
+      "stampedAt": "2026-12-30T05:47:17Z"
+    },
+    {
+      "design": "Search.ble",
+      "node": "frame-200",
+      "designHash": "c10f3f2ca755aebd33ad704eb7801c8244ead91a394ec1a27f8656783dd9f498",
+      "code": [
+        {
+          "path": "app/src/renderer/src/components/LocalDropModal.tsx",
+          "hash": "0649fec0d43efcc910143e0ea8b86da182a32fe868d35ece4e8da874d57b6f55"
+        },
+        {
+          "path": "app/src/renderer/src/styles/dialogs.css",
+          "hash": "4faa3742b81b207cd214533c2b9f7b196a0593c0d7e1fecffcdcd681c44fdccb"
+        }
+      ],
+      "stampedAt": "2026-12-30T05:47:17Z"
+    },
+    {
+      "design": "Settings.ble",
+      "node": "frame-1",
+      "designHash": "4f7eeb740a8d1bf66371fda82769be9da0788aaac1d8f6174dd6a247d7a44e1e",
+      "code": [
+        {
+          "path": "app/src/renderer/src/components/Settings.tsx",
+          "hash": "679ea5255730785e4b3177bb07829467918b514c5c233282f50e9790f5f9c4dc"
+        },
+        {
+          "path": "app/src/renderer/src/styles/settings.css",
+          "hash": "ba36a6bf2fd65f0e9c38f5a460eb0c43fed994c50018849c21d0063ce4cf7ab1"
+        }
+      ],
+      "stampedAt": "2026-12-30T05:47:22Z"
+    },
+    {
+      "design": "Settings.ble",
+      "node": "frame-33",
+      "designHash": "cffa2afdf7d5f3621c8f109e9e6a280bc79754eb4c76b88ac220e205eb826599",
+      "code": [
+        {
+          "path": "app/src/renderer/src/components/Settings.tsx",
+          "hash": "679ea5255730785e4b3177bb07829467918b514c5c233282f50e9790f5f9c4dc"
+        },
+        {
+          "path": "app/src/renderer/src/styles/settings.css",
+          "hash": "ba36a6bf2fd65f0e9c38f5a460eb0c43fed994c50018849c21d0063ce4cf7ab1"
+        }
+      ],
+      "stampedAt": "2026-12-30T05:47:22Z"
+    },
+    {
+      "design": "Settings.ble",
+      "node": "frame-65",
+      "designHash": "d629c0d2e0b89d6abc3c495c792d1c2b7fd35ddefb6a693bc65e5d2554254a20",
+      "code": [
+        {
+          "path": "app/src/renderer/src/components/Settings.tsx",
+          "hash": "679ea5255730785e4b3177bb07829467918b514c5c233282f50e9790f5f9c4dc"
+        },
+        {
+          "path": "app/src/renderer/src/styles/settings.css",
+          "hash": "ba36a6bf2fd65f0e9c38f5a460eb0c43fed994c50018849c21d0063ce4cf7ab1"
+        }
+      ],
+      "stampedAt": "2026-12-30T05:47:22Z"
+    },
+    {
+      "design": "Settings.ble",
+      "node": "frame-97",
+      "designHash": "cfdda04de6778a02961987897b7f59e960ff0d5f2cbbdf47f01ebec7939ba2b7",
+      "code": [
+        {
+          "path": "app/src/renderer/src/components/Settings.tsx",
+          "hash": "679ea5255730785e4b3177bb07829467918b514c5c233282f50e9790f5f9c4dc"
+        },
+        {
+          "path": "app/src/renderer/src/components/HotkeyInput.tsx",
+          "hash": "91ca3527393d38b98565296541d9f99403ab95f118ca92a19629c55632b29476"
+        },
+        {
+          "path": "app/src/renderer/src/styles/settings.css",
+          "hash": "ba36a6bf2fd65f0e9c38f5a460eb0c43fed994c50018849c21d0063ce4cf7ab1"
+        }
+      ],
+      "stampedAt": "2026-12-30T05:47:22Z"
+    },
+    {
+      "design": "Settings.ble",
+      "node": "frame-129",
+      "designHash": "6e26ed9c45cfccf60c3ecb906bee077f8cae4f5db5c5aa59c5b24b6194b60ce0",
+      "code": [
+        {
+          "path": "app/src/renderer/src/components/Settings.tsx",
+          "hash": "679ea5255730785e4b3177bb07829467918b514c5c233282f50e9790f5f9c4dc"
+        },
+        {
+          "path": "app/src/renderer/src/components/UpdateNotes.tsx",
+          "hash": "5973b28227599e3e4a5b96a78508a14f0d73d883eef72043c596ec8ce451ac3a"
+        },
+        {
+          "path": "app/src/renderer/src/styles/settings.css",
+          "hash": "ba36a6bf2fd65f0e9c38f5a460eb0c43fed994c50018849c21d0063ce4cf7ab1"
+        }
+      ],
+      "stampedAt": "2026-12-30T05:47:22Z"
+    },
+    {
+      "design": "Settings.ble",
+      "node": "frame-161",
+      "designHash": "5d28517cfa56302e6a6ea586d1fa2884a4b5733c3a3894a0daa1323cabe9ecc9",
+      "code": [
+        {
+          "path": "app/src/renderer/src/components/Settings.tsx",
+          "hash": "679ea5255730785e4b3177bb07829467918b514c5c233282f50e9790f5f9c4dc"
+        },
+        {
+          "path": "app/src/renderer/src/styles/settings.css",
+          "hash": "ba36a6bf2fd65f0e9c38f5a460eb0c43fed994c50018849c21d0063ce4cf7ab1"
+        }
+      ],
+      "stampedAt": "2026-12-30T05:47:22Z"
+    },
+    {
+      "design": "Settings.ble",
+      "node": "switch-off",
+      "designHash": "2d3c5f7120d5c6db5772d648670d60dba513cdc0b65aa2369711f048e81f1601",
+      "code": [
+        {
+          "path": "app/src/renderer/src/components/Settings.tsx",
+          "hash": "679ea5255730785e4b3177bb07829467918b514c5c233282f50e9790f5f9c4dc"
+        },
+        {
+          "path": "app/src/renderer/src/styles/settings.css",
+          "hash": "ba36a6bf2fd65f0e9c38f5a460eb0c43fed994c50018849c21d0063ce4cf7ab1"
+        }
+      ],
+      "stampedAt": "2026-12-30T05:47:22Z"
+    },
+    {
+      "design": "Settings.ble",
+      "node": "switch-on",
+      "designHash": "c8ecd29acf56580a3d68de0f587c7c9613ea318ba7e70a1cc761d469447da836",
+      "code": [
+        {
+          "path": "app/src/renderer/src/components/Settings.tsx",
+          "hash": "679ea5255730785e4b3177bb07829467918b514c5c233282f50e9790f5f9c4dc"
+        },
+        {
+          "path": "app/src/renderer/src/styles/settings.css",
+          "hash": "ba36a6bf2fd65f0e9c38f5a460eb0c43fed994c50018849c21d0063ce4cf7ab1"
+        }
+      ],
+      "stampedAt": "2026-12-30T05:47:22Z"
+    },
+    {
+      "design": "Settings.ble",
+      "node": "frame-269",
+      "designHash": "8a869c58323766236cd6f848bd5b8ebc2ec722992aceacd6ee5bf288e3b8dbe4",
+      "code": [
+        {
+          "path": "app/src/renderer/src/components/Settings.tsx",
+          "hash": "679ea5255730785e4b3177bb07829467918b514c5c233282f50e9790f5f9c4dc"
+        },
+        {
+          "path": "app/src/renderer/src/styles/settings.css",
+          "hash": "ba36a6bf2fd65f0e9c38f5a460eb0c43fed994c50018849c21d0063ce4cf7ab1"
+        }
+      ],
+      "stampedAt": "2026-12-30T05:47:22Z"
+    },
+    {
+      "design": "Settings.ble",
+      "node": "frame-475",
+      "designHash": "34489d1c0e4fad5d704e72a6c8b29fb9e0908195a1b054cf0fdbb409bf7816f5",
+      "code": [
+        {
+          "path": "app/src/renderer/src/components/Settings.tsx",
+          "hash": "679ea5255730785e4b3177bb07829467918b514c5c233282f50e9790f5f9c4dc"
+        },
+        {
+          "path": "app/src/renderer/src/styles/settings.css",
+          "hash": "ba36a6bf2fd65f0e9c38f5a460eb0c43fed994c50018849c21d0063ce4cf7ab1"
+        }
+      ],
+      "stampedAt": "2026-12-30T05:47:22Z"
+    },
+    {
+      "design": "Settings.ble",
+      "node": "frame-548",
+      "designHash": "822631f41a6f66db398afe9d9560cedad7db3a931cb54541106b631295c20035",
+      "code": [
+        {
+          "path": "app/src/renderer/src/components/Settings.tsx",
+          "hash": "679ea5255730785e4b3177bb07829467918b514c5c233282f50e9790f5f9c4dc"
+        },
+        {
+          "path": "app/src/renderer/src/components/UpdateNotes.tsx",
+          "hash": "5973b28227599e3e4a5b96a78508a14f0d73d883eef72043c596ec8ce451ac3a"
+        },
+        {
+          "path": "app/src/renderer/src/styles/settings.css",
+          "hash": "ba36a6bf2fd65f0e9c38f5a460eb0c43fed994c50018849c21d0063ce4cf7ab1"
+        }
+      ],
+      "stampedAt": "2026-12-30T05:47:22Z"
+    },
+    {
+      "design": "Settings.ble",
+      "node": "frame-605",
+      "designHash": "c2695af99c43513fbff6aa6367c4278b40c57922bcc986bfbffab7634baeea74",
+      "code": [
+        {
+          "path": "app/src/renderer/src/components/Settings.tsx",
+          "hash": "679ea5255730785e4b3177bb07829467918b514c5c233282f50e9790f5f9c4dc"
+        },
+        {
+          "path": "app/src/renderer/src/styles/settings.css",
+          "hash": "ba36a6bf2fd65f0e9c38f5a460eb0c43fed994c50018849c21d0063ce4cf7ab1"
+        }
+      ],
+      "stampedAt": "2026-12-30T05:47:22Z"
+    },
+    {
+      "design": "Library.ble",
+      "node": "frame-1",
+      "designHash": "b7e72ec0fc9ff23a3d795412fb4e0aac0fa031409f62bb8cb5be3c732c9ba91f",
+      "code": [
+        {
+          "path": "app/src/renderer/src/components/LibraryView.tsx",
+          "hash": "a669bd305993a90e36ac83c2572cc2a0884ea1ce066d994dc82321abfde48207"
+        },
+        {
+          "path": "app/src/renderer/src/styles/library.css",
+          "hash": "4c8eb016d3517af052dd648132f68f522e77dd493dcdcc2dca7d596626c840fd"
+        }
+      ],
+      "stampedAt": "2026-12-30T05:47:29Z"
+    },
+    {
+      "design": "Library.ble",
+      "node": "frame-59",
+      "designHash": "6d7079b86c04923247d402ddc3b180213a39d39e99835655627cc06fd3281bc7",
+      "code": [
+        {
+          "path": "app/src/renderer/src/components/LibraryView.tsx",
+          "hash": "a669bd305993a90e36ac83c2572cc2a0884ea1ce066d994dc82321abfde48207"
+        },
+        {
+          "path": "app/src/renderer/src/styles/library.css",
+          "hash": "4c8eb016d3517af052dd648132f68f522e77dd493dcdcc2dca7d596626c840fd"
+        }
+      ],
+      "stampedAt": "2026-12-30T05:47:29Z"
+    },
+    {
+      "design": "Library.ble",
+      "node": "frame-137",
+      "designHash": "7aac49a22149f4821cd5aee94943f80dbc743aee103da3ecfba63b468b343b06",
+      "code": [
+        {
+          "path": "app/src/renderer/src/components/LibraryView.tsx",
+          "hash": "a669bd305993a90e36ac83c2572cc2a0884ea1ce066d994dc82321abfde48207"
+        },
+        {
+          "path": "app/src/renderer/src/styles/library.css",
+          "hash": "4c8eb016d3517af052dd648132f68f522e77dd493dcdcc2dca7d596626c840fd"
+        }
+      ],
+      "stampedAt": "2026-12-30T05:47:29Z"
+    },
+    {
+      "design": "Library.ble",
+      "node": "frame-219",
+      "designHash": "807856615b8d0a05738a4542f737e73b1036568899085e303927df2c8abec8ba",
+      "code": [
+        {
+          "path": "app/src/renderer/src/components/SetlistsView.tsx",
+          "hash": "bd80a18b162a369aa5cc997b3df6a01c97593b4ed03713fb2595aab24521506e"
+        },
+        {
+          "path": "app/src/renderer/src/styles/tools.css",
+          "hash": "6965901fd8ba479a1510dc7117e6ca85ba5c63c7ea3bea216b99f6a68bf530bb"
+        }
+      ],
+      "stampedAt": "2026-12-30T05:47:29Z"
+    },
+    {
+      "design": "Library.ble",
+      "node": "frame-288",
+      "designHash": "469d0a5a2210d9929c183d7b557d40c7b2c4911768182558f44b98592363c9de",
+      "code": [
+        {
+          "path": "app/src/renderer/src/components/DuplicatesView.tsx",
+          "hash": "6410961ea9e3bc438f4e9a175780aecaabc1325c0f8e16f424354ae2d29e937a"
+        },
+        {
+          "path": "app/src/renderer/src/styles/tools.css",
+          "hash": "6965901fd8ba479a1510dc7117e6ca85ba5c63c7ea3bea216b99f6a68bf530bb"
+        }
+      ],
+      "stampedAt": "2026-12-30T05:47:29Z"
+    },
+    {
+      "design": "Library.ble",
+      "node": "frame-374",
+      "designHash": "dc635605ab08daff6f9073b23b830f9f16bee2e011fd9e2747d40f20ed9463bf",
+      "code": [
+        {
+          "path": "app/src/renderer/src/components/CleanupView.tsx",
+          "hash": "75cbf80bfbec24dd7444461b1c62e84436c11e66817971d6f16111dcbc5eb10b"
+        },
+        {
+          "path": "app/src/renderer/src/styles/tools.css",
+          "hash": "6965901fd8ba479a1510dc7117e6ca85ba5c63c7ea3bea216b99f6a68bf530bb"
+        }
+      ],
+      "stampedAt": "2026-12-30T05:47:29Z"
+    },
+    {
+      "design": "Library.ble",
+      "node": "frame-414",
+      "designHash": "366a31f78534404882d0704f692470365a5590706c34e2f747dca2dc0f450438",
+      "code": [
+        {
+          "path": "app/src/renderer/src/components/OrganizeView.tsx",
+          "hash": "2de845f705cff90760cda60ef53678f3ba9e4c85b0b241c3bd2f6694877a782b"
+        },
+        {
+          "path": "app/src/renderer/src/styles/tools.css",
+          "hash": "6965901fd8ba479a1510dc7117e6ca85ba5c63c7ea3bea216b99f6a68bf530bb"
+        }
+      ],
+      "stampedAt": "2026-12-30T05:47:29Z"
+    },
+    {
+      "design": "Library.ble",
+      "node": "frame-451",
+      "designHash": "6eca25aa1d695d642a0d1a658312e4a99b075eacb29f3067ae737b1b702b5753",
+      "code": [
+        {
+          "path": "app/src/renderer/src/components/BulkFixModal.tsx",
+          "hash": "0168c20bb5a004092a6e99b9f480fb47f47a1e9fdf6ed9e485e741c836839b47"
+        },
+        {
+          "path": "app/src/renderer/src/components/PlaylistImportModal.tsx",
+          "hash": "3a11fe9324c863fe2c9e67a3557935ca3849919b0d67edb0cae0879969c8e46e"
+        },
+        {
+          "path": "app/src/renderer/src/styles/dialogs.css",
+          "hash": "4faa3742b81b207cd214533c2b9f7b196a0593c0d7e1fecffcdcd681c44fdccb"
+        }
+      ],
+      "stampedAt": "2026-12-30T05:47:29Z"
+    },
+    {
+      "design": "Library.ble",
+      "node": "frame-537",
+      "designHash": "367809d6b593a8ff27ba762c3ee336b459cd8dacc1e623e81504fae60508bf98",
+      "code": [
+        {
+          "path": "app/src/renderer/src/components/SongMetaDialog.tsx",
+          "hash": "0b6aaf0829bad6f13dfe2afcc08906a246434ec14a9ebf105b047c1aa8886a33"
+        },
+        {
+          "path": "app/src/renderer/src/styles/dialogs.css",
+          "hash": "4faa3742b81b207cd214533c2b9f7b196a0593c0d7e1fecffcdcd681c44fdccb"
+        }
+      ],
+      "stampedAt": "2026-12-30T05:47:29Z"
+    },
+    {
+      "design": "Library.ble",
+      "node": "frame-617",
+      "designHash": "3a165942eb631007d40b2fa44fbdcd910baf1988337e6317dd673ccb6b7370db",
+      "code": [
+        {
+          "path": "app/src/renderer/src/components/LibraryView.tsx",
+          "hash": "a669bd305993a90e36ac83c2572cc2a0884ea1ce066d994dc82321abfde48207"
+        },
+        {
+          "path": "app/src/renderer/src/styles/library.css",
+          "hash": "4c8eb016d3517af052dd648132f68f522e77dd493dcdcc2dca7d596626c840fd"
+        },
+        {
+          "path": "app/src/renderer/src/styles/dialogs.css",
+          "hash": "4faa3742b81b207cd214533c2b9f7b196a0593c0d7e1fecffcdcd681c44fdccb"
+        }
+      ],
+      "stampedAt": "2026-12-30T05:47:29Z"
+    },
+    {
+      "design": "Library.ble",
+      "node": "frame-682",
+      "designHash": "25f6fcc22884e93c04fdb95012da9f62d903602de25e739de6b6686c488e72f7",
+      "code": [
+        {
+          "path": "app/src/renderer/src/components/LibraryView.tsx",
+          "hash": "a669bd305993a90e36ac83c2572cc2a0884ea1ce066d994dc82321abfde48207"
+        },
+        {
+          "path": "app/src/renderer/src/styles/library.css",
+          "hash": "4c8eb016d3517af052dd648132f68f522e77dd493dcdcc2dca7d596626c840fd"
+        },
+        {
+          "path": "app/src/renderer/src/styles/dialogs.css",
+          "hash": "4faa3742b81b207cd214533c2b9f7b196a0593c0d7e1fecffcdcd681c44fdccb"
+        }
+      ],
+      "stampedAt": "2026-12-30T05:47:29Z"
+    },
+    {
+      "design": "Library.ble",
+      "node": "frame-747",
+      "designHash": "5f8ab17aaf52aba98f6001e443d7becbcf7674f87422fc3ca6b84fa60c0f7948",
+      "code": [
+        {
+          "path": "app/src/renderer/src/components/LibraryView.tsx",
+          "hash": "a669bd305993a90e36ac83c2572cc2a0884ea1ce066d994dc82321abfde48207"
+        },
+        {
+          "path": "app/src/renderer/src/styles/library.css",
+          "hash": "4c8eb016d3517af052dd648132f68f522e77dd493dcdcc2dca7d596626c840fd"
+        },
+        {
+          "path": "app/src/renderer/src/styles/dialogs.css",
+          "hash": "4faa3742b81b207cd214533c2b9f7b196a0593c0d7e1fecffcdcd681c44fdccb"
+        }
+      ],
+      "stampedAt": "2026-12-30T05:47:29Z"
+    },
+    {
+      "design": "Library.ble",
+      "node": "frame-811",
+      "designHash": "622e7d4c8c6509d416935c779d717c4e7d9a54e8661c419254a6824d482840a4",
+      "code": [
+        {
+          "path": "app/src/renderer/src/components/LibraryDialogs.tsx",
+          "hash": "43f91a9e5d11e28dabe2283e12b43d685ec5ff071b0554f57997b2ea5cfd8f33"
+        },
+        {
+          "path": "app/src/renderer/src/styles/dialogs.css",
+          "hash": "4faa3742b81b207cd214533c2b9f7b196a0593c0d7e1fecffcdcd681c44fdccb"
+        }
+      ],
+      "stampedAt": "2026-12-30T05:47:29Z"
+    },
+    {
+      "design": "Library.ble",
+      "node": "frame-889",
+      "designHash": "ef7b39baf72460a749962e37872fb6cca07e861bc23b990e4a1b367fa9ea6166",
+      "code": [
+        {
+          "path": "app/src/renderer/src/components/LibraryDialogs.tsx",
+          "hash": "43f91a9e5d11e28dabe2283e12b43d685ec5ff071b0554f57997b2ea5cfd8f33"
+        },
+        {
+          "path": "app/src/renderer/src/styles/dialogs.css",
+          "hash": "4faa3742b81b207cd214533c2b9f7b196a0593c0d7e1fecffcdcd681c44fdccb"
+        }
+      ],
+      "stampedAt": "2026-12-30T05:47:29Z"
+    },
+    {
+      "design": "Library.ble",
+      "node": "frame-959",
+      "designHash": "39b06a441fc3476ec9442ceca9199bb3c2bc54718f89e743dfd629e65b6dacb0",
+      "code": [
+        {
+          "path": "app/src/renderer/src/components/LibraryDialogs.tsx",
+          "hash": "43f91a9e5d11e28dabe2283e12b43d685ec5ff071b0554f57997b2ea5cfd8f33"
+        },
+        {
+          "path": "app/src/renderer/src/styles/dialogs.css",
+          "hash": "4faa3742b81b207cd214533c2b9f7b196a0593c0d7e1fecffcdcd681c44fdccb"
+        }
+      ],
+      "stampedAt": "2026-12-30T05:47:29Z"
+    },
+    {
+      "design": "Library.ble",
+      "node": "frame-1041",
+      "designHash": "e853b94df928b862ed87718d9da27f2a481ca3162bde0cebe8a31cca1f3b82bc",
+      "code": [
+        {
+          "path": "app/src/renderer/src/components/PlaylistDialog.tsx",
+          "hash": "04589d7e5023156dd9b23a0cec1b0e9df9c9baf300b00d587fba7afa83f4564a"
+        },
+        {
+          "path": "app/src/renderer/src/styles/dialogs.css",
+          "hash": "4faa3742b81b207cd214533c2b9f7b196a0593c0d7e1fecffcdcd681c44fdccb"
+        }
+      ],
+      "stampedAt": "2026-12-30T05:47:29Z"
+    },
+    {
+      "design": "Library.ble",
+      "node": "frame-1116",
+      "designHash": "e459a5c22f5e07ee35b4fb01ec1e34a18b6fba8e02322982a4a35bb5bdaed631",
+      "code": [
+        {
+          "path": "app/src/renderer/src/components/CleanupView.tsx",
+          "hash": "75cbf80bfbec24dd7444461b1c62e84436c11e66817971d6f16111dcbc5eb10b"
+        },
+        {
+          "path": "app/src/renderer/src/styles/tools.css",
+          "hash": "6965901fd8ba479a1510dc7117e6ca85ba5c63c7ea3bea216b99f6a68bf530bb"
+        },
+        {
+          "path": "app/src/renderer/src/styles/dialogs.css",
+          "hash": "4faa3742b81b207cd214533c2b9f7b196a0593c0d7e1fecffcdcd681c44fdccb"
+        }
+      ],
+      "stampedAt": "2026-12-30T05:47:29Z"
+    },
+    {
+      "design": "Chart Manager.lib.ble",
+      "node": "instrument",
+      "designHash": "81adadbe064de542c73c3e87c60001b65d8ba5abea9b9d924d9096a5d45f0676",
+      "code": [
+        {
+          "path": "app/src/renderer/src/components/InstrumentDifficulty.tsx",
+          "hash": "d222cac18aa6c4ef75dbd2bfbfe3045accb80e38c0e3f452a5432721d1003b37"
+        },
+        {
+          "path": "app/src/renderer/src/styles/base.css",
+          "hash": "b597f774f108d4a498ceb8dca38a999fe702e7ec1234ae5db04c92256b6b83de"
+        }
+      ],
+      "stampedAt": "2026-12-30T05:47:34Z"
+    },
+    {
+      "design": "Chart Manager.lib.ble",
+      "node": "song-row",
+      "designHash": "307f2baa62692dff958e596180f9fd5b81c29f99cb8d272c5b7aae5d7a642971",
+      "code": [
+        {
+          "path": "app/src/renderer/src/components/SongRow.tsx",
+          "hash": "e74c324c28bfed802955b0a448f2be6e864b3fe9dd07301b7bff20a6add7fbf1"
+        },
+        {
+          "path": "app/src/renderer/src/styles/search.css",
+          "hash": "8d082681c80f428061581bb4a53ad261a303fcc8b6ce06cc510e13d804e5c643"
+        }
+      ],
+      "stampedAt": "2026-12-30T05:47:34Z"
+    },
+    {
+      "design": "Chart Manager.lib.ble",
+      "node": "sidebar",
+      "designHash": "4ab7106f42bf95433b1f0199229dc3a60ac98cba65611d6676bea21ba917f56d",
+      "code": [
+        {
+          "path": "app/src/renderer/src/components/Sidebar.tsx",
+          "hash": "e7d37f5a60d3706f15e0468276d8e457c217a954c4157630d1d1b6142425eb62"
+        },
+        {
+          "path": "app/src/renderer/src/styles/shell.css",
+          "hash": "4bd70735b7560d3dfd17f9603735a18b9ecf5b176dca175cbaf07282e8d9392b"
+        }
+      ],
+      "stampedAt": "2026-12-30T05:47:34Z"
+    },
+    {
+      "design": "Chart Manager.lib.ble",
+      "node": "titlebar",
+      "designHash": "f7c8c9ab39e75743598612dbe383b52980fd00fb49f66b87527c863f0dab95a9",
+      "code": [
+        {
+          "path": "app/src/renderer/src/components/TitleBar.tsx",
+          "hash": "60830b23c34febea09b3a4b57a8db5f12e0c8221ee6af95aa58960e2acfeac62"
+        },
+        {
+          "path": "app/src/renderer/src/styles/shell.css",
+          "hash": "4bd70735b7560d3dfd17f9603735a18b9ecf5b176dca175cbaf07282e8d9392b"
+        }
+      ],
+      "stampedAt": "2026-12-30T05:47:34Z"
+    },
+    {
+      "design": "Chart Manager.lib.ble",
+      "node": "filter-bar",
+      "designHash": "c140ee35e4e4c7732df557375623142b403bdaf5aeeeb15c7b7319cde61fcabe",
+      "code": [
+        {
+          "path": "app/src/renderer/src/components/FilterBar.tsx",
+          "hash": "ccd30c1f8ece86b71cfbad8b75ecf97b92060de6fc42059c952c65ae7a8db763"
+        },
+        {
+          "path": "app/src/renderer/src/styles/search.css",
+          "hash": "8d082681c80f428061581bb4a53ad261a303fcc8b6ce06cc510e13d804e5c643"
+        }
+      ],
+      "stampedAt": "2026-12-30T05:47:34Z"
+    },
+    {
+      "design": "Chart Manager.lib.ble",
+      "node": "search-bar",
+      "designHash": "a9af76d5f46ad2da67ad21b04122a65e340ba172026686e761e6bd68c8faf03a",
+      "code": [
+        {
+          "path": "app/src/renderer/src/components/SearchBar.tsx",
+          "hash": "6bd1a0a840e0b59a8ce2b356e70b4ffe616f335ad03c35d4a2525d17ab513b38"
+        },
+        {
+          "path": "app/src/renderer/src/styles/search.css",
+          "hash": "8d082681c80f428061581bb4a53ad261a303fcc8b6ce06cc510e13d804e5c643"
+        }
+      ],
+      "stampedAt": "2026-12-30T05:47:34Z"
+    },
+    {
+      "design": "Chart Manager.lib.ble",
+      "node": "pager",
+      "designHash": "444f252dd78dfc0a5460294707b5ff1fd0ee20abf6492783cad4929d6df95d7b",
+      "code": [
+        {
+          "path": "app/src/renderer/src/components/Pager.tsx",
+          "hash": "8815e6ce36ced1b2bd92864ba832cba82717cd8033704c2c48774c939187326c"
+        },
+        {
+          "path": "app/src/renderer/src/styles/search.css",
+          "hash": "8d082681c80f428061581bb4a53ad261a303fcc8b6ce06cc510e13d804e5c643"
+        }
+      ],
+      "stampedAt": "2026-12-30T05:47:34Z"
+    },
+    {
+      "design": "Chart Manager.lib.ble",
+      "node": "library-rail",
+      "designHash": "7c80afa3d92ab33abce157febdbe46f1702b95491b2f488324c0dc1ca176e6ae",
+      "code": [
+        {
+          "path": "app/src/renderer/src/components/LibraryView.tsx",
+          "hash": "a669bd305993a90e36ac83c2572cc2a0884ea1ce066d994dc82321abfde48207"
+        },
+        {
+          "path": "app/src/renderer/src/styles/library.css",
+          "hash": "4c8eb016d3517af052dd648132f68f522e77dd493dcdcc2dca7d596626c840fd"
+        }
+      ],
+      "stampedAt": "2026-12-30T05:47:34Z"
+    },
+    {
+      "design": "Chart Manager.lib.ble",
+      "node": "tool-header",
+      "designHash": "ff8824043095dd539f27666fe14ed0a328f8e8e3af143ae13fa5dcb8a6b72850",
+      "code": [
+        {
+          "path": "app/src/renderer/src/components/SetlistsView.tsx",
+          "hash": "bd80a18b162a369aa5cc997b3df6a01c97593b4ed03713fb2595aab24521506e"
+        },
+        {
+          "path": "app/src/renderer/src/styles/tools.css",
+          "hash": "6965901fd8ba479a1510dc7117e6ca85ba5c63c7ea3bea216b99f6a68bf530bb"
+        }
+      ],
+      "stampedAt": "2026-12-30T05:47:34Z"
+    },
+    {
+      "design": "Chart Manager.lib.ble",
+      "node": "player-bar",
+      "designHash": "e7ff1b88f7f20089509d875488509d864765a7cf23eeab63c3e9564658ccba8f",
+      "code": [
+        {
+          "path": "app/src/renderer/src/components/PlayerBar.tsx",
+          "hash": "3c1786dfc149703a3b8cc3b050990743010d5fa9a4b49c6a559434473207e2c9"
+        },
+        {
+          "path": "app/src/renderer/src/styles/player.css",
+          "hash": "e259a2593f2478dede2e7b06b952e2864b866a7588de7d1bf10240c50c18e253"
+        }
+      ],
+      "stampedAt": "2026-12-30T05:47:34Z"
+    },
+    {
+      "design": "Chart Manager.lib.ble",
+      "node": "$/tokens",
+      "designHash": "d265ebba06a5e014285f03dd3f1ed1eec7df0049a6322bf4f0de450e8c96ef05",
+      "code": [
+        {
+          "path": "app/src/renderer/src/styles/tokens.css",
+          "hash": "0ac08fc08508a4abaee11278fa1230602f303ad4379ba54c4cf0b434b01f4cd4"
+        }
+      ],
+      "stampedAt": "2026-12-30T05:47:34Z"
+    }
+  ]
+}

@@ -862,6 +862,7 @@ export interface PlayerTrack {
   rel: string;
   title: string;
   artist: string;
+  lengthSeconds: number | null;
 }
 
 /** Výsledek hledání zvukové ukázky (30s klip oficiální nahrávky). */

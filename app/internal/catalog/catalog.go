@@ -20,8 +20,8 @@ import (
 	// the WebAssembly based one.
 	_ "modernc.org/sqlite"
 
-	"github.com/xlzipx/clone-hero-chart-manager/app/internal/model"
-	"github.com/xlzipx/clone-hero-chart-manager/app/internal/songid"
+	"github.com/aaronflorey/clone-hero-chart-manager/app/internal/model"
+	"github.com/aaronflorey/clone-hero-chart-manager/app/internal/songid"
 )
 
 // ErrNotOpen is returned while the database is not open.

@@ -4,7 +4,7 @@ import (
 	"context"
 	"time"
 
-	"github.com/xlzipx/clone-hero-chart-manager/app/internal/model"
+	"github.com/aaronflorey/clone-hero-chart-manager/app/internal/model"
 )
 
 const (

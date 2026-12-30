@@ -17,8 +17,8 @@ import (
 
 	_ "modernc.org/sqlite"
 
-	"github.com/xlzipx/clone-hero-chart-manager/app/internal/catalog"
-	"github.com/xlzipx/clone-hero-chart-manager/app/internal/model"
+	"github.com/aaronflorey/clone-hero-chart-manager/app/internal/catalog"
+	"github.com/aaronflorey/clone-hero-chart-manager/app/internal/model"
 )
 
 func ptr[T any](v T) *T { return &v }

@@ -1,4 +1,4 @@
-# Building Chart Manager
+# Building Chart Studio
 
 The app is a Go program with a React UI, packaged with
 [MyGo](https://github.com/auron-labs/mygo). The MyGo CLI is pinned in `app/go.mod`, so it
@@ -69,11 +69,8 @@ snapshot younger than a week is kept. `mise run build` runs it for you.
 
 Set `version` in `app/package.json`, then push the matching `v*` tag.
 `.github/workflows/build.yml` builds all three platforms and attaches the files to the
-[GitHub release](https://github.com/xlzipx/clone-hero-chart-manager/releases). Run it by
+[GitHub release](https://github.com/aaronflorey/clone-hero-chart-manager/releases). Run it by
 hand from the Actions tab to get the files as workflow artifacts only.
-
-The release also carries `latest.yml`, through which Windows installs of 1.7 and earlier find
-the new installer.
 
 ### Update keys
 
@@ -118,8 +115,7 @@ app/
   cmd/seedgen/           builds the bundled catalog snapshot
   src/renderer/          React UI
   src/shared/            TypeScript shared by the UI
-  build/                 icons and the Windows installer script
+  build/                 icons
   mygo.config.ts         packaging
 worker/                  Cloudflare Worker that reads full Spotify playlists
-pages/                   landing page (chartmanager.app)
 ```

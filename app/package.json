@@ -1,9 +1,9 @@
 {
-  "name": "chm",
+  "name": "chart-studio",
   "version": "1.7.1",
-  "description": "Clone Hero Chart Manager (CHM): search, download and convert Clone Hero charts from RhythmVerse and Chorus Encore.",
+  "description": "Chart Studio: search, download and convert Clone Hero charts from RhythmVerse and Chorus Encore.",
   "license": "MIT",
-  "author": "ZIPEEK",
+  "author": "aaronflorey",
   "scripts": {
     "build": "vite build",
     "typecheck": "tsc"

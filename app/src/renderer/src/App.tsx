@@ -900,7 +900,6 @@ export function App(): JSX.Element {
 
   return (
     <div className="app">
-      <div className="noise-overlay" aria-hidden="true" />
       <div className="workspace">
         <Sidebar />
         <main className="content">
@@ -936,7 +935,7 @@ export function App(): JSX.Element {
                         <span className="chk__box">
                           <Icon name="check" size={12} />
                         </span>
-                        <span className="chk__label">All</span>
+                        <span className="chk__label">Select all</span>
                       </label>
                     ) : null}
                     <span className="resultsbar__count">
@@ -957,7 +956,10 @@ export function App(): JSX.Element {
                       ) : deep ? (
                         // Deep režim: počítáme SHODY po filtru, ne surové výsledky serveru.
                         <>
-                          <strong>{filteredAll.length}</strong> matching songs
+                          <strong>
+                            {filteredAll.length.toLocaleString("en-US")}
+                          </strong>{" "}
+                          matching songs
                           {query ? (
                             <>
                               {" for "}
@@ -965,7 +967,8 @@ export function App(): JSX.Element {
                             </>
                           ) : null}{" "}
                           <span className="resultsbar__scan">
-                            (filtered from {totalFiltered}
+                            (filtered from{" "}
+                            {totalFiltered.toLocaleString("en-US")}
                             {deepLoading
                               ? `, scanning ${deepScannedPages}/${deepTotalPages}…`
                               : ""}
@@ -974,8 +977,12 @@ export function App(): JSX.Element {
                         </>
                       ) : (
                         <>
-                          <strong>{resultCount || totalFiltered}</strong>{" "}
-                          results found
+                          <strong>
+                            {(resultCount || totalFiltered).toLocaleString(
+                              "en-US"
+                            )}
+                          </strong>{" "}
+                          results
                           {query ? (
                             <>
                               {" for "}

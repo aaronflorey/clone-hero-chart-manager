@@ -5,7 +5,7 @@ import { Icon } from "./Icon";
 import { fmtDate, renderNotes } from "./WhatsNew";
 
 const RELEASES_PAGE =
-  "https://github.com/xlzipx/clone-hero-chart-manager/releases";
+  "https://github.com/aaronflorey/clone-hero-chart-manager/releases";
 
 // Poznámky k nainstalované verzi: načtou se dopředu při startu appky
 // (`preloadReleaseNotes` z App) a drží se tu, takže Nastavení → Updates je
@@ -33,19 +33,19 @@ export function preloadReleaseNotes(): Promise<ReleaseNotes | null> {
 
 /**
  * Poznámky k vydání přímo v Nastavení → Updates. Nainstalovaná verze je vidět
- * hned (zvýrazněná), zbytek aktuální řady (např. 1.6.0 → 1.6.5) se stáhne až
- * po rozbalení časové osy. Data = GitHub Releases (jako okno „What's new").
+ * hned, zbytek aktuální řady (např. 1.6.0 → 1.6.5) po rozbalení. Data = GitHub
+ * Releases (jako okno „What's new").
  */
 export function UpdateNotes({ version }: { version: string }): JSX.Element {
   const [current, setCurrent] = useState<ReleaseNotes | null | undefined>(
-    currentCache
+    currentCache ?? undefined
   );
 
   const [rest, setRest] = useState<ReleaseNotes[] | null>(null);
   const [open, setOpen] = useState(false);
 
   useEffect(() => {
-    if (currentCache) {
+    if (currentCache || current !== undefined) {
       return;
     }
 
@@ -59,11 +59,16 @@ export function UpdateNotes({ version }: { version: string }): JSX.Element {
     return () => {
       cancelled = true;
     };
-  }, []);
+  }, [current]);
 
-  // Starší vydání řady se stahují až na rozbalení (a jen jednou).
+  const parts = (version || "").split(".");
+  const series = parts.slice(0, 2).join(".");
+  // x.y.0 je první vydání řady → nic staršího v ní není.
+  const hasEarlier = Number(parts[2]) > 0;
+
+  // Starší vydání řady: jejich počet je vidět i před rozbalením.
   useEffect(() => {
-    if (!open || rest !== null) {
+    if (!hasEarlier || !current || rest !== null) {
       return;
     }
 
@@ -80,12 +85,7 @@ export function UpdateNotes({ version }: { version: string }): JSX.Element {
     return () => {
       cancelled = true;
     };
-  }, [open, rest, version]);
-
-  const parts = (version || "").split(".");
-  const series = parts.slice(0, 2).join(".");
-  // x.y.0 je první vydání řady → nic staršího v ní není.
-  const hasEarlier = Number(parts[2]) > 0;
+  }, [hasEarlier, current, rest, version]);
 
   return (
     <section className="stcard stnotes">
@@ -93,22 +93,22 @@ export function UpdateNotes({ version }: { version: string }): JSX.Element {
         <h3 className="stcard__title">Release notes</h3>
         <button
           type="button"
-          className="linkbtn stnotes__gh"
+          className="stnotes__gh"
           onClick={() => window.api.openExternal(RELEASES_PAGE)}
         >
-          All releases on GitHub
+          All releases on GitHub <Icon name="external" size={12} />
         </button>
       </div>
 
       {current === undefined ? (
-        <div className="stnotes__cur stnotes__cur--loading">
+        <div className="stnotes__loading">
           <span className="stnotes__skel" style={{ width: "30%" }} />
           <span className="stnotes__skel" style={{ width: "85%" }} />
           <span className="stnotes__skel" style={{ width: "70%" }} />
         </div>
       ) : current ? (
         <>
-          <article className="stnotes__cur">
+          <article>
             <div className="stnotes__relhead">
               <span className="stnotes__ver">v{current.version}</span>
               <span className="stnotes__tag">Installed</span>
@@ -116,11 +116,11 @@ export function UpdateNotes({ version }: { version: string }): JSX.Element {
                 <span className="stnotes__date">{fmtDate(current.date)}</span>
               ) : null}
             </div>
-            <div className="wn__body stnotes__body">
+            <div className="stnotes__body">
               {current.body.trim() ? (
                 renderNotes(current.body)
               ) : (
-                <p className="wn__p wn__muted">No release notes.</p>
+                <p className="wn__p">No release notes.</p>
               )}
             </div>
           </article>
@@ -133,7 +133,7 @@ export function UpdateNotes({ version }: { version: string }): JSX.Element {
                 aria-expanded={open}
                 onClick={() => setOpen((o) => !o)}
               >
-                <span className="stnotes__toggletext">
+                <span>
                   Everything in v{series}
                   {rest?.length ? (
                     <span className="stnotes__count">
@@ -150,7 +150,7 @@ export function UpdateNotes({ version }: { version: string }): JSX.Element {
               >
                 <div className="stnotes__rollinner">
                   {rest === null ? (
-                    <div className="stnotes__cur stnotes__cur--loading">
+                    <div className="stnotes__loading">
                       <span
                         className="stnotes__skel"
                         style={{ width: "25%" }}
@@ -165,26 +165,22 @@ export function UpdateNotes({ version }: { version: string }): JSX.Element {
                       />
                     </div>
                   ) : rest.length ? (
-                    <ol className="stnotes__timeline">
+                    <ol className="stnotes__earlier">
                       {rest.map((r) => (
-                        <li key={r.version} className="stnotes__item">
+                        <li key={r.version}>
                           <div className="stnotes__relhead">
-                            <span className="stnotes__ver stnotes__ver--sm">
-                              v{r.version}
-                            </span>
+                            <span className="stnotes__ver">v{r.version}</span>
                             {fmtDate(r.date) ? (
                               <span className="stnotes__date">
                                 {fmtDate(r.date)}
                               </span>
                             ) : null}
                           </div>
-                          <div className="wn__body stnotes__body">
+                          <div className="stnotes__body">
                             {r.body.trim() ? (
                               renderNotes(r.body)
                             ) : (
-                              <p className="wn__p wn__muted">
-                                No release notes.
-                              </p>
+                              <p className="wn__p">No release notes.</p>
                             )}
                           </div>
                         </li>
@@ -201,10 +197,20 @@ export function UpdateNotes({ version }: { version: string }): JSX.Element {
           ) : null}
         </>
       ) : (
-        <p className="stnotes__empty">
-          Release notes couldn't be loaded. Check your connection, or read them
-          on GitHub.
-        </p>
+        <div className="stnotes__failed">
+          <Icon name="alertCircle" size={16} />
+          <p>
+            Release notes couldn't be loaded. Check your connection, or read
+            them on GitHub.
+          </p>
+          <button
+            type="button"
+            className="btn-secondary"
+            onClick={() => setCurrent(undefined)}
+          >
+            Try again
+          </button>
+        </div>
       )}
     </section>
   );

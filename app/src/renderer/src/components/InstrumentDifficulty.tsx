@@ -37,14 +37,7 @@ export function InstrumentDifficulty({ difficulties }: Props): JSX.Element {
                   <span
                     key={i}
                     className={`dot ${on ? "dot--on" : ""}`}
-                    style={
-                      on
-                        ? {
-                            background: inst.color,
-                            boxShadow: `0 0 6px ${inst.color}77`,
-                          }
-                        : undefined
-                    }
+                    style={on ? { background: inst.color } : undefined}
                   />
                 );
               })}

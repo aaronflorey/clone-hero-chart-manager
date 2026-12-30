@@ -14,10 +14,10 @@ import (
 
 	"github.com/auron-labs/mygo"
 
-	"github.com/xlzipx/clone-hero-chart-manager/app/internal/config"
-	"github.com/xlzipx/clone-hero-chart-manager/app/internal/desktop"
-	"github.com/xlzipx/clone-hero-chart-manager/app/internal/library"
-	"github.com/xlzipx/clone-hero-chart-manager/app/internal/model"
+	"github.com/aaronflorey/clone-hero-chart-manager/app/internal/config"
+	"github.com/aaronflorey/clone-hero-chart-manager/app/internal/desktop"
+	"github.com/aaronflorey/clone-hero-chart-manager/app/internal/library"
+	"github.com/aaronflorey/clone-hero-chart-manager/app/internal/model"
 )
 
 // Settings reads and changes the settings, with the file dialogs that fill
@@ -122,7 +122,7 @@ var settingsFilters = []mygo.FileFilter{{Name: "Settings", Extensions: []string{
 // Export backs the settings up to a file the user chooses. It reports false if
 // the user cancels.
 func (s *Settings) Export(ctx context.Context) (bool, error) {
-	name := "chart-manager-settings.json"
+	name := "chart-studio-settings.json"
 	if documents, err := mygo.App.Path(mygo.PathDocuments); err == nil {
 		name = filepath.Join(documents, name)
 	}
@@ -156,7 +156,7 @@ func exportSettings(c model.AppConfig) ([]byte, error) {
 	return json.Marshal(backup, jsontext.WithIndent("  "), jsontext.AllowInvalidUTF8(true))
 }
 
-var errNotBackup = errors.New("That file is not a Chart Manager settings backup.")
+var errNotBackup = errors.New("That file is not a Chart Studio settings backup.")
 
 // Import restores a backup the user chooses. It returns null if the user
 // cancels.

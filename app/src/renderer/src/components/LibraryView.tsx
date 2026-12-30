@@ -165,10 +165,10 @@ const NAME_COLLATOR = new Intl.Collator(undefined, {
 let lastCwd = "";
 let lastExtFolders: ExtraFolderInfo[] = [];
 
-/** Výška karty v pohledu Cards (pevná, viz .lv__list--cards > .lvcard v CSS);
+/** Výška karty v pohledu Cards (pevná, viz .lv__list .song v library.css);
  *  s nastavením „Compact rows" nižší, stejně jako řádky hledání. */
 const CARD_ROW = 98;
-const CARD_ROW_COMPACT = 60;
+const CARD_ROW_COMPACT = 58;
 
 /** Od kolika položek se karty virtualizují, a kolik karet navíc nad/pod výřezem. */
 const VIRT_MIN = 120;
@@ -2228,7 +2228,7 @@ export function LibraryView(): JSX.Element {
       <aside className="lv__tree" aria-label="Library folders">
         {/* Nástroje nahoře, ať nejsou pod dlouhým seznamem složek. */}
         <div className="lv__treesec">
-          <div className="lv__treelabel lv__treelabel--tools">Tools</div>
+          <div className="lv__treelabel">Tools</div>
           {TOOLS.map((t) => (
             <button
               key={t.id}
@@ -2244,9 +2244,7 @@ export function LibraryView(): JSX.Element {
         {/* Další složky s charty mimo Songs (archiv na jiném disku…). Procházejí
             se stejně jako Songs; Copy to… / Move to… míří do Songs. */}
         <div className="lv__treesec">
-          <div className="lv__treelabel lv__treelabel--other">
-            Other folders
-          </div>
+          <div className="lv__treelabel">Other folders</div>
           {extFolders.map((f) => (
             <button
               key={f.id}
@@ -2269,7 +2267,7 @@ export function LibraryView(): JSX.Element {
           ))}
           <button
             type="button"
-            className="lv__titem lv__titem--add"
+            className="lv__titem"
             onClick={() => void addExtFolder()}
             title="Browse another folder with charts, like an archive on another drive"
           >
@@ -2278,7 +2276,7 @@ export function LibraryView(): JSX.Element {
           </button>
         </div>
         <div className="lv__treesec">
-          <div className="lv__treelabel lv__treelabel--songs">Songs</div>
+          <div className="lv__treelabel">Songs</div>
           <button
             type="button"
             className={`lv__titem ${!tool && flat ? "lv__titem--on" : ""}`}
@@ -2291,8 +2289,9 @@ export function LibraryView(): JSX.Element {
             <Icon name="note" size={15} className="lv__tfolder" />
             <span className="lv__tname">All songs</span>
             <span className="lv__tcount">
-              {Object.values(rootCounts).reduce((a, b) => a + b, rootSongs) ||
-                ""}
+              {Object.values(rootCounts)
+                .reduce((a, b) => a + b, rootSongs)
+                .toLocaleString("en-US")}
             </span>
           </button>
           <button
@@ -2305,7 +2304,9 @@ export function LibraryView(): JSX.Element {
           >
             <Icon name="folder" size={15} className="lv__tfolder" />
             <span className="lv__tname">All folders</span>
-            <span className="lv__tcount">{rootDirs.length}</span>
+            <span className="lv__tcount">
+              {rootDirs.length.toLocaleString("en-US")}
+            </span>
           </button>
           {rootDirs.map((d) => (
             <button
@@ -2326,7 +2327,9 @@ export function LibraryView(): JSX.Element {
             >
               <Icon name="folder" size={15} className="lv__tfolder" />
               <ScrollName text={d.name} />
-              <span className="lv__tcount">{rootCounts[d.name] ?? ""}</span>
+              <span className="lv__tcount">
+                {rootCounts[d.name]?.toLocaleString("en-US")}
+              </span>
             </button>
           ))}
         </div>
@@ -2380,7 +2383,7 @@ export function LibraryView(): JSX.Element {
         {/* Dva řádky: cesta + akce se složkou nahoře, hledání / řazení / pohled
             dole. Spodní řádek se na úzkém okně zalomí, nic se neschová pod panel. */}
         <div className="lv__bar">
-          <div className="lv__barrow lv__barrow--path">
+          <div className="lv__barrow">
             <button
               className="lib__btn lib__btn--icon"
               onClick={() => void load(segments.slice(0, -1).join("/"))}
@@ -2389,7 +2392,7 @@ export function LibraryView(): JSX.Element {
             >
               <Icon name="chevronLeft" size={15} />
             </button>
-            <div className="lib__crumbs lv__crumbs" ref={crumbsRef}>
+            <div className="lv__crumbs" ref={crumbsRef}>
               <button
                 className="crumb"
                 onClick={() => void load(inExt ? segments[0] : "")}
@@ -2504,7 +2507,7 @@ export function LibraryView(): JSX.Element {
                 ))}
               </select>
               <button
-                className="lib__sortdir"
+                className="lib__btn lib__btn--icon"
                 title={
                   sortDir === 1
                     ? "Ascending — click for descending"
@@ -2514,7 +2517,7 @@ export function LibraryView(): JSX.Element {
               >
                 <Icon
                   name="caret"
-                  size={12}
+                  size={15}
                   style={{
                     transform: sortDir === 1 ? "rotate(180deg)" : "none",
                   }}
@@ -2522,9 +2525,7 @@ export function LibraryView(): JSX.Element {
               </button>
             </div>
             <button
-              className={`lib__btn lv__filtersbtn ${filtersOpen ? "lib__btn--on" : ""} ${
-                filtersOpen || activeFilterCount ? "lv__filtersbtn--lit" : ""
-              }`}
+              className={`lib__btn ${filtersOpen ? "lib__btn--on" : ""}`}
               onClick={() => {
                 setFiltersOpen((v) => !v);
                 // Seznam jen po dobu vysouvání na vlastní vrstvě (plynulá roleta);
@@ -2546,14 +2547,15 @@ export function LibraryView(): JSX.Element {
                 <span className="lv__fcount">{activeFilterCount}</span>
               ) : null}
             </button>
-            {/* Se zapnutými filtry vyjede vedle tlačítka Filters jejich vymazání. */}
             {activeFilterCount ? (
               <button
                 type="button"
-                className="lib__btn lv__fclearbtn"
+                className="lib__btn lib__btn--icon"
+                title="Clear filters"
+                aria-label="Clear filters"
                 onClick={() => setFilters(NO_FILTERS)}
               >
-                <Icon name="close" size={13} /> Clear filters
+                <Icon name="close" size={15} />
               </button>
             ) : null}
             <div className="lv__seg" role="group" aria-label="View">
@@ -2608,7 +2610,7 @@ export function LibraryView(): JSX.Element {
                         <Icon
                           name={i.icon}
                           size={15}
-                          color={on ? i.color : undefined}
+                          color={on ? undefined : i.color}
                         />{" "}
                         {i.label}
                       </button>
@@ -2619,7 +2621,7 @@ export function LibraryView(): JSX.Element {
                   Shows songs with every selected instrument.
                 </span>
               </div>
-              <div className="lv__fgroup lv__fgroup--range">
+              <div className="lv__fgroup">
                 <span className="lv__flabel">Intensity</span>
                 <div className="lv__range">
                   <select
@@ -2682,7 +2684,7 @@ export function LibraryView(): JSX.Element {
                         <button
                           key={l.id}
                           type="button"
-                          className={`lv__chip lv__chip--lv-${l.id} ${on ? "lv__chip--on" : ""}`}
+                          className={`lv__chip ${on ? "lv__chip--on" : ""}`}
                           aria-pressed={on}
                           onClick={() =>
                             setFilters((f) => ({
@@ -2709,7 +2711,7 @@ export function LibraryView(): JSX.Element {
                           <span className="lv__chipsep" aria-hidden="true" />
                           <button
                             type="button"
-                            className={`lv__chip lv__chip--lv-x ${filters.expertOnly ? "lv__chip--on" : ""}`}
+                            className={`lv__chip ${filters.expertOnly ? "lv__chip--on" : ""}`}
                             aria-pressed={filters.expertOnly}
                             title="Only charts with no easier difficulty than Expert"
                             onClick={() =>
@@ -2739,19 +2741,25 @@ export function LibraryView(): JSX.Element {
                 <div className="lv__chips">
                   <button
                     type="button"
-                    className={`lv__chip lv__chip--warn ${filters.broken ? "lv__chip--on" : ""}`}
+                    className={`lv__chip ${filters.broken ? "lv__chip--on" : ""}`}
                     aria-pressed={filters.broken}
                     onClick={() =>
                       setFilters((f) => ({ ...f, broken: !f.broken }))
                     }
                   >
-                    <Icon name="alert" size={14} /> Broken songs
+                    <Icon
+                      name="alert"
+                      size={14}
+                      color={
+                        filters.broken ? undefined : "var(--color-status-warn)"
+                      }
+                    />{" "}
+                    Broken songs
                     {brokenCount ? ` (${brokenCount})` : ""}
                   </button>
                 </div>
               </div>
-              {/* Druhý řádek mřížky: textová pole pod sloupci prvního řádku. */}
-              <div className="lv__fgroup">
+              <div className="lv__fgroup lv__fgroup--text">
                 <span className="lv__flabel">Artist</span>
                 <LibFilterInput
                   label="Artist"
@@ -2760,7 +2768,7 @@ export function LibraryView(): JSX.Element {
                   onChange={(v) => setFilters((f) => ({ ...f, artist: v }))}
                 />
               </div>
-              <div className="lv__fgroup">
+              <div className="lv__fgroup lv__fgroup--text">
                 <span className="lv__flabel">Album</span>
                 <LibFilterInput
                   label="Album"
@@ -2769,7 +2777,7 @@ export function LibraryView(): JSX.Element {
                   onChange={(v) => setFilters((f) => ({ ...f, album: v }))}
                 />
               </div>
-              <div className="lv__fgroup">
+              <div className="lv__fgroup lv__fgroup--text">
                 <span className="lv__flabel">Charter</span>
                 <LibFilterInput
                   label="Charter"
@@ -2779,14 +2787,16 @@ export function LibraryView(): JSX.Element {
                 />
               </div>
               {/* Souhrn panelu: kolik písní filtrům odpovídá (vymazání je u tlačítka Filters). */}
-              <div className="lv__fgroup lv__fsum">
+              <div className="lv__fgroup">
                 <span className="lv__flabel">Matches</span>
-                <div className="lv__fsumrow">
-                  <span className="lv__fsumcount">
-                    <b>{visible.filter((i) => i.kind === "song").length}</b> of{" "}
-                    {songCount} songs
-                  </span>
-                </div>
+                <span className="lv__fsumcount">
+                  <b>
+                    {visible
+                      .filter((i) => i.kind === "song")
+                      .length.toLocaleString("en-US")}
+                  </b>{" "}
+                  of {songCount.toLocaleString("en-US")} songs
+                </span>
                 {metaFilter || infoLoading ? (
                   <span className="lv__fhint">
                     {metaFilter ? "Including subfolders." : ""}
@@ -2816,13 +2826,19 @@ export function LibraryView(): JSX.Element {
           </div>
         ) : null}
 
-        {error ? <div className="lib__error">⚠ {error}</div> : null}
+        {error ? (
+          <div className="lib__error">
+            <Icon name="alert" size={14} /> {error}
+          </div>
+        ) : null}
 
         {checked.size > 0 ? (
           // Stejné akce má pravý panel, takže se lišta schová; na užším okně,
-          // kde panel není, zůstane (viz styles.css).
-          <div className="lv__bulk lv__bulk--multi">
-            <span className="lv__bulkcount">{checked.size} selected</span>
+          // kde panel není, zůstane (viz library.css).
+          <div className="lv__bulk">
+            <span className="lv__bulkcount">
+              {checked.size.toLocaleString("en-US")} selected
+            </span>
             <button className="lib__btn" onClick={openRename}>
               <Icon name="charter" size={14} /> Rename…
             </button>
@@ -2841,16 +2857,8 @@ export function LibraryView(): JSX.Element {
                 <Icon name="note" size={14} /> Add to setlist
               </button>
             )}
-            <button className="lib__btn lv__danger" onClick={openDelete}>
+            <button className="lib__btn" onClick={openDelete}>
               <Icon name="trash" size={14} /> Delete
-            </button>
-            <div className="lib__spacer" />
-            <button
-              className="lv__link"
-              type="button"
-              onClick={() => setChecked(new Set())}
-            >
-              Clear selection
             </button>
           </div>
         ) : null}
@@ -2912,12 +2920,9 @@ export function LibraryView(): JSX.Element {
                   );
                 })}
               </span>
-              <span />
-              <span />
             </>
           ) : (
             <>
-              <span />
               <button
                 type="button"
                 className={`lv__hname ${sortKey === "name" ? "on" : ""}`}
@@ -2926,14 +2931,13 @@ export function LibraryView(): JSX.Element {
                 Name
                 <SortArrow on={sortKey === "name"} dir={sortDir} />
               </button>
-              <span />
             </>
           )}
         </div>
 
         <div
           ref={listRef}
-          className={`lv__list lv__list--${view}`}
+          className="lv__list"
           onScroll={(e) => {
             const st = e.currentTarget.scrollTop;
 
@@ -3036,14 +3040,9 @@ export function LibraryView(): JSX.Element {
 
               return (
                 <>
-                  <div
-                    className="lv__vspace"
-                    style={{ height: start * cardRow }}
-                    aria-hidden="true"
-                  />
+                  <div style={{ height: start * cardRow }} aria-hidden="true" />
                   {rows}
                   <div
-                    className="lv__vspace"
                     style={{ height: (visible.length - end) * cardRow }}
                     aria-hidden="true"
                   />
@@ -3056,15 +3055,17 @@ export function LibraryView(): JSX.Element {
         <div className="lib__actions">
           <span className="lib__selinfo">
             {visible.length === items.length
-              ? `${items.length} items`
-              : `${visible.length} of ${items.length} items`}
-            {checked.size ? ` · ${checked.size} selected` : ""}
+              ? `${items.length.toLocaleString("en-US")} ${items.length === 1 ? "item" : "items"}`
+              : `${visible.length.toLocaleString("en-US")} of ${items.length.toLocaleString("en-US")} items`}
+            {checked.size
+              ? ` · ${checked.size.toLocaleString("en-US")} selected`
+              : ""}
             {clip ? ` · ${clip.items.length} on clipboard (${clip.op})` : ""}
           </span>
           {checked.size ? (
             <button
               type="button"
-              className="lv__link lv__clearsel"
+              className="lv__link"
               onClick={() => setChecked(new Set())}
             >
               Clear selection
@@ -3142,8 +3143,8 @@ export function LibraryView(): JSX.Element {
           ) : null}
           <span className="lib__hint">
             {IS_MAC
-              ? "Right-click for actions · ⌘A · ⌘C/X/V · ⌘⌫ · ↩"
-              : "Right-click for actions · Ctrl+A · Ctrl+C/X/V · Del · F2"}
+              ? "Right-click for actions · ⌘A · ⌘⌫ · ↩"
+              : "Right-click for actions · Ctrl+A · Del · F2"}
           </span>
         </div>
       </section>
@@ -3158,7 +3159,9 @@ export function LibraryView(): JSX.Element {
               )}
               infos={infos}
             />
-            <div className="lv__dlabel">{checked.size} items selected</div>
+            <div className="lv__dlabel">
+              {checked.size.toLocaleString("en-US")} items selected
+            </div>
             <PanelActions
               primary={
                 checkedBroken.length
@@ -3231,7 +3234,7 @@ export function LibraryView(): JSX.Element {
           />
         ) : (
           <div className="lv__dempty">
-            <Icon name="note" size={26} />
+            <Icon name="note" size={20} />
             <span>Pick a song to see its album art, details and actions.</span>
           </div>
         )}
@@ -3536,82 +3539,68 @@ export function LibraryView(): JSX.Element {
           onMouseDown={(e) => e.target === e.currentTarget && setDialog(null)}
         >
           <div className="lib__dialog">
-            {dialog.type === "delete" ? (
-              <>
-                {config?.deleteMode === "permanent" ? (
+            <div className="lib__dialog-body">
+              {dialog.type !== "delete" ? (
+                <>
                   <p>
-                    Permanently delete{" "}
-                    {dialog.names.length === 1 ? (
-                      <strong>{dialog.names[0]}</strong>
-                    ) : (
-                      `${dialog.names.length} items`
-                    )}
-                    ? {dialog.names.length === 1 ? "It" : "They"} won’t go to
-                    the {IS_MAC ? "Trash" : "Recycle Bin"} and can’t be
-                    restored.
+                    {dialog.type === "new" ? "New folder name" : "Rename to"}
                   </p>
-                ) : (
-                  <p>
-                    Move{" "}
-                    {dialog.names.length === 1 ? (
-                      <strong>{dialog.names[0]}</strong>
-                    ) : (
-                      `${dialog.names.length} items`
-                    )}{" "}
-                    to the {IS_MAC ? "Trash" : "Recycle Bin"}? You can restore{" "}
-                    {dialog.names.length === 1 ? "it" : "them"} from there.
-                  </p>
-                )}
-                <div className="lib__dialog-foot">
-                  <button
-                    className="btn-secondary"
-                    onClick={() => setDialog(null)}
-                  >
-                    Cancel
-                  </button>
-                  <button
-                    className="btn-primary"
-                    autoFocus
-                    onClick={() => void confirmDialog()}
-                  >
-                    Delete
-                  </button>
-                </div>
-              </>
-            ) : (
-              <>
-                <p>{dialog.type === "new" ? "New folder name" : "Rename to"}</p>
-                <input
-                  autoFocus
-                  value={dialogValue}
-                  onChange={(e) => setDialogValue(e.target.value)}
-                  onKeyDown={(e) => {
-                    if (e.key === "Enter") {
-                      e.stopPropagation();
-
-                      if (dialogValue.trim()) {
-                        void confirmDialog();
-                      }
+                  <input
+                    className="lv__finput"
+                    aria-label={
+                      dialog.type === "new" ? "New folder name" : "Rename to"
                     }
-                  }}
-                />
-                <div className="lib__dialog-foot">
-                  <button
-                    className="btn-secondary"
-                    onClick={() => setDialog(null)}
-                  >
-                    Cancel
-                  </button>
-                  <button
-                    className="btn-primary"
-                    disabled={!dialogValue.trim()}
-                    onClick={() => void confirmDialog()}
-                  >
-                    OK
-                  </button>
-                </div>
-              </>
-            )}
+                    autoFocus
+                    value={dialogValue}
+                    onChange={(e) => setDialogValue(e.target.value)}
+                    onKeyDown={(e) => {
+                      if (e.key === "Enter") {
+                        e.stopPropagation();
+
+                        if (dialogValue.trim()) {
+                          void confirmDialog();
+                        }
+                      }
+                    }}
+                  />
+                </>
+              ) : config?.deleteMode === "permanent" ? (
+                <p>
+                  Permanently delete{" "}
+                  {dialog.names.length === 1 ? (
+                    <strong>{dialog.names[0]}</strong>
+                  ) : (
+                    `${dialog.names.length} items`
+                  )}
+                  ? {dialog.names.length === 1 ? "It" : "They"} won’t go to the{" "}
+                  {IS_MAC ? "Trash" : "Recycle Bin"} and can’t be restored.
+                </p>
+              ) : (
+                <p>
+                  Move{" "}
+                  {dialog.names.length === 1 ? (
+                    <strong>{dialog.names[0]}</strong>
+                  ) : (
+                    `${dialog.names.length} items`
+                  )}{" "}
+                  to the {IS_MAC ? "Trash" : "Recycle Bin"}? You can restore{" "}
+                  {dialog.names.length === 1 ? "it" : "them"} from there.
+                </p>
+              )}
+            </div>
+            <div className="lib__dialog-foot">
+              <button
+                className="btn-primary"
+                autoFocus={dialog.type === "delete"}
+                disabled={dialog.type !== "delete" && !dialogValue.trim()}
+                onClick={() => void confirmDialog()}
+              >
+                {dialog.type === "delete" ? "Delete" : "OK"}
+              </button>
+              <button className="btn-secondary" onClick={() => setDialog(null)}>
+                Cancel
+              </button>
+            </div>
           </div>
         </div>
       ) : null}
@@ -3768,7 +3757,7 @@ const LibRow = memo(
     cut: boolean;
     h: RowHandlers;
   }): JSX.Element => {
-    const cls = `lvrow ${focused ? "lvrow--focus song--selected" : ""} ${checked ? "song--checked lvrow--checked" : ""} ${cut ? "lvrow--cut" : ""}`;
+    const cls = `lvrow ${focused ? "lvrow--focus song--selected" : ""} ${checked ? "song--checked" : ""} ${cut ? "lvrow--cut" : ""}`;
 
     const check = (
       <div className="song__check">
@@ -3814,10 +3803,7 @@ const LibRow = memo(
 
     if (view === "list") {
       return (
-        <div
-          className={`lvli ${cls} ${it.kind === "broken" ? "lvli--broken" : ""}`}
-          {...common}
-        >
+        <div className={`lvli ${cls}`} {...common}>
           {check}
           <Icon
             // Ikona podle toho, čím položka je: píseň (složka i .sng) = nota, složka
@@ -3831,9 +3817,12 @@ const LibRow = memo(
                     ? "folder"
                     : "file"
             }
-            size={17}
-            color={it.kind === "song" ? "var(--accent)" : undefined}
-            className={it.kind === "folder" ? "lvfolder-ico" : undefined}
+            size={14}
+            color={
+              it.kind === "folder" || it.kind === "broken"
+                ? "var(--color-status-warn)"
+                : undefined
+            }
           />
           <span className="lvli__name">
             {it.dir ? <span className="lvli__dir">{it.dir}/</span> : null}
@@ -3841,22 +3830,22 @@ const LibRow = memo(
           </span>
           {it.kind === "broken" ? (
             <span className="lib__tag lvtag-broken" title={problemOf(it).hint}>
-              {problemOf(it).badge.toLowerCase()}
+              {problemOf(it).badge}
             </span>
           ) : it.kind === "song" ? (
             <span
               className="lib__tag"
               title={it.isSng ? "Single-file chart (.sng)" : "Song folder"}
             >
-              {it.isSng ? "sng" : "song"}
+              {it.isSng ? "SNG" : "SONG"}
             </span>
           ) : it.kind === "folder" ? (
             count && count > 0 ? (
-              <span className="lib__tag lib__tag--count">
-                {count} {count === 1 ? "song" : "songs"}
+              <span className="lib__tag">
+                {count.toLocaleString("en-US")} {count === 1 ? "song" : "songs"}
               </span>
             ) : (
-              <span className="lib__tag lib__tag--dir">folder</span>
+              <span className="lib__tag">Folder</span>
             )
           ) : (
             <span />
@@ -3867,11 +3856,7 @@ const LibRow = memo(
 
     if (it.kind === "broken") {
       return (
-        <div
-          className={`song lvcard lvcard--plain lvcard--broken ${cls}`}
-          {...common}
-          title={problemOf(it).hint}
-        >
+        <div className={`song ${cls}`} {...common} title={problemOf(it).hint}>
           {check}
           <div className="song__art lvart-icon lvart-broken">
             <Icon name="alert" size={26} />
@@ -3880,7 +3865,7 @@ const LibRow = memo(
             <div className="song__title" title={it.name}>
               {it.label}
             </div>
-            <div className="song__artist lvbroken-sub">
+            <div className="song__artist">
               {problemOf(it).sub}
               {it.dir ? (
                 <span className="lvbroken-dir"> · in {it.dir}</span>
@@ -3903,7 +3888,6 @@ const LibRow = memo(
               Fix it
             </button>
           </div>
-          <span />
           <button
             className="lvkebab"
             type="button"
@@ -3918,14 +3902,10 @@ const LibRow = memo(
 
     if (it.kind !== "song") {
       return (
-        <div className={`song lvcard lvcard--plain ${cls}`} {...common}>
+        <div className={`song ${cls}`} {...common}>
           {check}
           <div className="song__art lvart-icon">
-            <Icon
-              name={it.kind === "folder" ? "folder" : "file"}
-              size={24}
-              className={it.kind === "folder" ? "lvfolder-ico" : undefined}
-            />
+            <Icon name={it.kind === "folder" ? "folder" : "file"} size={24} />
           </div>
           <div className="song__main">
             <div className="song__title" title={it.name}>
@@ -3935,11 +3915,10 @@ const LibRow = memo(
               {it.kind === "folder"
                 ? count === undefined
                   ? "Folder"
-                  : `${count} ${count === 1 ? "song" : "songs"}`
+                  : `${count.toLocaleString("en-US")} ${count === 1 ? "song" : "songs"}`
                 : "File"}
             </div>
           </div>
-          <span />
           <span />
           <button
             className="lvkebab"
@@ -3957,7 +3936,7 @@ const LibRow = memo(
 
     return (
       <div
-        className={`song lvcard ${cls}`}
+        className={`song ${cls}`}
         data-thumb={it.isSng ? undefined : it.rel}
         ref={h.observe}
         {...common}
@@ -4009,8 +3988,8 @@ const LibRow = memo(
               </span>
             )}
             {info?.album ? (
-              <span className="song__album">
-                {" - "}
+              <span>
+                {" · "}
                 <button
                   type="button"
                   className="song__artistlink"
@@ -4030,9 +4009,7 @@ const LibRow = memo(
                 </button>
               </span>
             ) : null}
-            {info?.year ? (
-              <span className="song__year"> · {info.year}</span>
-            ) : null}
+            {info?.year ? <span> · {info.year}</span> : null}
           </div>
           <div className="song__meta">
             {info?.lengthSeconds ? (
@@ -4063,10 +4040,9 @@ const LibRow = memo(
             ) : null}
           </div>
         </div>
-        <div className="song__diffs">
+        <div>
           <InstrumentDifficulty difficulties={info?.difficulties ?? {}} />
         </div>
-        <span />
         <button
           className="lvkebab"
           type="button"
@@ -4212,16 +4188,16 @@ function DetailPanel({
             onClick={onFix}
             title="Search the database for this song and replace the folder with a fresh download"
           >
-            <Icon name="download" size={13} /> Fix it
+            <Icon name="download" size={14} /> Fix it
           </button>
           <button className="btn-secondary" onClick={onOpen}>
             Open folder
           </button>
           <button className="btn-secondary" onClick={onReveal}>
-            {IS_MAC ? "Show in Finder" : "Show in Explorer"}
+            {IS_MAC ? "Show in Finder" : "Show in files"}
           </button>
-          <button className="btn-secondary lv__danger" onClick={onDelete}>
-            <Icon name="trash" size={13} /> Delete folder
+          <button className="btn-secondary" onClick={onDelete}>
+            Delete folder
           </button>
         </div>
       </div>
@@ -4243,7 +4219,7 @@ function DetailPanel({
           {it.kind === "folder"
             ? count === undefined
               ? "Folder"
-              : `${count} ${count === 1 ? "song" : "songs"}`
+              : `${count.toLocaleString("en-US")} ${count === 1 ? "song" : "songs"}`
             : "File"}
         </div>
         <div className="lv__dlabel">
@@ -4570,16 +4546,15 @@ function CoverStack({
                 opacity: hidden ? 0 : 1,
                 transform:
                   k < 0
-                    ? "translate(-18%, 14%) rotateY(-12deg) scale(1.04)"
-                    : `translate(${k * 12}%, ${-k * 10}%) rotateY(-12deg) scale(${1 - k * 0.07})`,
-                filter: `brightness(${1 - Math.max(0, Math.min(k, STACK_DEPTH)) * 0.17})`,
+                    ? "translate(-18%, 14%) scale(1.04)"
+                    : `translate(${k * 12}%, ${-k * 10}%) scale(${1 - k * 0.07})`,
               }}
             >
               {src ? (
                 <img src={src} alt="" draggable={false} />
               ) : (
                 <div
-                  className={`lvstack__none ${src === undefined ? "lvart-none--loading" : ""}`}
+                  className={`lvart-none ${src === undefined ? "lvart-none--loading" : ""}`}
                 >
                   <Icon name="note" size={34} />
                 </div>
@@ -4697,7 +4672,7 @@ function PanelActions({
     <div className="lv__dactions">
       {primary ? (
         <button className="btn-primary" onClick={primary.onClick}>
-          <Icon name={primary.icon} size={13} /> {primary.label}
+          <Icon name={primary.icon} size={14} /> {primary.label}
         </button>
       ) : null}
       {onPlay ? (
@@ -4705,12 +4680,12 @@ function PanelActions({
           className={primary ? "btn-secondary" : "btn-primary"}
           onClick={onPlay}
         >
-          <Icon name="play" size={13} /> {playLabel}
+          <Icon name="play" size={14} /> {playLabel}
         </button>
       ) : null}
       {onPlaylist ? (
         <button className="btn-secondary" onClick={onPlaylist}>
-          <Icon name="note" size={13} /> Add to setlist
+          <Icon name="note" size={14} /> Add to setlist
         </button>
       ) : null}
       {onUnpack ? (
@@ -4719,7 +4694,7 @@ function PanelActions({
           onClick={onUnpack}
           title="Unpack into a normal song folder, the same as a Song folder download. The .sng file is then deleted."
         >
-          <Icon name="folder" size={13} /> {unpackLabel}
+          <Icon name="folder" size={14} /> {unpackLabel}
         </button>
       ) : null}
       <div className="lv__dactions--grid">
@@ -4730,7 +4705,7 @@ function PanelActions({
         ) : null}
         {onReveal ? (
           <button className="btn-secondary" onClick={onReveal}>
-            {IS_MAC ? "Show in Finder" : "Show in Explorer"}
+            {IS_MAC ? "Show in Finder" : "Show in files"}
           </button>
         ) : null}
         <button className="btn-secondary" onClick={onRename}>
@@ -4742,8 +4717,8 @@ function PanelActions({
         <button className="btn-secondary" onClick={onCopy}>
           Copy to…
         </button>
-        <button className="btn-secondary lv__danger" onClick={onDelete}>
-          <Icon name="trash" size={13} /> Delete
+        <button className="btn-secondary" onClick={onDelete}>
+          Delete
         </button>
       </div>
     </div>

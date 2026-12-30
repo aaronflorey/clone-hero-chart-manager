@@ -15,9 +15,9 @@ import (
 
 	"github.com/djherbis/times"
 
-	"github.com/xlzipx/clone-hero-chart-manager/app/internal/model"
-	"github.com/xlzipx/clone-hero-chart-manager/app/internal/songid"
-	"github.com/xlzipx/clone-hero-chart-manager/app/internal/songmeta"
+	"github.com/aaronflorey/clone-hero-chart-manager/app/internal/model"
+	"github.com/aaronflorey/clone-hero-chart-manager/app/internal/songid"
+	"github.com/aaronflorey/clone-hero-chart-manager/app/internal/songmeta"
 )
 
 const (
@@ -228,6 +228,7 @@ func (l *Library) SongsUnder(rel string) ([]model.PlayerTrack, error) {
 		if info, _, ok := songmeta.ReadInfo(folders[i]); ok {
 			t.Title = cmp.Or(info.Title, t.Title)
 			t.Artist = info.Artist
+			t.LengthSeconds = info.LengthSeconds
 		}
 		tracks[i] = t
 	})

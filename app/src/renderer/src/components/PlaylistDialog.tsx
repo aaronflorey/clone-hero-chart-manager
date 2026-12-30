@@ -63,17 +63,17 @@ export function PlaylistDialog({
 
         {result ? (
           <>
-            <p className="wn__p">
-              Added <strong>{result.added}</strong>, skipped {result.skipped}{" "}
-              already in it
-              {result.missingHash
-                ? `, ${result.missingHash} had no chart file`
-                : ""}
-              . Setlist now has <strong>{result.total}</strong> songs.
-            </p>
-            <p className="field__hint">
-              Open the setlist in Clone Hero to play it.
-            </p>
+            <div className="lib__dialog-body">
+              <p>
+                Added <strong>{result.added}</strong>, skipped {result.skipped}{" "}
+                already in it
+                {result.missingHash
+                  ? `, ${result.missingHash} had no chart file`
+                  : ""}
+                . Setlist now has <strong>{result.total}</strong> songs.
+              </p>
+              <p>Open the setlist in Clone Hero to play it.</p>
+            </div>
             <div className="lib__dialog-foot">
               <button className="btn-primary" onClick={onClose}>
                 Done
@@ -82,66 +82,65 @@ export function PlaylistDialog({
           </>
         ) : (
           <>
-            <label className="metadlg__field">
-              <span>New setlist</span>
-              <div className="field__row">
-                <input
-                  autoFocus
-                  placeholder="e.g. Warm-up set"
-                  value={name}
-                  onChange={(e) => setName(e.target.value)}
-                  onKeyDown={(e) => {
-                    if (e.key === "Enter") {
-                      e.stopPropagation();
+            <div className="lib__dialog-body">
+              <label className="metadlg__field">
+                <span>New setlist</span>
+                <div className="field__row">
+                  <input
+                    autoFocus
+                    placeholder="e.g. Warm-up set"
+                    value={name}
+                    onChange={(e) => setName(e.target.value)}
+                    onKeyDown={(e) => {
+                      if (e.key === "Enter") {
+                        e.stopPropagation();
 
-                      if (!busy) {
-                        void add(name);
+                        if (!busy) {
+                          void add(name);
+                        }
                       }
-                    }
 
-                    if (e.key === "Escape") {
-                      e.stopPropagation(); // jinak window handler zavře celý Library manager
-                      onClose();
-                    }
-                  }}
-                />
-                <button
-                  disabled={!name.trim() || busy}
-                  onClick={() => void add(name)}
-                >
-                  Create
-                </button>
-              </div>
-            </label>
-
-            {playlists === null ? (
-              <p className="wn__muted">Loading setlists…</p>
-            ) : playlists.length > 0 ? (
-              <div className="pldlg__existing">
-                <span className="metadlg__field-label">
-                  Or add to an existing one
-                </span>
-                <div className="pldlg__list">
-                  {playlists.map((p) => (
-                    <button
-                      key={p.name}
-                      className="pldlg__item"
-                      disabled={busy}
-                      onClick={() => void add(p.name)}
-                    >
-                      <span className="pldlg__name">{p.name}</span>
-                      <span className="pldlg__count">{p.count}</span>
-                    </button>
-                  ))}
+                      if (e.key === "Escape") {
+                        e.stopPropagation(); // jinak window handler zavře celý Library manager
+                        onClose();
+                      }
+                    }}
+                  />
+                  <button
+                    disabled={!name.trim() || busy}
+                    onClick={() => void add(name)}
+                  >
+                    Create
+                  </button>
                 </div>
-              </div>
-            ) : (
-              <p className="field__hint">
-                No setlists yet. Create your first one above.
-              </p>
-            )}
+              </label>
 
-            {error ? <p className="lib__error">⚠ {error}</p> : null}
+              {playlists === null ? (
+                <p>Loading setlists…</p>
+              ) : playlists.length > 0 ? (
+                <div className="metadlg__field">
+                  <span>Or add to an existing one</span>
+                  <div className="pldlg__list">
+                    {playlists.map((p) => (
+                      <button
+                        key={p.name}
+                        disabled={busy}
+                        onClick={() => void add(p.name)}
+                      >
+                        <span>{p.name}</span>
+                        <span className="pldlg__count">{p.count}</span>
+                      </button>
+                    ))}
+                  </div>
+                </div>
+              ) : (
+                <p className="field__hint">
+                  No setlists yet. Create your first one above.
+                </p>
+              )}
+
+              {error ? <p className="lib__error">{error}</p> : null}
+            </div>
             <div className="lib__dialog-foot">
               <button className="btn-secondary" onClick={onClose}>
                 Cancel

@@ -11,6 +11,8 @@ type PlayerTrack struct {
 	Rel    string `json:"rel"`
 	Title  string `json:"title"`
 	Artist string `json:"artist"`
+	// LengthSeconds is null when the song's song.ini does not say.
+	LengthSeconds *float64 `json:"lengthSeconds"`
 }
 
 // PreviewSource is the service a preview clip came from.

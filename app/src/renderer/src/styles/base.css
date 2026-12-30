@@ -1,0 +1,635 @@
+@font-face {
+  font-family: Geist;
+  src: url("../assets/fonts/geist-latin.woff2") format("woff2");
+  font-weight: 100 900;
+  font-display: block;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  margin: 0;
+  padding: 0;
+  height: 100%;
+  overflow: hidden;
+  background: var(--color-surface-page);
+  color: var(--color-text-default);
+  font-family: var(--font-sans);
+  font-size: 13px;
+  -webkit-font-smoothing: antialiased;
+  user-select: none;
+}
+
+html {
+  color-scheme: dark;
+}
+
+button,
+input,
+select,
+textarea {
+  font-family: inherit;
+}
+
+button {
+  color: inherit;
+}
+
+#root {
+  height: 100vh;
+}
+
+:focus-visible {
+  outline: 1px solid var(--color-accent);
+  outline-offset: -1px;
+}
+
+::-webkit-scrollbar {
+  width: 10px;
+  height: 10px;
+}
+
+::-webkit-scrollbar-track,
+::-webkit-scrollbar-corner {
+  background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+  border: 2px solid transparent;
+  background: var(--color-border-strong);
+  background-clip: padding-box;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background-color: var(--color-text-faint);
+}
+
+@keyframes spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+/* Buttons */
+.btn-primary,
+.btn-secondary {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-2);
+  height: 37px;
+  padding: 0 var(--space-5);
+  border: 1px solid var(--color-border-control);
+  border-radius: var(--radius-control);
+  background: var(--color-control-default);
+  color: var(--color-text-default);
+  font-size: 13px;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  white-space: nowrap;
+  cursor: pointer;
+}
+
+.btn-primary {
+  border-color: var(--color-primary-fill);
+  background: var(--color-primary-fill);
+  color: var(--color-primary-on);
+}
+
+.btn-primary:disabled,
+.btn-secondary:disabled {
+  opacity: 0.6;
+  cursor: default;
+}
+
+.btn-secondary:hover:not(:disabled) {
+  background: var(--color-control-selected);
+}
+
+.btn-primary:hover:not(:disabled) {
+  background: var(--color-text-strong);
+}
+
+.linkbtn {
+  padding: 0;
+  border: none;
+  background: none;
+  color: var(--color-accent);
+  font: inherit;
+  text-decoration: underline;
+  cursor: pointer;
+}
+
+.linkbtn:hover {
+  color: var(--color-text-strong);
+}
+
+/* Checkbox */
+.chk {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  cursor: pointer;
+}
+
+.chk input {
+  position: absolute;
+  width: 0;
+  height: 0;
+  opacity: 0;
+}
+
+.chk__box {
+  display: inline-flex;
+  flex: none;
+  align-items: center;
+  justify-content: center;
+  width: 19px;
+  height: 19px;
+  border: 1px solid var(--color-border-control);
+  border-radius: var(--radius-control);
+  background: var(--color-surface-inset);
+  color: transparent;
+}
+
+.chk--disabled .chk__box {
+  opacity: 0.35;
+}
+
+.chk:hover .chk__box {
+  border-color: var(--color-text-faint);
+}
+
+.chk input:checked + .chk__box,
+.chk input:indeterminate + .chk__box {
+  border-color: var(--color-primary-fill);
+  background: var(--color-primary-fill);
+  color: var(--color-primary-on);
+}
+
+.chk input:focus-visible + .chk__box {
+  outline: 1px solid var(--color-accent);
+  outline-offset: 1px;
+}
+
+.chk--disabled {
+  pointer-events: none;
+}
+
+/* Select */
+.dd {
+  position: relative;
+  display: inline-block;
+}
+
+.dd__btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-2);
+  width: 100%;
+  min-width: 52px;
+  height: 31px;
+  padding: 0 var(--space-3);
+  border: 1px solid var(--color-border-control);
+  border-radius: var(--radius-control);
+  background: var(--color-control-default);
+  color: var(--color-text-default);
+  font-size: 13px;
+  font-weight: 600;
+  white-space: nowrap;
+  cursor: pointer;
+}
+
+.dd__btn:disabled {
+  opacity: 0.5;
+  cursor: default;
+}
+
+.dd--open .dd__btn,
+.dd__btn:hover:not(:disabled) {
+  background: var(--color-control-selected);
+}
+
+.dd__placeholder {
+  color: var(--color-text-default);
+}
+
+.dd__caret {
+  color: var(--color-text-dim);
+}
+
+.dd--open .dd__caret {
+  transform: rotate(180deg);
+}
+
+.dd__menu,
+.rowmenu__menu,
+.ctxmenu {
+  border: 1px solid var(--color-border-strong);
+  background: var(--color-surface-dialog);
+}
+
+.dd__menu {
+  position: absolute;
+  top: 100%;
+  left: 0;
+  z-index: 60;
+  min-width: 100%;
+  max-height: 260px;
+  margin: 0;
+  padding: 0;
+  overflow-y: auto;
+  list-style: none;
+}
+
+.dd__menu--scroll {
+  max-height: 280px;
+}
+
+.dd__item,
+.rowmenu__item,
+.ctxmenu__item {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  width: 100%;
+  min-height: 32px;
+  padding: 0 var(--space-3);
+  border: none;
+  background: none;
+  color: var(--color-text-default);
+  font-size: 13px;
+  text-align: left;
+  white-space: nowrap;
+  cursor: pointer;
+}
+
+.ctxmenu__item:disabled {
+  opacity: 0.45;
+  cursor: default;
+}
+
+.dd__item:hover,
+.rowmenu__item:hover,
+.ctxmenu__item:hover:not(:disabled) {
+  background: var(--color-surface-box-hi);
+}
+
+.dd__item--sel,
+.dd__item--sel:hover {
+  background: var(--color-control-selected);
+  color: var(--color-text-strong);
+  font-weight: 600;
+}
+
+/* Menus */
+.rowmenu__backdrop,
+.ctxmenu__backdrop {
+  position: fixed;
+  inset: 0;
+}
+
+.rowmenu__backdrop {
+  z-index: 9000;
+}
+
+.rowmenu__menu {
+  position: absolute;
+  z-index: 9001;
+  display: flex;
+  flex-direction: column;
+  min-width: 190px;
+}
+
+.rowmenu__menu--portal {
+  position: fixed;
+}
+
+.rowmenu__item svg,
+.ctxmenu__item svg {
+  color: var(--color-text-dim);
+}
+
+.rowmenu__label {
+  padding: var(--space-3) var(--space-3) 6px;
+  color: var(--color-text-faint);
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 1.4px;
+  text-transform: uppercase;
+}
+
+.rowmenu__note {
+  padding: 6px var(--space-3) 10px;
+  color: var(--color-text-faint);
+  font-size: 12px;
+}
+
+.rowmenu__sep,
+.ctxmenu__sep {
+  height: 1px;
+  background: var(--color-border-default);
+}
+
+.rowmenu__rec {
+  margin-left: auto;
+  color: var(--color-text-faint);
+  font-size: 11px;
+}
+
+.rowmenu__radio,
+.rowmenu__checkbox {
+  display: inline-grid;
+  flex: none;
+  place-items: center;
+  width: 15px;
+  height: 15px;
+  border: 1px solid var(--color-border-strong);
+  border-radius: var(--radius-control);
+  background: var(--color-surface-inset);
+}
+
+.ctxmenu__item--danger,
+.ctxmenu__item--danger svg {
+  color: var(--color-status-error);
+}
+
+.rowmenu__item .rowmenu__checkbox svg {
+  color: transparent;
+}
+
+.rowmenu__opt.on .rowmenu__radio {
+  border-color: var(--color-accent);
+  background: linear-gradient(var(--color-accent), var(--color-accent)) center /
+    7px 7px no-repeat;
+}
+
+.rowmenu__opt.on .rowmenu__checkbox {
+  border-color: var(--color-primary-fill);
+  background: var(--color-primary-fill);
+}
+
+.rowmenu__opt.on .rowmenu__checkbox svg {
+  color: var(--color-primary-on);
+}
+
+.ctxmenu__backdrop {
+  z-index: 199;
+}
+
+.ctxmenu {
+  position: fixed;
+  z-index: 200;
+  display: flex;
+  flex-direction: column;
+  min-width: 180px;
+}
+
+/* Segmented control. rangeToggle.ts and the views mark the chosen one "on". */
+.seg {
+  display: inline-flex;
+  gap: 2px;
+  width: max-content;
+  height: 32px;
+  padding: 2px;
+  border-radius: var(--radius-control);
+  background: var(--color-surface-inset);
+}
+
+.seg button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  padding: 0 14px;
+  border: none;
+  border-radius: var(--radius-control);
+  background: none;
+  color: var(--color-text-dim);
+  font-size: 12px;
+  font-weight: 600;
+  white-space: nowrap;
+  cursor: pointer;
+}
+
+.seg button:disabled {
+  opacity: 0.5;
+  cursor: default;
+}
+
+.seg button:hover:not(:disabled) {
+  color: var(--color-text-strong);
+}
+
+.seg button.on,
+.seg button.on:hover {
+  background: var(--color-primary-fill);
+  color: var(--color-primary-on);
+}
+
+/* Chips */
+.badge {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-1);
+  color: var(--color-text-dim);
+  font-size: 12px;
+  white-space: nowrap;
+}
+
+.badge--len {
+  font-variant-numeric: tabular-nums;
+}
+
+.badge--convert {
+  color: var(--color-status-warn);
+}
+
+.badge--owned {
+  padding: 0;
+  border: none;
+  background: none;
+  color: var(--color-status-ok);
+}
+
+button.badge--owned {
+  cursor: pointer;
+}
+
+button.badge--owned:hover {
+  color: var(--color-text-strong);
+}
+
+.owned__go {
+  display: none;
+}
+
+.badge--levels {
+  gap: var(--space-2);
+}
+
+.lvlsq {
+  display: inline-flex;
+  gap: var(--space-1);
+}
+
+.lvlsq b {
+  display: grid;
+  place-items: center;
+  width: 17px;
+  height: 18px;
+  border: 1px solid var(--color-border-control);
+  border-radius: var(--radius-control);
+  color: var(--color-text-default);
+  font-size: 10px;
+  opacity: 0.3;
+}
+
+.lvlsq b.on {
+  opacity: 1;
+}
+
+/* Instrument difficulties */
+.instruments {
+  display: flex;
+  gap: var(--space-2);
+}
+
+.instrument {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 3px;
+  width: 56px;
+}
+
+.instrument--absent {
+  opacity: 0.3;
+}
+
+.instrument__label {
+  color: var(--color-text-dim);
+  font-size: 10px;
+  line-height: 14px;
+}
+
+.dots {
+  display: flex;
+  gap: 1px;
+}
+
+.dot {
+  width: 6px;
+  height: 8px;
+  background: var(--color-instrument-off);
+}
+
+/* Album art preview button */
+.song__preview {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0;
+  border: none;
+  background: rgb(0 0 0 / 60%);
+  color: var(--color-text-strong);
+  opacity: 0;
+  cursor: pointer;
+}
+
+.song__preview--active,
+.song__preview--loading,
+.song__preview--playing,
+.song__preview:focus-visible,
+.song:hover .song__preview {
+  opacity: 1;
+}
+
+.song__preview--unavailable,
+.song__preview--error {
+  color: var(--color-text-dim);
+}
+
+.song__preview-spin,
+.jobchip__spin,
+.plimport__spin,
+.plrow__spin,
+.player__spin,
+.fixbar__spin,
+.catact__spin {
+  display: block;
+  flex: none;
+  width: 14px;
+  height: 14px;
+  border: 2px solid var(--color-border-strong);
+  border-top-color: var(--color-accent);
+  border-radius: 50%;
+  animation: spin 0.8s linear infinite;
+}
+
+/* --pv is the played fraction, set by the row. */
+.song__preview-ring {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  width: calc(var(--pv, 0) * 100%);
+  height: 3px;
+  background: var(--color-status-ok);
+  pointer-events: none;
+}
+
+.state {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  height: 100%;
+  padding: var(--space-6);
+  color: var(--color-text-faint);
+  font-size: 14px;
+  text-align: center;
+}
+
+.state--error {
+  color: var(--color-status-error);
+}
+
+/* Settings, Reduce motion. */
+.reduce-motion *,
+.reduce-motion *::before,
+.reduce-motion *::after {
+  transition-duration: 0s;
+  transition-delay: 0s;
+  animation-duration: 1ms;
+  animation-delay: 0s;
+  animation-iteration-count: 1;
+  scroll-behavior: auto;
+}
+
+/* Spinners keep turning: standing still would read as frozen. */
+.reduce-motion
+  :is(
+    .song__preview-spin,
+    .jobchip__spin,
+    .plimport__spin,
+    .plrow__spin,
+    .player__spin,
+    .fixbar__spin,
+    .catact__spin
+  ) {
+  animation-duration: 0.8s;
+  animation-iteration-count: infinite;
+}
+
+/* Animations behind another window cost GPU time for nothing. */
+.app-blurred *,
+.app-blurred *::before,
+.app-blurred *::after {
+  animation-play-state: paused;
+}

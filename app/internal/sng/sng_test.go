@@ -13,7 +13,7 @@ import (
 	"testing"
 	"time"
 
-	"github.com/xlzipx/clone-hero-chart-manager/app/internal/sng"
+	"github.com/aaronflorey/clone-hero-chart-manager/app/internal/sng"
 )
 
 type file struct {

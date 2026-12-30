@@ -6,7 +6,7 @@ import (
 	"strings"
 	"testing"
 
-	"github.com/xlzipx/clone-hero-chart-manager/app/internal/setlist"
+	"github.com/aaronflorey/clone-hero-chart-manager/app/internal/setlist"
 )
 
 func write(t *testing.T, path, data string) {

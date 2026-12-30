@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-#MISE description="Build Clone Hero Chart Manager and everything it ships for this machine into app/build/<os>-<arch>/. On macOS it is signed with CHM_SIGN_IDENTITY, by default your Apple Development identity"
+#MISE description="Build Chart Studio and everything it ships for this machine into app/build/<os>-<arch>/. On macOS it is signed with CHART_STUDIO_SIGN_IDENTITY, by default your Apple Development identity"
 #MISE dir="{{config_root}}/app"
 #MISE depends=["seed"]
 set -euo pipefail
@@ -19,7 +19,7 @@ if [ "$goos" = "darwin" ]; then
   # Accessibility and its Keychain items, by its signing identity. An ad hoc
   # signature changes with every build, so each build would be a new app that
   # has to be allowed again.
-  identity="${CHM_SIGN_IDENTITY:-}"
+  identity="${CHART_STUDIO_SIGN_IDENTITY:-}"
   signer="$identity"
   if [ -z "$identity" ]; then
     # Lines read: 1) <SHA-1 hash> "Apple Development: Jane Doe (TEAMID)"
@@ -32,7 +32,7 @@ if [ "$goos" = "darwin" ]; then
     echo "signing: $signer" >&2
     args+=(-sign "$identity")
   else
-    echo "warning: no Apple Development signing identity found, so the app is signed as the MyGo configuration says, ad hoc by default, and macOS then asks for its permissions again after every build. Xcode creates the certificate in Settings > Accounts > Manage Certificates, or set CHM_SIGN_IDENTITY to another identity." >&2
+    echo "warning: no Apple Development signing identity found, so the app is signed as the MyGo configuration says, ad hoc by default, and macOS then asks for its permissions again after every build. Xcode creates the certificate in Settings > Accounts > Manage Certificates, or set CHART_STUDIO_SIGN_IDENTITY to another identity." >&2
   fi
   # Notarization needs a Developer ID and belongs to the release build.
   args+=(-skip-notarize)

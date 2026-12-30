@@ -11,8 +11,8 @@ import (
 	"time"
 	"unicode/utf16"
 
-	"github.com/xlzipx/clone-hero-chart-manager/app/internal/model"
-	"github.com/xlzipx/clone-hero-chart-manager/app/internal/songid"
+	"github.com/aaronflorey/clone-hero-chart-manager/app/internal/model"
+	"github.com/aaronflorey/clone-hero-chart-manager/app/internal/songid"
 )
 
 // Listening to a chart before downloading it is served by a 30 s clip of the
@@ -51,7 +51,7 @@ type Previewer struct {
 // and uses the services at the given URLs; an empty URL means the public one.
 func NewPreviewer(version, itunes, deezer string) *Previewer {
 	return &Previewer{
-		userAgent: "CHM/" + version,
+		userAgent: "ChartStudio/" + version,
 		itunesURL: orDefault(itunes, itunesURL),
 		deezerURL: orDefault(deezer, deezerURL),
 		lookups:   map[string]*clip{},

@@ -7,9 +7,9 @@ import (
 	"github.com/auron-labs/mygo"
 	"github.com/auron-labs/mygo/framework/errorreport"
 
-	"github.com/xlzipx/clone-hero-chart-manager/app/internal/desktop"
-	"github.com/xlzipx/clone-hero-chart-manager/app/internal/model"
-	"github.com/xlzipx/clone-hero-chart-manager/app/internal/update"
+	"github.com/aaronflorey/clone-hero-chart-manager/app/internal/desktop"
+	"github.com/aaronflorey/clone-hero-chart-manager/app/internal/model"
+	"github.com/aaronflorey/clone-hero-chart-manager/app/internal/update"
 )
 
 // App controls the window and the application.

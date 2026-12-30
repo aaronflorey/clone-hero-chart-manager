@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useState } from "react";
 
 import { errMsg } from "../../../shared/errors";
 import type {
@@ -12,13 +12,13 @@ import yargLogo from "../assets/YARG_Logo.png";
 import { useStore } from "../store";
 import { CatalogActivity } from "./CatalogActivity";
 import { Icon } from "./Icon";
+import { PlayQueue } from "./PlayQueue";
 
 // Verzi, kterou uživatel „zavřel", si pamatujeme, ať ho stejné upozornění neotravuje.
 const DISMISS_KEY = "chm.updateDismissed";
 
-// Levý panel (redesign v2 dle mockupu): nahoře launchery her S IKONAMI,
-// pod nimi svislé seznamy DATABASE a SYSTEM. Stejné chování jako dřívější
-// Segmented přepínače v SearchBaru — jen jiné rozložení.
+// Levý panel: launchery her, akce, svislé seznamy DATABASE a SYSTEM a dole
+// verze; pod ní fronta přehrávače, když je otevřená.
 
 type Game = "clone-hero" | "yarg" | null;
 
@@ -94,28 +94,23 @@ export function Sidebar(): JSX.Element {
   // Lze hru spustit? (exe z config override nebo auto-detekce). path === null →
   // exe nenalezené → launcher označíme jako „nelze spustit" a klik pošle do Nastavení.
   const config = useStore((s) => s.config);
+  const showSettings = useStore((s) => s.showSettings);
   const setShowSettings = useStore((s) => s.setShowSettings);
   const saveConfig = useStore((s) => s.saveConfig);
   // Sbalený panel: úzký pruh s ikonami a zkratkami (uloženo v nastavení).
-  const compact = !!config?.sidebarCompact;
+  const queueOpen = useStore((s) => s.player.queueOpen);
+  const toggleQueue = useStore((s) => s.playerToggleQueue);
+  // The queue needs the full width, so it opens a collapsed sidebar for a while.
+  const compact = !!config?.sidebarCompact && !queueOpen;
 
-  const toggleCompact = (): void =>
-    void saveConfig({ sidebarCompact: !compact });
-
-  // Po přepnutí obsah panelu krátce naběhne (viz .sidebar--switching).
-  const [switching, setSwitching] = useState(false);
-  const firstCompact = useRef(compact);
-  useEffect(() => {
-    if (firstCompact.current === compact) {
-      return;
+  const toggleCompact = (): void => {
+    if (queueOpen) {
+      toggleQueue();
     }
 
-    firstCompact.current = compact;
-    setSwitching(true);
-    const t = setTimeout(() => setSwitching(false), 260);
+    void saveConfig({ sidebarCompact: !compact });
+  };
 
-    return () => clearTimeout(t);
-  }, [compact]);
   const [chOk, setChOk] = useState(true);
   const [yargOk, setYargOk] = useState(true);
   useEffect(() => {
@@ -124,12 +119,8 @@ export function Sidebar(): JSX.Element {
   }, [config?.chExePath, config?.yargExePath, config?.songsDir]);
 
   // Verze + celý životní cyklus aktualizace (přesunuto sem z horního pruhu):
-  // ruční kontrola → dostupné → stahování → připraveno k restartu.
+  // dostupné → stahování → připraveno k restartu.
   const [version, setVersion] = useState("");
-
-  const [checkState, setCheckState] = useState<
-    "idle" | "checking" | "uptodate" | "error"
-  >("idle");
 
   const [available, setAvailable] = useState<UpdateAvailable | null>(null);
   const [percent, setPercent] = useState<number | null>(null);
@@ -163,39 +154,6 @@ export function Sidebar(): JSX.Element {
       offDone();
     };
   }, []);
-
-  // Výsledek ruční kontroly („na latest verzi" / „nešlo zkontrolovat") sám zmizí
-  // po pár sekundách — jinak by visel až do restartu aplikace.
-  useEffect(() => {
-    if (checkState !== "uptodate" && checkState !== "error") {
-      return;
-    }
-
-    const id = setTimeout(() => setCheckState("idle"), 4000);
-
-    return () => clearTimeout(id);
-  }, [checkState]);
-
-  const checkUpdates = async (): Promise<void> => {
-    setCheckState("checking");
-
-    try {
-      const res = await window.api.checkForUpdates();
-
-      if (res.status === "available" && res.version) {
-        setAvailable({
-          version: res.version,
-          canAutoUpdate: res.canAutoUpdate ?? false,
-          url: res.url,
-        });
-        setCheckState("idle");
-      } else {
-        setCheckState(res.status === "uptodate" ? "uptodate" : "error");
-      }
-    } catch {
-      setCheckState("error");
-    }
-  };
 
   const dismissUpdate = (): void => {
     if (available) {
@@ -287,134 +245,124 @@ export function Sidebar(): JSX.Element {
 
   const showSystems = database !== "enchor";
 
+  // Nastavení nejsou výsledky hledání → vybraná databáze a systém jen textem.
+  const itemClass = (on: boolean): string =>
+    `side-item ${on ? "side-item--on" : ""} ${on && !showSettings ? "side-item--current" : ""}`;
+
   return (
     <aside
-      className={`sidebar ${compact ? "sidebar--rail" : ""} ${switching ? "sidebar--switching" : ""}`}
+      className={`sidebar ${compact ? "sidebar--rail" : ""} ${queueOpen ? "sidebar--queue" : ""}`}
     >
-      <div className="side-launchers">
-        {launcher("clone-hero", chLogo)}
-        {launcher("yarg", yargLogo)}
-      </div>
+      <div className="side-main">
+        <div className="side-launchers">
+          {launcher("clone-hero", chLogo)}
+          {launcher("yarg", yargLogo)}
+        </div>
 
-      <div className="side-sep" aria-hidden="true" />
-
-      {/* Akční tlačítka hned pod launchery. „Surprise me" = náhodný chart
+        {/* Akční tlačítka hned pod launchery. „Surprise me" = náhodný chart
           (respektuje dotaz i filtry). „Import playlist" = dohledat charty
           z odkazu na playlist. */}
-      <div className="side-actions">
-        <button
-          type="button"
-          className="side-surprise"
-          title={compact ? "Surprise me: discover 5 random charts" : undefined}
-          onClick={() => {
-            setShowLibrary(false);
-            void surpriseMe();
-          }}
-        >
-          <Icon name="dice" size={20} className="side-surprise__dice" />
-          <span className="side-surprise__text">
-            <span className="side-surprise__title">Surprise me</span>
-            <span className="side-surprise__sub">Discover 5 random charts</span>
-          </span>
-        </button>
-
-        <button
-          type="button"
-          className="side-surprise side-import"
-          title={
-            compact ? "Import playlist: turn a playlist into charts" : undefined
-          }
-          onClick={() => setShowPlaylistImport(true)}
-        >
-          <span
-            className="side-import__logo"
-            style={{
-              WebkitMaskImage: `url(${spotifyMark})`,
-              maskImage: `url(${spotifyMark})`,
+        <div>
+          <button
+            type="button"
+            className="side-surprise"
+            title={
+              compact ? "Surprise me: discover 5 random charts" : undefined
+            }
+            onClick={() => {
+              setShowLibrary(false);
+              void surpriseMe();
             }}
-            aria-hidden="true"
-          />
-          <span className="side-surprise__text">
-            <span className="side-surprise__title">Import playlist</span>
-            <span className="side-surprise__sub">
-              Turn a playlist into charts
-            </span>
-          </span>
-        </button>
-      </div>
-
-      <div className="side-sep" aria-hidden="true" />
-
-      <div className="side-group">
-        <div className="side-label">Database</div>
-        <div className="side-list">
-          {/* Klouzavé zvýraznění — plavně sjede na aktivní položku (index × 60 px:
-              výška 52 + mezera 8). */}
-          <span
-            className="side-indicator"
-            aria-hidden="true"
-            style={{
-              transform: `translateY(${DATABASES.findIndex((d) => d.id === database) * 60}px)`,
-            }}
-          />
-          {DATABASES.map((d) => (
-            <button
-              key={d.id}
-              type="button"
-              title={compact ? `${d.label}: ${d.hint}` : d.hint}
-              className={`side-item ${database === d.id ? "side-item--on" : ""}`}
-              onClick={() => {
-                setShowLibrary(false);
-                setDatabase(d.id);
-                // Vždy re-search: prázdný dotaz výsledky vyčistí (RV/Both)
-                // nebo přepne na browse-all (Encore) — žádné zatuchlé výsledky.
-                void doSearch(1);
-              }}
-            >
-              <span className="side-item__full">{d.label}</span>
-              <span className="side-item__short" aria-hidden="true">
-                {d.short}
+          >
+            <Icon name="dice" size={20} className="side-surprise__dice" />
+            <span className="side-surprise__text">
+              <span className="side-surprise__title">Surprise me</span>
+              <span className="side-surprise__sub">
+                Discover 5 random charts
               </span>
-            </button>
-          ))}
-        </div>
-      </div>
+            </span>
+          </button>
 
-      {showSystems ? (
-        <div className="side-group">
-          <div className="side-label">System</div>
-          <div className="side-list">
+          <button
+            type="button"
+            className="side-surprise side-import"
+            title={
+              compact
+                ? "Import playlist: turn a playlist into charts"
+                : undefined
+            }
+            onClick={() => setShowPlaylistImport(true)}
+          >
             <span
-              className="side-indicator"
-              aria-hidden="true"
+              className="side-import__logo"
               style={{
-                transform: `translateY(${SYSTEMS.findIndex((s) => s.id === system) * 60}px)`,
+                WebkitMaskImage: `url(${spotifyMark})`,
+                maskImage: `url(${spotifyMark})`,
               }}
+              aria-hidden="true"
             />
-            {SYSTEMS.map((sys) => (
+            <span className="side-surprise__text">
+              <span className="side-surprise__title">Import playlist</span>
+              <span className="side-surprise__sub">
+                Turn a playlist into charts
+              </span>
+            </span>
+          </button>
+        </div>
+
+        <div className="side-group">
+          <div className="side-label">Database</div>
+          <div>
+            {DATABASES.map((d) => (
               <button
-                key={sys.id}
+                key={d.id}
                 type="button"
-                title={compact ? `${sys.label}: ${sys.hint}` : sys.hint}
-                className={`side-item ${system === sys.id ? "side-item--on" : ""}`}
+                title={compact ? `${d.label}: ${d.hint}` : d.hint}
+                className={itemClass(database === d.id)}
                 onClick={() => {
                   setShowLibrary(false);
-                  setSystem(sys.id);
-                  // Re-search i v browse režimu (prázdný dotaz), ne jen u textu.
+                  setDatabase(d.id);
+                  // Vždy re-search: prázdný dotaz výsledky vyčistí (RV/Both)
+                  // nebo přepne na browse-all (Encore) — žádné zatuchlé výsledky.
                   void doSearch(1);
                 }}
               >
-                <span className="side-item__full">{sys.label}</span>
+                <span className="side-item__full">{d.label}</span>
                 <span className="side-item__short" aria-hidden="true">
-                  {sys.short}
+                  {d.short}
                 </span>
               </button>
             ))}
           </div>
         </div>
-      ) : null}
 
-      <div className="side-sep" aria-hidden="true" />
+        {showSystems ? (
+          <div className="side-group">
+            <div className="side-label">System</div>
+            <div>
+              {SYSTEMS.map((sys) => (
+                <button
+                  key={sys.id}
+                  type="button"
+                  title={compact ? `${sys.label}: ${sys.hint}` : sys.hint}
+                  className={itemClass(system === sys.id)}
+                  onClick={() => {
+                    setShowLibrary(false);
+                    setSystem(sys.id);
+                    // Re-search i v browse režimu (prázdný dotaz), ne jen u textu.
+                    void doSearch(1);
+                  }}
+                >
+                  <span className="side-item__full">{sys.label}</span>
+                  <span className="side-item__short" aria-hidden="true">
+                    {sys.short}
+                  </span>
+                </button>
+              ))}
+            </div>
+          </div>
+        ) : null}
+      </div>
 
       <div className="side-footer">
         {compact ? (
@@ -442,36 +390,11 @@ export function Sidebar(): JSX.Element {
               >
                 <Icon name="download" size={16} />
               </button>
-            ) : (
-              <button
-                type="button"
-                className={`side-railbtn side-railbtn--check side-railbtn--${checkState}`}
-                onClick={() => void checkUpdates()}
-                disabled={checkState === "checking"}
-                title={
-                  checkState === "uptodate"
-                    ? "You're on the latest version"
-                    : checkState === "error"
-                      ? "Couldn't check right now"
-                      : `Check for updates (version ${version || "…"})`
-                }
-              >
-                <Icon
-                  name={
-                    checkState === "uptodate"
-                      ? "check"
-                      : checkState === "error"
-                        ? "alert"
-                        : "refresh"
-                  }
-                  size={16}
-                />
-              </button>
-            )}
+            ) : null}
           </>
         ) : downloaded && available ? (
-          // Staženo → stačí restart. Zelený „ready" nádech + obíhající okraj.
-          <div className="side-update-card side-update-card--ready side-update-card--live">
+          // Staženo → stačí restart.
+          <div className="side-update-card side-update-card--ready">
             <div className="side-update-card__title">Update ready</div>
             <div className="side-update-card__desc">
               v{available.version} downloaded. Restart to install it.
@@ -499,8 +422,8 @@ export function Sidebar(): JSX.Element {
             </div>
           </div>
         ) : available ? (
-          // Dostupná nová verze → výrazné upozornění s obíhajícím okrajem.
-          <div className="side-update-card side-update-card--live">
+          // Dostupná nová verze → výrazné upozornění v patičce panelu.
+          <div className="side-update-card">
             <button
               type="button"
               className="side-update-card__close"
@@ -534,7 +457,7 @@ export function Sidebar(): JSX.Element {
             )}
           </div>
         ) : (
-          // Klidový stav → verze + ruční kontrola.
+          // Klidový stav → verze (ruční kontrola je v Nastavení → Updates).
           <>
             {/* Dlouhá práce na lokálním katalogu (první build / obnova celého
                 katalogu) — ať uživatel ví, proč jsou filtry chvíli pomalejší. */}
@@ -552,33 +475,18 @@ export function Sidebar(): JSX.Element {
               </button>
               <button
                 type="button"
-                className="side-railbtn side-collapse"
+                className="side-railbtn"
                 onClick={toggleCompact}
                 title="Collapse sidebar"
               >
                 <Icon name="chevronLeft" size={15} />
               </button>
             </div>
-            <button
-              type="button"
-              className="side-update"
-              onClick={() => void checkUpdates()}
-              disabled={checkState === "checking"}
-            >
-              {checkState === "checking" ? "Checking…" : "Check for updates"}
-            </button>
-            {checkState === "uptodate" ? (
-              <span className="side-update__result side-update__result--uptodate">
-                You&apos;re on the latest version.
-              </span>
-            ) : checkState === "error" ? (
-              <span className="side-update__result side-update__result--error">
-                Couldn&apos;t check right now.
-              </span>
-            ) : null}
           </>
         )}
       </div>
+
+      {queueOpen ? <PlayQueue /> : null}
     </aside>
   );
 }

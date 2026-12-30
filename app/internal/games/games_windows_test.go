@@ -15,9 +15,9 @@ import (
 
 	"golang.org/x/sys/windows"
 
-	"github.com/xlzipx/clone-hero-chart-manager/app/internal/config"
-	"github.com/xlzipx/clone-hero-chart-manager/app/internal/games"
-	"github.com/xlzipx/clone-hero-chart-manager/app/internal/model"
+	"github.com/aaronflorey/clone-hero-chart-manager/app/internal/config"
+	"github.com/aaronflorey/clone-hero-chart-manager/app/internal/games"
+	"github.com/aaronflorey/clone-hero-chart-manager/app/internal/model"
 )
 
 const windowHelper = "GAMES_TEST_WINDOW"

@@ -16,10 +16,10 @@ import (
 	"github.com/auron-labs/mygo/framework/errorreport"
 	cp "github.com/otiai10/copy"
 
-	"github.com/xlzipx/clone-hero-chart-manager/app/internal/fetch"
-	"github.com/xlzipx/clone-hero-chart-manager/app/internal/model"
-	"github.com/xlzipx/clone-hero-chart-manager/app/internal/sng"
-	"github.com/xlzipx/clone-hero-chart-manager/app/internal/songid"
+	"github.com/aaronflorey/clone-hero-chart-manager/app/internal/fetch"
+	"github.com/aaronflorey/clone-hero-chart-manager/app/internal/model"
+	"github.com/aaronflorey/clone-hero-chart-manager/app/internal/sng"
+	"github.com/aaronflorey/clone-hero-chart-manager/app/internal/songid"
 )
 
 // result is how a job that succeeded ends.

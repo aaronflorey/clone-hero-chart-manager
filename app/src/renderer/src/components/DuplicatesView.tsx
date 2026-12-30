@@ -160,18 +160,18 @@ const DupGroupCard = memo(
               </span>
             ) : null}
           </div>
-          <span className={`dpv__kind dpv__kind--${g.reason}`}>
+          <span className={`dpv__tag dpv__tag--${g.reason}`}>
             {g.reason === "identical" ? "Identical" : "Different versions"}
           </span>
           <span className="ltool__dim">{g.songs.length} copies</span>
           {g.songs.some((s) => brokenMap.has(s.rel)) ? (
             <span className="dpv__gbroken">
-              <Icon name="alert" size={12} /> Broken copy inside
+              <Icon name="alert" size={13} /> Broken copy inside
             </span>
           ) : null}
           {all ? (
             <span className="dpv__wipe">
-              <Icon name="alert" size={12} /> Every copy is selected
+              <Icon name="alert" size={13} /> Every copy is selected
             </span>
           ) : null}
         </header>
@@ -212,13 +212,11 @@ const DupGroupCard = memo(
                         parentOf(s.rel) ? `Songs/${parentOf(s.rel)}` : "Songs"
                       }
                     >
-                      <Icon name="folder" size={11} />{" "}
                       {parentOf(s.rel) || "Songs"}
                     </div>
                     <div className="dpv__copymeta">
                       {s.charter ? (
                         <span>
-                          <Icon name="charter" size={11} />{" "}
                           <RichText text={s.charter} />
                         </span>
                       ) : null}
@@ -231,11 +229,10 @@ const DupGroupCard = memo(
                 </div>
                 {brokenMap.has(s.rel) ? (
                   <div
-                    className="dpv__brokentag"
-                    title="Clone Hero won't load this copy"
+                    className="dpv__tag dpv__tag--broken"
+                    title="Clone Hero won’t load this copy"
                   >
-                    <Icon name="alert" size={12} /> Broken ·{" "}
-                    {PROBLEM[brokenMap.get(s.rel) as LibProblem].badge}
+                    Broken · {PROBLEM[brokenMap.get(s.rel) as LibProblem].badge}
                   </div>
                 ) : null}
                 <div className="dpv__copymid">
@@ -246,7 +243,7 @@ const DupGroupCard = memo(
                   )}
                   <span className="dpv__extras">
                     {extras.map((m) => (
-                      <span key={m.key} className="dpv__extra" title={m.title}>
+                      <span key={m.key} className="dpv__tag" title={m.title}>
                         {m.label}
                       </span>
                     ))}
@@ -267,12 +264,11 @@ const DupGroupCard = memo(
                   >
                     {on ? (
                       <>
-                        <Icon name="trash" size={12} /> Remove
+                        <Icon name="trash" size={13} /> Remove
                       </>
                     ) : s.rel === keepRel ? (
                       <>
-                        <Icon name="check" size={12} />{" "}
-                        {g.reason === "same-song" ? "Best match" : "Best copy"}
+                        <Icon name="check" size={13} /> Best copy
                       </>
                     ) : (
                       "Keep"
@@ -642,7 +638,7 @@ export function DuplicatesView({
         <div className="dpv__pickerhead">
           <span>Folders to search</span>
           <button
-            className="lv__link"
+            className="linkbtn"
             type="button"
             onClick={() => setScope(new Set())}
           >
@@ -692,26 +688,27 @@ export function DuplicatesView({
     ) : null;
 
   return (
-    <div
-      className="ltool"
-      style={{ "--sc": "var(--g-vocals)" } as React.CSSProperties}
-    >
+    <div className="ltool">
       <ToolHead
         icon="copy"
-        color="var(--g-vocals)"
         title="Duplicates & broken songs"
-        sub="Find charts you have more than once and song folders Clone Hero can't load."
+        sub="Find charts you have more than once and song folders Clone Hero can’t load."
       >
         {notice ? (
-          <span className="stv__notice">
+          <span className="ltool__notice" role="status">
             <Icon name="check" size={12} /> {notice}
           </span>
         ) : null}
       </ToolHead>
 
+      {error ? (
+        <div className="ltool__error" role="alert">
+          {error}
+        </div>
+      ) : null}
       {started ? (
         <>
-          <div className="dpv__bar">
+          <div className="ltool__controls">
             <div className="seg dpv__tabs" role="tablist">
               <button
                 type="button"
@@ -723,8 +720,8 @@ export function DuplicatesView({
                   setConfirmTrash(false);
                 }}
               >
-                <Icon name="copy" size={13} /> Duplicates{" "}
-                <span className="dpv__count">{groups?.length ?? 0}</span>
+                <Icon name="copy" size={14} /> Duplicates{" "}
+                {(groups?.length ?? 0).toLocaleString("en-US")}
               </button>
               <button
                 type="button"
@@ -736,22 +733,20 @@ export function DuplicatesView({
                   setConfirmTrash(false);
                 }}
               >
-                <Icon name="alert" size={13} /> Broken songs{" "}
-                <span className="dpv__count dpv__count--warn">
-                  {broken?.length ?? 0}
-                </span>
+                <Icon name="alert" size={14} /> Broken songs{" "}
+                {(broken?.length ?? 0).toLocaleString("en-US")}
               </button>
             </div>
             <div className="lib__spacer" />
             <div className="dpv__scopewrap">
               <button
                 type="button"
-                className="dpv__scope"
+                className="dd__btn dpv__scope"
                 onClick={() => setPickerOpen((o) => !o)}
                 aria-expanded={pickerOpen}
               >
-                <Icon name="folder" size={13} /> {scopeLabel}{" "}
-                <Icon name="caret" size={11} />
+                <span>{scopeLabel}</span>
+                <Icon name="caret" size={11} className="dd__caret" />
               </button>
               {picker}
             </div>
@@ -780,43 +775,45 @@ export function DuplicatesView({
                 jinak by se při návratu stovky skupin sestavovaly znovu a přepnutí by vázlo. */}
             <div className="dpv__pane" hidden={tab !== "dups"}>
               {groups && groups.length > 0 ? (
-                <div className="dpv__summary">
-                  <div className="dpv__stat">
-                    <strong>{groups.length}</strong>
-                    <span>songs with copies</span>
-                  </div>
-                  <div className="dpv__stat">
-                    <strong>{extraCopies}</strong>
-                    <span>extra copies</span>
-                  </div>
-                  <div className="dpv__stat">
-                    <strong>{identicalCount}</strong>
-                    <span>byte-for-byte identical</span>
-                  </div>
-                  <div className="dpv__quick">
-                    <span className="ltool__label">Quick select</span>
-                    <div className="dpv__quickbtns">
-                      <button
-                        className="btn-secondary"
-                        title={
-                          kind === "identical"
-                            ? "In every identical group, select all copies except the best one"
-                            : kind === "same-song"
-                              ? "In every different-versions group, select all copies except the best one"
-                              : "In every group, select all copies except the best one"
-                        }
-                        onClick={autoSelect}
-                      >
-                        All extra copies
-                      </button>
-                      {checked.size ? (
+                <>
+                  <div className="dpv__summary">
+                    <div className="dpv__stat">
+                      <strong>{groups.length.toLocaleString("en-US")}</strong>
+                      <span>songs with copies</span>
+                    </div>
+                    <div className="dpv__stat">
+                      <strong>{extraCopies.toLocaleString("en-US")}</strong>
+                      <span>extra copies</span>
+                    </div>
+                    <div className="dpv__stat">
+                      <strong>{identicalCount.toLocaleString("en-US")}</strong>
+                      <span>byte-for-byte identical</span>
+                    </div>
+                    <div className="dpv__quick">
+                      <span className="ltool__label">Quick select</span>
+                      <div className="dpv__quickbtns">
                         <button
-                          className="lv__link"
-                          onClick={() => setChecked(new Set())}
+                          className="btn-secondary"
+                          title={
+                            kind === "identical"
+                              ? "In every identical group, select all copies except the best one"
+                              : kind === "same-song"
+                                ? "In every different-versions group, select all copies except the best one"
+                                : "In every group, select all copies except the best one"
+                          }
+                          onClick={autoSelect}
                         >
-                          Clear
+                          All extra copies
                         </button>
-                      ) : null}
+                        {checked.size ? (
+                          <button
+                            className="linkbtn"
+                            onClick={() => setChecked(new Set())}
+                          >
+                            Clear
+                          </button>
+                        ) : null}
+                      </div>
                     </div>
                   </div>
                   <div className="dpv__prefer">
@@ -845,27 +842,29 @@ export function DuplicatesView({
                         : "No preference: the version with the most instruments charted wins."}
                     </span>
                   </div>
-                </div>
+                </>
               ) : null}
 
               {groups && groups.length > 0 ? (
-                <div className="seg dpv__kinds">
-                  {(
-                    [
-                      ["all", "All"],
-                      ["identical", "Identical"],
-                      ["same-song", "Different versions"],
-                    ] as [Kind, string][]
-                  ).map(([k, l]) => (
-                    <button
-                      key={k}
-                      type="button"
-                      className={kind === k ? "on" : ""}
-                      onClick={() => setKind(k)}
-                    >
-                      {l}
-                    </button>
-                  ))}
+                <div className="dpv__kinds">
+                  <div className="seg" role="group" aria-label="Show">
+                    {(
+                      [
+                        ["all", "All"],
+                        ["identical", "Identical"],
+                        ["same-song", "Different versions"],
+                      ] as [Kind, string][]
+                    ).map(([k, l]) => (
+                      <button
+                        key={k}
+                        type="button"
+                        className={kind === k ? "on" : ""}
+                        onClick={() => setKind(k)}
+                      >
+                        {l}
+                      </button>
+                    ))}
+                  </div>
                 </div>
               ) : null}
 
@@ -904,13 +903,13 @@ export function DuplicatesView({
               <>
                 {broken && broken.length > 0 ? (
                   <div className="dpv__brokenhead">
-                    <p className="ltool__dim">
+                    <p>
                       These folders are missing their chart, their audio or
-                      both, so Clone Hero won't load them. Fix them with a fresh
+                      both, so Clone Hero won’t load them. Fix them with a fresh
                       download, or remove them.
                     </p>
                     <button
-                      className="btn-primary dpv__fixall"
+                      className="btn-primary"
                       disabled={!!bulkRun && fixed < bulkRun.total}
                       onClick={() => {
                         const pick = selectedHere.length
@@ -950,7 +949,7 @@ export function DuplicatesView({
                     <p>No broken songs found.</p>
                   </div>
                 ) : (
-                  <div className="dpv__broken">
+                  <div>
                     {broken.map((e) => {
                       const rel = brokenRel(e);
                       const on = checked.has(rel);
@@ -986,10 +985,7 @@ export function DuplicatesView({
                               <Icon name="check" size={12} />
                             </span>
                           </label>
-                          <span className="dpv__bicon">
-                            <Icon name="alert" size={18} />
-                          </span>
-                          <span className="dpv__btext">
+                          <span>
                             <span className="dpv__bname" title={rel}>
                               {stripTags(label)}
                             </span>
@@ -1035,7 +1031,6 @@ export function DuplicatesView({
                 )}
               </>
             ) : null}
-            {error ? <div className="lib__error">⚠ {error}</div> : null}
           </div>
 
           {selectedHere.length > 0 ? (
@@ -1050,68 +1045,67 @@ export function DuplicatesView({
                   </span>
                 ) : null}
               </span>
-              <div className="lib__spacer" />
-              {confirmTrash ? (
-                <>
-                  <span
-                    className={del.permanent ? "ltool__warn" : "ltool__dim"}
-                  >
-                    {del.permanent
-                      ? `Delete ${selectedHere.length} permanently? This can’t be undone.`
-                      : `Move ${selectedHere.length} to the ${del.bin}?`}
-                  </span>
-                  <button
-                    className="btn-secondary"
-                    onClick={() => setConfirmTrash(false)}
-                  >
-                    Cancel
-                  </button>
-                  <button
-                    className="btn-primary ltool__dangerbtn"
-                    disabled={busy}
-                    onClick={() => void trashSelected()}
-                  >
-                    {busy
-                      ? "Working…"
-                      : del.permanent
-                        ? "Yes, delete"
-                        : "Yes, remove"}
-                  </button>
-                </>
-              ) : (
-                <>
-                  <button
-                    className="btn-secondary"
-                    onClick={() => setChecked(new Set())}
-                  >
-                    Clear
-                  </button>
-                  <button
-                    className="btn-secondary"
-                    disabled={busy}
-                    title={`Move them to a folder of your choice instead of deleting. Works where the ${del.bin} does not (e.g. Wine on Linux).`}
-                    onClick={() => void moveSelected()}
-                  >
-                    Move to folder…
-                  </button>
-                  <button
-                    className="btn-primary ltool__dangerbtn"
-                    disabled={busy}
-                    onClick={() => setConfirmTrash(true)}
-                  >
-                    <Icon name="trash" size={13} /> {del.verb}
-                  </button>
-                </>
-              )}
+              <div className="ltool__barend">
+                {confirmTrash ? (
+                  <>
+                    <span
+                      className={del.permanent ? "ltool__warn" : "ltool__dim"}
+                    >
+                      {del.permanent
+                        ? `Delete ${selectedHere.length} permanently? This can’t be undone.`
+                        : `Move ${selectedHere.length} to the ${del.bin}?`}
+                    </span>
+                    <button
+                      className="btn-primary"
+                      disabled={busy}
+                      onClick={() => void trashSelected()}
+                    >
+                      {busy
+                        ? "Working…"
+                        : del.permanent
+                          ? "Yes, delete"
+                          : "Yes, remove"}
+                    </button>
+                    <button
+                      className="btn-secondary"
+                      onClick={() => setConfirmTrash(false)}
+                    >
+                      Cancel
+                    </button>
+                  </>
+                ) : (
+                  <>
+                    <button
+                      className="btn-secondary"
+                      onClick={() => setChecked(new Set())}
+                    >
+                      Clear
+                    </button>
+                    <button
+                      className="btn-secondary"
+                      disabled={busy}
+                      title={`Move them to a folder of your choice instead of deleting. Works where the ${del.bin} does not (e.g. Wine on Linux).`}
+                      onClick={() => void moveSelected()}
+                    >
+                      Move to folder…
+                    </button>
+                    <button
+                      className="btn-primary"
+                      disabled={busy}
+                      onClick={() => setConfirmTrash(true)}
+                    >
+                      <Icon name="trash" size={13} /> {del.verb}
+                    </button>
+                  </>
+                )}
+              </div>
             </div>
           ) : null}
         </>
       ) : (
         <div className="ltool__body">
           <div className="dpv__start">
-            <p className="dpv__lead">
-              What should be scanned? A big library takes a moment.
-            </p>
+            <p>What should be scanned? A big library takes a moment.</p>
             <div className="dpv__startopts">
               <button
                 className="dpv__startopt"
@@ -1122,9 +1116,7 @@ export function DuplicatesView({
                   void scan(new Set());
                 }}
               >
-                <span className="dpv__starticon">
-                  <Icon name="folder" size={20} />
-                </span>
+                <Icon name="folder" size={20} />
                 <span>
                   <span className="dpv__startt">
                     {scanning ? "Scanning…" : "Scan everything"}
@@ -1139,9 +1131,7 @@ export function DuplicatesView({
                 disabled={folders.length === 0 || scanning}
                 onClick={() => setPickerOpen((o) => !o)}
               >
-                <span className="dpv__starticon">
-                  <Icon name="filter" size={20} />
-                </span>
+                <Icon name="filter" size={20} />
                 <span>
                   <span className="dpv__startt">Pick folders</span>
                   <span className="dpv__starts">

@@ -53,6 +53,10 @@ export type IconName =
   | "pause"
   | "previewOff"
   | "dice"
+  | "sortAsc"
+  | "sortDesc"
+  | "arrowUpDown"
+  | "wave"
   | "lightbulb"
   | "playlist"
   | "skipBack"
@@ -67,7 +71,9 @@ export type IconName =
   | "list"
   | "arrowRight"
   | "alert"
-  | "calendar";
+  | "calendar"
+  | "alertCircle"
+  | "minus";
 
 // Obsah jednotlivých ikon (viewBox 0 0 24 24). Stroke dědí currentColor.
 const PATHS: Record<IconName, JSX.Element> = {
@@ -118,11 +124,7 @@ const PATHS: Record<IconName, JSX.Element> = {
     </>
   ),
   download: (
-    <>
-      <path d="M12 3v11" />
-      <path d="M7 10l5 5 5-5" />
-      <path d="M5 20h14" />
-    </>
+    <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4M7 10l5 5 5-5M12 15V3" />
   ),
   settings: (
     <>
@@ -132,10 +134,8 @@ const PATHS: Record<IconName, JSX.Element> = {
   ),
   gamepad: (
     <>
-      <rect x="2" y="7" width="20" height="10" rx="5" />
-      <path d="M6.5 11v2M5.5 12h2" />
-      <circle cx="16" cy="11" r="1" fill="currentColor" stroke="none" />
-      <circle cx="18" cy="13.5" r="1" fill="currentColor" stroke="none" />
+      <path d="M6 11h4M8 9v4M15 12h.01M18 10h.01" />
+      <path d="M17.32 5H6.68a4 4 0 0 0-3.978 3.59c-.006.052-.01.101-.017.152C2.604 9.416 2 14.456 2 16a3 3 0 0 0 3 3c1 0 1.5-.5 2-1l1.414-1.414A2 2 0 0 1 9.828 16h4.344a2 2 0 0 1 1.414.586L17 18c.5.5 1 1 2 1a3 3 0 0 0 3-3c0-1.545-.604-6.584-.685-7.258-.007-.05-.011-.1-.017-.151A4 4 0 0 0 17.32 5z" />
     </>
   ),
   minimize: <line x1="6" y1="15" x2="18" y2="15" />,
@@ -231,6 +231,13 @@ const PATHS: Record<IconName, JSX.Element> = {
       <path d="M14 3v5h5" />
     </>
   ),
+  alertCircle: (
+    <>
+      <circle cx="12" cy="12" r="10" />
+      <path d="M12 8v4M12 16h.01" />
+    </>
+  ),
+  minus: <path d="M5 12h14" />,
   plus: <path d="M12 5v14M5 12h14" />,
   folderPlus: (
     <>
@@ -261,8 +268,10 @@ const PATHS: Record<IconName, JSX.Element> = {
   ),
   refresh: (
     <>
-      <path d="M21 12a9 9 0 1 1-2.6-6.4" />
-      <path d="M21 4v5h-5" />
+      <path d="M3 12a9 9 0 0 1 9-9 9.75 9.75 0 0 1 6.74 2.74L21 8" />
+      <path d="M21 3v5h-5" />
+      <path d="M21 12a9 9 0 0 1-9 9 9.75 9.75 0 0 1-6.74-2.74L3 16" />
+      <path d="M8 16H3v5" />
     </>
   ),
   note: (
@@ -278,29 +287,11 @@ const PATHS: Record<IconName, JSX.Element> = {
       <path d="M3 10h18M8 3v4M16 3v4" />
     </>
   ),
-  play: (
-    <polygon points="7 4 20 12 7 20 7 4" fill="currentColor" stroke="none" />
-  ),
+  play: <path d="M6 3l14 9-14 9z" />,
   pause: (
     <>
-      <rect
-        x="6.5"
-        y="5"
-        width="3.6"
-        height="14"
-        rx="1.2"
-        fill="currentColor"
-        stroke="none"
-      />
-      <rect
-        x="13.9"
-        y="5"
-        width="3.6"
-        height="14"
-        rx="1.2"
-        fill="currentColor"
-        stroke="none"
-      />
+      <rect x="6" y="4" width="4" height="16" rx="1" />
+      <rect x="14" y="4" width="4" height="16" rx="1" />
     </>
   ),
   // „Bez ukázky" – přeškrtnutý kruh (univerzální „není k dispozici").
@@ -310,17 +301,19 @@ const PATHS: Record<IconName, JSX.Element> = {
       <line x1="5.6" y1="5.6" x2="18.4" y2="18.4" />
     </>
   ),
-  // hrací kostka (5) – „Surprise me" / náhodný výběr
+  // hrací kostky – „Surprise me" / náhodný výběr
   dice: (
     <>
-      <rect x="4" y="4" width="16" height="16" rx="3.5" />
-      <circle cx="8.5" cy="8.5" r="1.15" fill="currentColor" stroke="none" />
-      <circle cx="15.5" cy="8.5" r="1.15" fill="currentColor" stroke="none" />
-      <circle cx="12" cy="12" r="1.15" fill="currentColor" stroke="none" />
-      <circle cx="8.5" cy="15.5" r="1.15" fill="currentColor" stroke="none" />
-      <circle cx="15.5" cy="15.5" r="1.15" fill="currentColor" stroke="none" />
+      <rect x="2" y="10" width="12" height="12" rx="2" />
+      <path d="m17.92 14 3.5-3.5a2.24 2.24 0 0 0 0-3l-5-4.92a2.24 2.24 0 0 0-3 0L10 6" />
+      <path d="M6 18h.01M10 14h.01M15 6h.01M18 9h.01" />
     </>
   ),
+  sortAsc: <path d="m3 8 4-4 4 4M7 4v16M11 12h4M11 16h7M11 20h10" />,
+  sortDesc: <path d="m3 16 4 4 4-4M7 20V4M11 4h10M11 8h7M11 12h4" />,
+  arrowUpDown: <path d="m21 16-4 4-4-4M17 20V4M3 8l4-4 4 4M7 4v16" />,
+  // zvuková vlna – právě hrající píseň
+  wave: <path d="M2 10v3M6 6v11M10 3v18M14 8v7M18 5v13M22 10v3" />,
   // žárovka – univerzální symbol pro „tip"
   lightbulb: (
     <>
@@ -329,42 +322,16 @@ const PATHS: Record<IconName, JSX.Element> = {
       <path d="M10 21h4" />
     </>
   ),
-  // playlist – řádky seznamu + přehrávací trojúhelník (import playlistu)
+  // playlist – řádky seznamu + nota (import playlistu, fronta)
   playlist: (
     <>
-      <path d="M4 7h13M4 12h13M4 17h6" />
-      <polygon points="14 15 20 18 14 21" fill="currentColor" stroke="none" />
+      <path d="M21 15V6M12 12H3M16 6H3M12 18H3" />
+      <circle cx="18.5" cy="15.5" r="2.5" />
     </>
   ),
   // přehrávač: předchozí / další (trojúhelník + zarážka)
-  skipBack: (
-    <>
-      <polygon points="18 6 9 12 18 18" fill="currentColor" stroke="none" />
-      <rect
-        x="5.4"
-        y="5.5"
-        width="2.2"
-        height="13"
-        rx="1"
-        fill="currentColor"
-        stroke="none"
-      />
-    </>
-  ),
-  skipForward: (
-    <>
-      <polygon points="6 6 15 12 6 18" fill="currentColor" stroke="none" />
-      <rect
-        x="16.4"
-        y="5.5"
-        width="2.2"
-        height="13"
-        rx="1"
-        fill="currentColor"
-        stroke="none"
-      />
-    </>
-  ),
+  skipBack: <path d="M19 20 9 12l10-8zM5 19V5" />,
+  skipForward: <path d="m5 4 10 8-10 8zM19 5v14" />,
   shuffle: (
     <>
       <path d="M16 3h5v5" />

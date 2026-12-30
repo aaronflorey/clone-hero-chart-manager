@@ -1,0 +1,1253 @@
+/* Library browser: rail, song list, details. */
+.lv {
+  display: grid;
+  position: relative;
+  flex: 1;
+  grid-template-columns: 220px minmax(0, 1fr) 300px;
+  min-height: 0;
+  background: var(--color-surface-content);
+}
+
+.lv__tree,
+.lv__detail {
+  min-height: 0;
+  overflow: hidden auto;
+  background: var(--color-surface-side);
+}
+
+/* Shared with the tools and the dialogs */
+.lib__btn {
+  display: inline-flex;
+  flex: none;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-2);
+  height: 31px;
+  padding: 0 var(--space-4);
+  border: 1px solid var(--color-border-control);
+  border-radius: var(--radius-control);
+  background: var(--color-control-default);
+  font-size: 13px;
+  font-weight: 600;
+  white-space: nowrap;
+  cursor: pointer;
+}
+
+.lib__btn--icon {
+  width: 39px;
+  padding: 0;
+  border-color: var(--color-border-default);
+  background: var(--color-surface-hover);
+}
+
+.lib__btn:disabled {
+  opacity: 0.45;
+  cursor: default;
+}
+
+.lib__btn:hover:not(:disabled),
+.lib__btn--on {
+  background: var(--color-control-selected);
+}
+
+.lib__btn--accent {
+  border-color: var(--color-primary-fill);
+  background: var(--color-primary-fill);
+  color: var(--color-primary-on);
+}
+
+.lib__btn--accent:hover:not(:disabled) {
+  background: var(--color-text-strong);
+}
+
+.lib__sortsel {
+  height: 31px;
+  min-width: 0;
+  padding: 0 30px 0 var(--space-3);
+  border: 1px solid var(--color-border-control);
+  border-radius: var(--radius-control);
+  appearance: none;
+
+  /* The stroke is --color-text-dim, which an image cannot read. */
+  background: var(--color-control-default)
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23a3a3ab' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E")
+    right 11px center / 11px no-repeat;
+  color: var(--color-text-default);
+  font-size: 13px;
+  font-weight: 600;
+  text-overflow: ellipsis;
+  cursor: pointer;
+}
+
+.lib__sortsel:disabled {
+  opacity: 0.5;
+  cursor: default;
+}
+
+.lib__sortsel:hover:not(:disabled) {
+  background-color: var(--color-control-selected);
+}
+
+.lib__sortsel :is(option, optgroup) {
+  background: var(--color-surface-dialog);
+}
+
+.lib__spacer {
+  flex: 1;
+}
+
+.lib__error {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  color: var(--color-status-error);
+}
+
+.lib__tag {
+  display: inline-flex;
+  flex: none;
+  align-items: center;
+  height: 17px;
+  padding: 0 var(--space-2);
+  border: 1px solid var(--color-border-default);
+  border-radius: var(--radius-control);
+  background: var(--color-surface-hover);
+  color: var(--color-text-dim);
+  font-size: 10px;
+  font-weight: 700;
+  white-space: nowrap;
+}
+
+.lv__link {
+  padding: 0;
+  border: none;
+  background: none;
+  color: var(--color-text-dim);
+  font-size: 12px;
+  text-decoration: underline;
+  cursor: pointer;
+}
+
+.lv__link:disabled {
+  opacity: 0.45;
+  cursor: default;
+}
+
+.lv__link:hover:not(:disabled) {
+  color: var(--color-text-strong);
+}
+
+.lvbroken-badge,
+.lv__brokenlink {
+  display: inline-flex;
+  flex: none;
+  align-items: center;
+  gap: 5px;
+  height: 22px;
+  padding: 0 10px;
+  border: 1px solid var(--color-status-warn);
+  border-radius: var(--radius-control);
+  background: color-mix(in srgb, var(--color-status-warn) 10%, transparent);
+  color: var(--color-status-warn);
+  font-size: 12px;
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+.lv__brokenlink {
+  cursor: pointer;
+}
+
+.lv__brokenlink:hover {
+  background: color-mix(in srgb, var(--color-status-warn) 20%, transparent);
+}
+
+.lv__brokenlink--on,
+.lv__brokenlink--on:hover {
+  background: var(--color-status-warn);
+  color: var(--color-primary-on);
+}
+
+.lvfix,
+.lv__fixall {
+  flex: none;
+  height: 24px;
+  padding: 0 10px;
+  border: none;
+  border-radius: var(--radius-control);
+  background: var(--color-instrument-drums);
+  color: var(--color-primary-on);
+  font-size: 12px;
+  font-weight: 700;
+  white-space: nowrap;
+  cursor: pointer;
+}
+
+.lvfix:hover,
+.lv__fixall:hover {
+  background: color-mix(
+    in srgb,
+    var(--color-instrument-drums) 80%,
+    var(--color-text-strong)
+  );
+}
+
+/* A song of a folder outside Songs cannot be replaced by a download. */
+.lv--ext :is(.lvfix, .lvfix-detail, .lv__fixall) {
+  display: none;
+}
+
+/* Rail */
+.lv__tree {
+  border-right: 1px solid var(--color-border-default);
+}
+
+.lv__treesec {
+  padding-bottom: var(--space-2);
+}
+
+.lv__treesec + .lv__treesec {
+  padding-top: var(--space-2);
+  border-top: 1px solid var(--color-border-default);
+}
+
+.lv__treelabel {
+  padding: 0 var(--space-4);
+  color: var(--color-text-faint);
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 1.4px;
+  line-height: 32px;
+  text-transform: uppercase;
+}
+
+.lv__titem {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  width: 100%;
+  height: 34px;
+  padding: 0 var(--space-4);
+  border: none;
+  background: none;
+  color: var(--color-text-dim);
+  font-size: 13px;
+  font-weight: 500;
+  text-align: left;
+  cursor: pointer;
+}
+
+.lv__titem:hover,
+.lv__titem--ctx {
+  background: var(--color-surface-hover);
+  color: var(--color-text-default);
+}
+
+.lv__titem--on,
+.lv__titem--on:hover {
+  background: var(--color-control-selected);
+  color: var(--color-text-default);
+  font-weight: 700;
+}
+
+.lv__titem > svg {
+  flex: none;
+  color: var(--color-text-faint);
+}
+
+.lv__titem > .lv__ttool {
+  color: var(--color-status-ok);
+}
+
+.lv__titem > .lv__tfolder {
+  color: var(--color-status-warn);
+}
+
+.lv__tname {
+  flex: 1;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+/* ScrollName sets the distance and the time. */
+.lv__tname--run {
+  text-overflow: clip;
+}
+
+.lv__tname--run .lv__tname-in {
+  display: inline-block;
+  animation: lv-name-scroll var(--lv-dur) linear 0.4s infinite alternate;
+}
+
+@keyframes lv-name-scroll {
+  0%,
+  10% {
+    transform: none;
+  }
+
+  90%,
+  100% {
+    transform: translateX(var(--lv-shift));
+  }
+}
+
+.lv__tcount {
+  color: var(--color-text-faint);
+  font-size: 11px;
+  font-weight: 400;
+  font-variant-numeric: tabular-nums;
+}
+
+/* Toolbar */
+.lv__main {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  min-height: 0;
+}
+
+.lv__main[hidden],
+.lv__detail[hidden] {
+  display: none;
+}
+
+.lv__bar {
+  display: flex;
+  flex: none;
+  flex-direction: column;
+  gap: 10px;
+  padding: var(--space-3) var(--space-4);
+  border-bottom: 1px solid var(--color-border-default);
+}
+
+.lv__barrow {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+}
+
+.lv__bartools {
+  display: flex;
+  flex: none;
+  gap: var(--space-2);
+}
+
+.lv__crumbs {
+  display: flex;
+  flex: 1;
+  align-items: center;
+  min-width: 0;
+  overflow-x: auto;
+  scrollbar-width: none;
+}
+
+.crumb,
+.crumb__wrap {
+  display: inline-flex;
+  flex: none;
+  align-items: center;
+  white-space: nowrap;
+}
+
+.crumb {
+  gap: 6px;
+  height: 31px;
+  padding: 0 6px;
+  border: none;
+  background: none;
+  color: var(--color-text-dim);
+  font-size: 13px;
+  cursor: pointer;
+}
+
+.crumb:hover {
+  color: var(--color-text-strong);
+}
+
+.crumb__sep {
+  color: var(--color-text-faint);
+}
+
+.lv__extnote {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  color: var(--color-text-dim);
+  font-size: 12px;
+}
+
+.lv__search {
+  display: flex;
+  flex: 0 1 200px;
+  align-items: center;
+  gap: var(--space-2);
+  min-width: 130px;
+  height: 33px;
+  padding: 0 var(--space-3);
+  border: 1px solid var(--color-border-default);
+  border-radius: var(--radius-control);
+  background: var(--color-surface-hover);
+  color: var(--color-text-faint);
+}
+
+.lv__search:focus-within {
+  border-color: var(--color-accent);
+}
+
+.lv__search input {
+  flex: 1;
+  min-width: 0;
+  padding: 0;
+  border: none;
+  outline: none;
+  background: none;
+  color: var(--color-text-default);
+  font-size: 13px;
+}
+
+.lv__search input::placeholder,
+.lv__finput::placeholder {
+  color: var(--color-text-faint);
+}
+
+.lib__sort {
+  display: flex;
+  flex: 0 1 267px;
+  gap: var(--space-2);
+  min-width: 190px;
+}
+
+.lib__sort select {
+  flex: 1;
+}
+
+.lv__fcount {
+  display: inline-grid;
+  place-items: center;
+  min-width: 18px;
+  height: 18px;
+  margin-right: -6px;
+  padding: 0 5px;
+  border-radius: var(--radius-control);
+  background: var(--color-accent);
+  color: var(--color-primary-on);
+  font-size: 11px;
+}
+
+/* Filters. The roll grows its grid row, like the drawer of the search. */
+.lvfroll {
+  display: grid;
+  flex: none;
+  grid-template-rows: 0fr;
+  background: var(--color-surface-box);
+  transition: grid-template-rows 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.lvfroll--open {
+  grid-template-rows: 1fr;
+}
+
+.lvfroll:not(.lvfroll--open) {
+  visibility: hidden;
+  transition:
+    grid-template-rows 0.3s cubic-bezier(0.4, 0, 0.2, 1),
+    visibility 0s 0.3s;
+}
+
+.lvfroll__inner {
+  min-height: 0;
+  overflow: hidden;
+}
+
+.lv__filters {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-3) var(--space-5);
+  padding: var(--space-3) var(--space-4) var(--space-4);
+  border-bottom: 1px solid var(--color-border-default);
+}
+
+.lv__fgroup {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  min-width: 0;
+}
+
+.lv__fgroup--text {
+  flex: 1 1 130px;
+}
+
+.lv__flabel {
+  color: var(--color-text-dim);
+  font-size: 12px;
+  font-weight: 700;
+  line-height: 16px;
+}
+
+.lv__fhint,
+.lv__fsumcount {
+  color: var(--color-text-faint);
+  font-size: 11px;
+}
+
+.lv__chips,
+.lv__chipgroup,
+.lv__range {
+  display: flex;
+  align-items: center;
+  gap: var(--space-1);
+}
+
+.lv__chips {
+  flex-wrap: wrap;
+}
+
+.lv__chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  height: 32px;
+  padding: 0 11px;
+  border: 1px solid var(--color-border-control);
+  border-radius: var(--radius-control);
+  background: var(--color-control-default);
+  font-size: 13px;
+  font-weight: 600;
+  white-space: nowrap;
+  cursor: pointer;
+}
+
+.lv__chip:hover {
+  background: var(--color-control-selected);
+}
+
+.lv__chip--on,
+.lv__chip--on:hover {
+  border-color: var(--color-primary-fill);
+  background: var(--color-primary-fill);
+  color: var(--color-primary-on);
+}
+
+.lv__chipsep {
+  width: 1px;
+  height: 20px;
+  margin: 0 var(--space-1);
+  background: var(--color-border-control);
+}
+
+.lv__range {
+  gap: var(--space-2);
+  color: var(--color-text-faint);
+  font-size: 12px;
+}
+
+.lv__range select {
+  width: 58px;
+  height: 32px;
+}
+
+.lv__finput {
+  width: 100%;
+  height: 32px;
+  padding: 0 30px 0 11px;
+  border: 1px solid var(--color-border-default);
+  border-radius: var(--radius-control);
+  outline: none;
+  background: var(--color-surface-inset);
+  color: var(--color-text-default);
+  font-size: 13px;
+}
+
+.lv__finput:focus {
+  border-color: var(--color-accent);
+}
+
+.lv__fsumcount {
+  font-size: 13px;
+  line-height: 32px;
+  white-space: nowrap;
+}
+
+.lv__fsumcount b {
+  color: var(--color-text-default);
+}
+
+/* Bars between the toolbar and the list */
+.lib__reveal,
+.lv__bulk,
+.lv__main > .lib__error {
+  flex: none;
+  padding: var(--space-2) var(--space-4);
+  border-bottom: 1px solid var(--color-border-default);
+  background: var(--color-surface-box);
+}
+
+.lib__reveal,
+.lv__bulk {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-2);
+}
+
+.lib__reveal-label {
+  color: var(--color-text-dim);
+  font-size: 12px;
+}
+
+.lib__reveal-chip {
+  max-width: 100%;
+  height: 24px;
+  padding: 0 10px;
+  overflow: hidden;
+  border: 1px solid var(--color-border-control);
+  border-radius: var(--radius-control);
+  background: var(--color-control-default);
+  font-size: 12px;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  cursor: pointer;
+}
+
+.lib__reveal-chip:hover {
+  background: var(--color-control-selected);
+}
+
+.lib__reveal-chip--on,
+.lib__reveal-chip--on:hover {
+  border-color: var(--color-primary-fill);
+  background: var(--color-primary-fill);
+  color: var(--color-primary-on);
+}
+
+/* The details have the same actions, so the bar shows only without them. */
+.lv__bulk {
+  display: none;
+  gap: var(--space-1);
+}
+
+.lv__bulk button {
+  padding: 0 9px;
+}
+
+.lv__bulkcount {
+  margin-right: var(--space-1);
+  font-size: 13px;
+  font-weight: 600;
+}
+
+/* List header */
+.lv__head {
+  display: grid;
+  flex: none;
+  align-items: center;
+  gap: 14px;
+  padding: 0 var(--space-4);
+  border-bottom: 1px solid var(--color-border-default);
+
+  /* Keeps the columns over the rows, which lose the width of the scrollbar. */
+  overflow-y: scroll;
+  scrollbar-gutter: stable;
+}
+
+.lv__head::-webkit-scrollbar-thumb {
+  background: none;
+}
+
+.lv__head--cards {
+  --art: 64px;
+
+  grid-template-columns: 19px var(--art) minmax(0, 1fr) 256px 18px;
+  height: 45px;
+}
+
+.lv__head--list {
+  grid-template-columns: 19px 1fr;
+  height: 33px;
+}
+
+.lv__hsorts {
+  display: grid;
+  grid-template-columns: auto auto;
+  justify-content: start;
+  gap: 3px var(--space-1);
+}
+
+.lv__hsorts > *,
+.lv__hinst > *,
+.lv__hname {
+  padding: 0;
+  border: none;
+  background: none;
+  cursor: pointer;
+}
+
+.lv__hsorts > *,
+.lv__hname {
+  display: flex;
+  align-items: center;
+  gap: 2px;
+  color: var(--color-text-faint);
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 1.4px;
+  line-height: 13px;
+  text-transform: uppercase;
+}
+
+.lv__hinst > * {
+  display: grid;
+  position: relative;
+  place-items: center;
+  width: 48px;
+  opacity: 0.55;
+}
+
+.lv__hsorts > *:hover,
+.lv__hname:hover,
+.lv__hsorts > *.on,
+.lv__hname.on {
+  color: var(--color-text-default);
+}
+
+.lv__hinst {
+  display: flex;
+  gap: var(--space-1);
+}
+
+.lv__hinst > *:hover,
+.lv__hinst > *.on {
+  opacity: 1;
+}
+
+.lvsort {
+  opacity: 0;
+}
+
+.lvsort--on {
+  opacity: 1;
+}
+
+.lv__hinst .lvsort {
+  position: absolute;
+  top: 4px;
+  right: 2px;
+}
+
+/* Rows. LibraryView computes the scroll offsets from the height of a card. */
+.lv__list {
+  flex: 1;
+  min-height: 0;
+  overflow: hidden scroll;
+}
+
+/* Its own layer while the filters roll, so the rows only move. */
+.lv__list--rolling {
+  will-change: transform;
+}
+
+.lib__empty {
+  padding: 64px var(--space-6);
+  color: var(--color-text-faint);
+  text-align: center;
+}
+
+.lib__empty button {
+  font-size: 13px;
+}
+
+.lv__list .song {
+  grid-template-columns: 19px var(--art) minmax(0, 1fr) 256px 18px;
+  gap: 14px;
+  height: 98px;
+  padding: 0 var(--space-4);
+}
+
+.lv__list .song__title {
+  font-size: 15px;
+  line-height: 20px;
+}
+
+.lv__list .song__artist {
+  line-height: 18px;
+}
+
+.lv__list .song__meta {
+  gap: var(--space-3);
+}
+
+:is(.lv__list, .lv__detail) .badge {
+  font-size: 11px;
+  font-weight: 700;
+}
+
+:is(.lv__list, .lv__detail) .instruments {
+  gap: var(--space-1);
+}
+
+:is(.lv__list, .lv__detail) .instrument {
+  width: 48px;
+}
+
+.compact-rows .lv__head--cards {
+  --art: 44px;
+}
+
+.compact-rows .lv__list .song {
+  height: 58px;
+}
+
+.compact-rows .lv__list .song__title {
+  font-size: 14px;
+}
+
+.lvli {
+  display: grid;
+  grid-template-columns: 19px 14px minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 14px;
+  height: 31px;
+  padding: 0 var(--space-4);
+  font-size: 12px;
+}
+
+.lvli:nth-child(even) {
+  background: var(--color-surface-row-alt);
+}
+
+.lvli:hover {
+  background: var(--color-surface-hover);
+}
+
+.lvli__name {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.lvli__dir,
+.lvbroken-dir,
+.lvdim {
+  color: var(--color-text-faint);
+}
+
+.lvtag-broken {
+  border-color: var(--color-status-warn);
+  color: var(--color-status-warn);
+}
+
+.lv__list .song--selected,
+.lv__list .song--selected:hover,
+.lv__list .song--checked,
+.lv__list .song--checked:hover {
+  background: var(--color-surface-button);
+}
+
+.lv__list .lvrow--cut {
+  opacity: 0.5;
+}
+
+.lvart-icon,
+.lvart-none,
+.lv__dart--none {
+  display: grid;
+  place-items: center;
+  background: var(--color-surface-hover);
+  color: var(--color-text-dim);
+}
+
+.lvart-none {
+  width: 100%;
+  height: 100%;
+  color: var(--color-text-faint);
+}
+
+.lvart-none--loading svg {
+  visibility: hidden;
+}
+
+.lvart-broken {
+  color: var(--color-status-warn);
+}
+
+.lvbroken-cell {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: var(--space-2);
+}
+
+.lvkebab {
+  display: grid;
+  place-items: center;
+  width: 28px;
+  height: 32px;
+  margin: 0 -5px;
+  padding: 0;
+  border: none;
+  background: none;
+  color: var(--color-text-dim);
+  cursor: pointer;
+}
+
+.lvkebab:hover {
+  color: var(--color-text-strong);
+}
+
+.lv__seg {
+  display: inline-flex;
+  flex: none;
+  gap: 2px;
+  height: 33px;
+  padding: 2px;
+  border: 1px solid var(--color-border-default);
+  border-radius: var(--radius-control);
+  background: var(--color-surface-hover);
+}
+
+.lv__seg button {
+  display: grid;
+  place-items: center;
+  min-width: 32px;
+  padding: 0;
+  border: none;
+  border-radius: var(--radius-control);
+  background: none;
+  color: var(--color-text-dim);
+  cursor: pointer;
+}
+
+.lv__seg button:hover {
+  color: var(--color-text-strong);
+}
+
+.lv__seg button.on {
+  background: var(--color-primary-fill);
+  color: var(--color-primary-on);
+}
+
+/* Status bar */
+.lib__actions {
+  display: flex;
+  flex: none;
+  align-items: center;
+  gap: 10px;
+  height: 49px;
+  padding: 0 var(--space-4);
+  border-top: 1px solid var(--color-border-default);
+  background: var(--color-surface-side);
+  white-space: nowrap;
+}
+
+.lib__selinfo,
+.lv__bulkrun {
+  color: var(--color-text-dim);
+  font-size: 12px;
+}
+
+.lib__selinfo {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.lv__bulkrun {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.lv__bulkrun--done > svg {
+  color: var(--color-status-ok);
+}
+
+.lv__bulkrun-x {
+  display: grid;
+  place-items: center;
+  width: 22px;
+  height: 22px;
+  padding: 0;
+  border: none;
+  background: none;
+  cursor: pointer;
+}
+
+.lv__bulkrun-x:hover {
+  color: var(--color-text-strong);
+}
+
+.lib__hint {
+  flex: 0 1 auto;
+  min-width: 0;
+  overflow: hidden;
+  color: var(--color-text-faint);
+  font-size: 11px;
+  text-overflow: ellipsis;
+}
+
+/* Details */
+.lv__detail {
+  border-left: 1px solid var(--color-border-default);
+}
+
+.lv__dsong,
+.lv__dmulti {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  padding: 0 18px var(--space-4);
+}
+
+.lv__dartwrap {
+  flex: none;
+  height: auto;
+  border-radius: 0;
+}
+
+.lv__dartwrap:hover .song__preview,
+.lvstack__card--front:hover .song__preview {
+  opacity: 1;
+}
+
+.lv__dart {
+  display: block;
+  flex: none;
+  width: 100%;
+  aspect-ratio: 1;
+  object-fit: cover;
+}
+
+/* The art fills the pane from edge to edge. */
+.lv__dsong > :first-child,
+.lv__dmulti > .lv__dart {
+  width: auto;
+  margin: 0 -18px 6px;
+}
+
+.lv__dart--none {
+  display: grid;
+  color: var(--color-text-faint);
+}
+
+.lv__dart.lvart-broken {
+  color: var(--color-status-warn);
+}
+
+.lv__fcover {
+  display: grid;
+}
+
+.lv__fcover--grid {
+  grid-template-columns: 1fr 1fr;
+}
+
+.lv__fcover img {
+  display: block;
+  width: 100%;
+  aspect-ratio: 1;
+  object-fit: cover;
+}
+
+.lvsum {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-1);
+}
+
+.lvsum__head {
+  display: flex;
+  align-items: baseline;
+  gap: var(--space-2);
+}
+
+.lv__dtitle {
+  flex: 1;
+  min-width: 0;
+  font-size: 19px;
+  font-weight: 700;
+  line-height: 24px;
+  overflow-wrap: anywhere;
+}
+
+.lvstack__count {
+  color: var(--color-text-faint);
+  font-size: 11px;
+  font-variant-numeric: tabular-nums;
+}
+
+.lv__dartist {
+  font-size: 14px;
+  line-height: 18px;
+}
+
+.lv__dsub {
+  color: var(--color-text-dim);
+  font-size: 12px;
+  line-height: 15px;
+}
+
+.lvsum__meta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-1) var(--space-3);
+}
+
+.lvsum__meta .song__charter {
+  flex-basis: 100%;
+  color: var(--color-text-faint);
+  font-size: 12px;
+}
+
+.lv__ddiffs {
+  margin-top: 6px;
+}
+
+.lv__dlabel {
+  padding-top: 10px;
+  border-top: 1px solid var(--color-border-default);
+  color: var(--color-text-faint);
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 1.4px;
+  text-transform: uppercase;
+}
+
+.lvbroken-note {
+  color: var(--color-text-dim);
+  line-height: 1.45;
+}
+
+.lvbroken-note strong {
+  color: var(--color-status-warn);
+}
+
+.lvbroken-note code,
+.lv__dpath {
+  font-family: var(--font-mono);
+  font-size: 12px;
+}
+
+.lv__dactions,
+.lv__dactions--grid {
+  display: grid;
+  gap: 10px;
+}
+
+.lv__dactions--grid {
+  grid-template-columns: 1fr 1fr;
+  gap: 10px var(--space-2);
+}
+
+.lv__dactions--grid .btn-secondary {
+  height: 35px;
+  padding: 0;
+  font-size: 12px;
+}
+
+.lv__dkv {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  gap: 6px var(--space-3);
+  margin: 0;
+  color: var(--color-text-faint);
+  font-size: 12px;
+}
+
+.lv__dpath {
+  margin: 0;
+  color: var(--color-text-dim);
+  overflow-wrap: anywhere;
+}
+
+.lv__dempty {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  height: 100%;
+  padding: 18px;
+  color: var(--color-text-faint);
+  font-size: 12px;
+  line-height: 17px;
+  text-align: center;
+}
+
+.lv__dempty span {
+  max-width: 230px;
+}
+
+/* Covers of the selected songs. CoverStack places the cards. */
+.lvstack-wrap {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.lvstack {
+  position: relative;
+  margin: 0 -18px;
+  aspect-ratio: 1;
+  overflow: hidden;
+}
+
+.lvstack__card {
+  position: absolute;
+  width: 72%;
+  height: 72%;
+  border: 1px solid var(--color-border-strong);
+  transition:
+    transform 0.22s ease-out,
+    opacity 0.22s ease-out;
+}
+
+.lvstack__card:not(.lvstack__card--front) {
+  cursor: pointer;
+}
+
+.lv__toast {
+  position: absolute;
+  bottom: 61px;
+  left: 50%;
+  z-index: 90;
+  max-width: 80%;
+  padding: 10px var(--space-4);
+  border: 1px solid var(--color-border-strong);
+  background: var(--color-surface-dialog);
+  font-size: 13px;
+  font-weight: 600;
+  transform: translateX(-50%);
+}
+
+/* The list needs the room more than the details do. */
+@media (width <= 1400px) {
+  .workspace:not(:has(> .sidebar--rail)) .lv {
+    grid-template-columns: 220px minmax(0, 1fr);
+  }
+
+  .workspace:not(:has(> .sidebar--rail)) .lv__detail {
+    display: none;
+  }
+
+  .workspace:not(:has(> .sidebar--rail)) .lv__bulk {
+    display: flex;
+  }
+}
+
+@media (width <= 1240px) {
+  .lv {
+    grid-template-columns: 220px minmax(0, 1fr);
+  }
+
+  .lv__detail {
+    display: none;
+  }
+
+  .lv__bulk {
+    display: flex;
+  }
+}

@@ -10,9 +10,9 @@ const publicKey = process.env.MYGO_UPDATER_PUBLIC_KEY?.trim();
 const seed = "build/catalog-seed.db.gz";
 
 export default {
-  name: "Clone Hero Chart Manager",
-  slug: "chm",
-  identifier: "com.zipeek.chm",
+  name: "Chart Studio",
+  slug: "chart-studio",
+  identifier: "com.aaronflorey.chartstudio",
   version: pkg.version,
   publisher: pkg.author,
   icon: "build/icon-1024.png",
@@ -33,7 +33,7 @@ export default {
   ],
 
   ...(publicKey && {
-    updates: { publicKey, github: "xlzipx/clone-hero-chart-manager" },
+    updates: { publicKey, github: "aaronflorey/clone-hero-chart-manager" },
   }),
 
   macos: {
@@ -41,7 +41,7 @@ export default {
     minimumSystemVersion: "13.1",
     infoPlist: { LSApplicationCategoryType: "public.app-category.music" },
   },
-  windows: { icon: "build/icon.ico", installerInclude: "build/installer.nsh" },
+  windows: { icon: "build/icon.ico" },
   linux: {
     comment: pkg.description,
     categories: ["AudioVideo"],

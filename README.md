@@ -1,26 +1,10 @@
-<p align="center">
-  <a href="https://chartmanager.app/" title="Open the Chart Manager website">
-    <img alt="Chart Manager, a desktop app for Clone Hero and YARG charts" width="880" src="docs/img/readme-hero.webp" />
-  </a>
-</p>
+# Chart Studio
 
-<p align="center">
-  <a href="https://github.com/xlzipx/clone-hero-chart-manager/releases/latest"><img alt="Latest release" src="https://img.shields.io/github/v/release/xlzipx/clone-hero-chart-manager?style=flat-square&label=release&color=2fd6c0" /></a>
-  <a href="https://github.com/xlzipx/clone-hero-chart-manager/releases"><img alt="Downloads" src="https://img.shields.io/endpoint?url=https%3A%2F%2Fchartmanager.app%2Fapi%2Fdownloads&style=flat-square" /></a>
+<p>
+  <a href="https://github.com/aaronflorey/clone-hero-chart-manager/releases/latest"><img alt="Latest release" src="https://img.shields.io/github/v/release/aaronflorey/clone-hero-chart-manager?style=flat-square&label=release&color=2fd6c0" /></a>
   <a href="#install"><img alt="Platforms: Windows, macOS, Linux" src="https://img.shields.io/badge/platform-Windows%20%7C%20macOS%20%7C%20Linux-4d8cff?style=flat-square" /></a>
-  <a href="LICENSE"><img alt="License: MIT" src="https://img.shields.io/github/license/xlzipx/clone-hero-chart-manager?style=flat-square&color=e15cf7" /></a>
-  <a href="docs/building.md"><img alt="Built with Go and React" src="https://img.shields.io/badge/built%20with-Go%20%2B%20React-ff5257?style=flat-square" /></a>
+  <a href="LICENSE"><img alt="License: MIT" src="https://img.shields.io/github/license/aaronflorey/clone-hero-chart-manager?style=flat-square&color=e15cf7" /></a>
 </p>
-
-<p align="center">
-  <b><a href="https://chartmanager.app/">Website</a></b>
-  &nbsp;·&nbsp;
-  <b><a href="https://github.com/xlzipx/clone-hero-chart-manager/releases/latest">Download</a></b>
-  &nbsp;·&nbsp;
-  <b><a href="#install">Install</a></b>
-</p>
-
-# Clone Hero Chart Manager
 
 A free desktop app for **Windows, macOS and Linux** that finds charts on
 [RhythmVerse](https://rhythmverse.co/songfiles/game) and
@@ -73,12 +57,12 @@ Also included:
 
 | Platform | File | Notes |
 | --- | --- | --- |
-| Windows | `chm-setup-<version>-amd64.exe` | Installer with automatic updates. |
-| Windows | `chm-<version>-windows-portable.zip` | No install: unzip anywhere and run. |
-| macOS 13.1 or later | `chm-<version>-arm64.dmg` | Unsigned: the first launch needs right-click, then **Open**. Onyx needs Rosetta 2 (`softwareupdate --install-rosetta`). |
-| Linux (x86-64) | `chm-<version>-linux-x86_64.AppImage` | `chmod +x` and run. |
-| Debian, Ubuntu | `chm_<version>_amd64.deb` | |
-| Fedora | `chm-<version>-1.x86_64.rpm` | |
+| Windows | `chart-studio-setup-<version>-amd64.exe` | Installer with automatic updates. |
+| Windows | `chart-studio-<version>-windows-portable.zip` | No install: unzip anywhere and run. |
+| macOS 13.1 or later | `chart-studio-<version>-arm64.dmg` | Unsigned: the first launch needs right-click, then **Open**. Onyx needs Rosetta 2 (`softwareupdate --install-rosetta`). |
+| Linux (x86-64) | `chart-studio-<version>-linux-x86_64.AppImage` | `chmod +x` and run. |
+| Debian, Ubuntu | `chart-studio_<version>_amd64.deb` | |
+| Fedora | `chart-studio-<version>-1.x86_64.rpm` | |
 
 Windows needs the [WebView2 Runtime](https://developer.microsoft.com/microsoft-edge/webview2/),
 which Windows 11 and up-to-date Windows 10 already have. Linux needs GTK 4.14 or later and
@@ -86,21 +70,20 @@ WebKitGTK 6.0. Song previews also need GStreamer's libav plugin: the `.deb` and 
 install it, with the AppImage install it yourself (`gstreamer1.0-libav` on Debian and
 Ubuntu).
 
-Get them from the [latest release](https://github.com/xlzipx/clone-hero-chart-manager/releases/latest)
-or the [website](https://chartmanager.app/). On first launch the app finds your
-Songs folder and games where it can; otherwise Settings opens and you point it at the
-Songs folder once.
+Get them from the [latest release](https://github.com/aaronflorey/clone-hero-chart-manager/releases/latest). On
+first launch the app finds your Songs folder and games where it can; otherwise Settings
+opens and you point it at the Songs folder once.
 
 After a download, open **Settings, then Scan Songs** in Clone Hero to see the new charts.
 
 Building from source is described in [docs/building.md](docs/building.md).
 
-## Related projects
+## Origin
 
-**[Clone Hero Chart Studio](https://github.com/xlzipx/clone-hero-chart-studio)** is a
-chart editor for Clone Hero with its own engine (drums and 5-fret guitar and bass, in 2D,
-3D and split views). If Chart Manager is how you find and organise charts, Chart Studio is
-how you make them.
+Chart Studio is a fork of
+[Clone Hero Chart Manager](https://github.com/xlzipx/clone-hero-chart-manager) by ZIPEEK.
+It is developed separately. It is also unrelated to ZIPEEK's chart editor,
+[Clone Hero Chart Studio](https://github.com/xlzipx/clone-hero-chart-studio).
 
 ## License
 

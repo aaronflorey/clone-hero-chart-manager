@@ -12,10 +12,10 @@ import (
 	"strings"
 	"unicode/utf16"
 
-	"github.com/xlzipx/clone-hero-chart-manager/app/internal/foldertmpl"
-	"github.com/xlzipx/clone-hero-chart-manager/app/internal/model"
-	"github.com/xlzipx/clone-hero-chart-manager/app/internal/songid"
-	"github.com/xlzipx/clone-hero-chart-manager/app/internal/songmeta"
+	"github.com/aaronflorey/clone-hero-chart-manager/app/internal/foldertmpl"
+	"github.com/aaronflorey/clone-hero-chart-manager/app/internal/model"
+	"github.com/aaronflorey/clone-hero-chart-manager/app/internal/songid"
+	"github.com/aaronflorey/clone-hero-chart-manager/app/internal/songmeta"
 )
 
 const (

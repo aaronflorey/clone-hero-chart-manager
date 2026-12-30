@@ -13,8 +13,8 @@ import (
 	"strings"
 	"time"
 
-	"github.com/xlzipx/clone-hero-chart-manager/app/internal/songid"
-	"github.com/xlzipx/clone-hero-chart-manager/app/internal/songmeta"
+	"github.com/aaronflorey/clone-hero-chart-manager/app/internal/songid"
+	"github.com/aaronflorey/clone-hero-chart-manager/app/internal/songmeta"
 )
 
 const (

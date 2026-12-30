@@ -2,9 +2,10 @@ import { useEffect, useState } from "react";
 
 import type { ReleaseNotes } from "../../../shared/types";
 import { useStore } from "../store";
+import { Icon } from "./Icon";
 
 const RELEASES_PAGE =
-  "https://github.com/xlzipx/clone-hero-chart-manager/releases";
+  "https://github.com/aaronflorey/clone-hero-chart-manager/releases";
 
 /** Zvýrazní `**tučné**` v jednom řádku. */
 function inline(text: string, key: number): JSX.Element {
@@ -88,7 +89,7 @@ export function renderNotes(body: string): JSX.Element[] {
   return out;
 }
 
-/** ISO datum → „Jul 6, 2026" (nebo prázdné, když se nepodaří naparsovat). */
+/** ISO datum → „6 Jul 2026" (nebo prázdné, když se nepodaří naparsovat). */
 export function fmtDate(iso?: string): string {
   if (!iso) {
     return "";
@@ -100,7 +101,7 @@ export function fmtDate(iso?: string): string {
     return "";
   }
 
-  return d.toLocaleDateString(undefined, {
+  return d.toLocaleDateString("en-GB", {
     year: "numeric",
     month: "short",
     day: "numeric",
@@ -186,19 +187,16 @@ export function WhatsNew(): JSX.Element | null {
         }
       }}
     >
-      <div
-        className="modal modal--whatsnew"
-        onMouseDown={(e) => e.stopPropagation()}
-      >
+      <div className="modal" onMouseDown={(e) => e.stopPropagation()}>
         <div className="modal__head">
           <h2>{title}</h2>
           <button className="modal__close" onClick={() => setShow(false)}>
-            ✕
+            <Icon name="close" size={15} />
           </button>
         </div>
-        <div className="modal__body wn__body">
+        <div className="modal__body">
           {loading ? (
-            <p className="wn__p wn__muted">Loading release notes…</p>
+            <p className="wn__p">Loading release notes…</p>
           ) : releases.length > 0 ? (
             releases.map((rel) => (
               <section className="wn__rel" key={rel.version}>
@@ -211,12 +209,12 @@ export function WhatsNew(): JSX.Element | null {
                 {rel.body.trim() ? (
                   renderNotes(rel.body)
                 ) : (
-                  <p className="wn__p wn__muted">No release notes.</p>
+                  <p className="wn__p">No release notes.</p>
                 )}
               </section>
             ))
           ) : (
-            <p className="wn__p wn__muted">
+            <p className="wn__p">
               Release notes could not be loaded. You can view them on GitHub.
             </p>
           )}

@@ -365,24 +365,20 @@ export function CleanupView({
   affected.sort((a, b) => COLLATOR.compare(a.name, b.name));
 
   return (
-    <div
-      className="ltool"
-      style={{ "--sc": "var(--g-vocals)" } as React.CSSProperties}
-    >
+    <div className="ltool">
       <ToolHead
         icon="trash"
-        color="var(--g-vocals)"
         title="Clean up"
-        sub="Pick the artists or genres you don't want and remove all their songs at once."
+        sub="Pick the artists or genres you don’t want and remove all their songs at once."
       >
         {notice ? (
-          <span className="stv__notice">
+          <span className="ltool__notice" role="status">
             <Icon name="check" size={12} /> {notice}
           </span>
         ) : null}
       </ToolHead>
 
-      <div className="dpv__bar">
+      <div className="ltool__controls">
         <Check
           mark={allShown ? "all" : "none"}
           label={allShown ? "Deselect all" : "Select all"}
@@ -434,10 +430,14 @@ export function CleanupView({
         />
       </div>
 
-      <div className="ltool__body cln__list">
-        {error ? <div className="lib__error lvpre">⚠ {error}</div> : null}
+      <div className="ltool__body">
+        {error ? (
+          <div className="ltool__error" role="alert">
+            {error}
+          </div>
+        ) : null}
         {scanError ? (
-          <div className="lib__error">⚠ {scanError}</div>
+          <div className="ltool__error">{scanError}</div>
         ) : scan ? (
           shown.length === 0 ? (
             <div className="ltool__empty">
@@ -527,35 +527,36 @@ export function CleanupView({
               <strong>{songs(checked.size)}</strong> selected
             </span>
           )}
-          <div className="lib__spacer" />
-          <button
-            className="btn-secondary"
-            disabled={busy}
-            onClick={() => setChecked(new Set())}
-          >
-            Clear
-          </button>
-          <button
-            className="btn-secondary"
-            disabled={busy}
-            title="Select every other song instead. Handy when it's quicker to pick what you want to keep."
-            onClick={() =>
-              setChecked(
-                new Set(
-                  here.filter((s) => !checked.has(s.rel)).map((s) => s.rel)
+          <div className="ltool__barend">
+            <button
+              className="btn-secondary"
+              disabled={busy}
+              onClick={() => setChecked(new Set())}
+            >
+              Clear
+            </button>
+            <button
+              className="btn-secondary"
+              disabled={busy}
+              title="Select every other song instead. Handy when it’s quicker to pick what you want to keep."
+              onClick={() =>
+                setChecked(
+                  new Set(
+                    here.filter((s) => !checked.has(s.rel)).map((s) => s.rel)
+                  )
                 )
-              )
-            }
-          >
-            Invert selection
-          </button>
-          <button
-            className="btn-primary ltool__dangerbtn"
-            disabled={busy}
-            onClick={() => setConfirm(true)}
-          >
-            <Icon name="trash" size={13} /> {del.verb}
-          </button>
+              }
+            >
+              Invert selection
+            </button>
+            <button
+              className="btn-primary"
+              disabled={busy}
+              onClick={() => setConfirm(true)}
+            >
+              <Icon name="trash" size={13} /> {del.verb}
+            </button>
+          </div>
         </div>
       ) : null}
 
@@ -565,7 +566,7 @@ export function CleanupView({
           onMouseDown={(e) => e.target === e.currentTarget && setConfirm(false)}
         >
           <div
-            className="lib__dialog lvdlg lvdlg--sm"
+            className="lib__dialog cln__confirm"
             role="alertdialog"
             aria-label="Remove songs"
             onKeyDown={(e) => {
@@ -582,32 +583,32 @@ export function CleanupView({
                 ? `Permanently delete ${songs(checked.size)}?`
                 : `Move ${songs(checked.size)} to the ${del.bin}?`}
             </p>
-            <ul className="lvexist__list">
-              {affected.map((a) => (
-                <li key={a.key}>
-                  <span className="lvexist__name">{a.name}</span>
-                  <span className="ltool__dim">
-                    {a.n === a.of ? songs(a.n) : `${a.n} of ${songs(a.of)}`}
-                  </span>
-                </li>
-              ))}
-            </ul>
-            {del.permanent ? (
-              <p className="lvexist__hint">This can’t be undone.</p>
-            ) : null}
+            <div className="lib__dialog-body">
+              <ul className="cln__affected">
+                {affected.map((a) => (
+                  <li key={a.key}>
+                    <span>{a.name}</span>
+                    <span className="ltool__dim">
+                      {a.n === a.of ? songs(a.n) : `${a.n} of ${songs(a.of)}`}
+                    </span>
+                  </li>
+                ))}
+              </ul>
+              {del.permanent ? <p>This can’t be undone.</p> : null}
+            </div>
             <div className="lib__dialog-foot">
+              <button
+                className="btn-primary"
+                onClick={() => void removeSelected()}
+              >
+                {del.verb}
+              </button>
               <button
                 className="btn-secondary"
                 autoFocus
                 onClick={() => setConfirm(false)}
               >
                 Cancel
-              </button>
-              <button
-                className="btn-primary ltool__dangerbtn"
-                onClick={() => void removeSelected()}
-              >
-                {del.verb}
               </button>
             </div>
           </div>

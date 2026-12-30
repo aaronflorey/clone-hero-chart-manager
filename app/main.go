@@ -1,4 +1,4 @@
-// Command app is Clone Hero Chart Manager.
+// Command app is Chart Studio.
 package main
 
 import (
@@ -18,20 +18,20 @@ import (
 	"github.com/auron-labs/mygo/framework/errorreport"
 	"github.com/auron-labs/mygo/framework/logging"
 
-	"github.com/xlzipx/clone-hero-chart-manager/app/internal/audio"
-	"github.com/xlzipx/clone-hero-chart-manager/app/internal/catalog"
-	"github.com/xlzipx/clone-hero-chart-manager/app/internal/chartlevels"
-	"github.com/xlzipx/clone-hero-chart-manager/app/internal/config"
-	"github.com/xlzipx/clone-hero-chart-manager/app/internal/desktop"
-	"github.com/xlzipx/clone-hero-chart-manager/app/internal/fetch"
-	"github.com/xlzipx/clone-hero-chart-manager/app/internal/games"
-	"github.com/xlzipx/clone-hero-chart-manager/app/internal/jobs"
-	"github.com/xlzipx/clone-hero-chart-manager/app/internal/library"
-	"github.com/xlzipx/clone-hero-chart-manager/app/internal/model"
-	"github.com/xlzipx/clone-hero-chart-manager/app/internal/roots"
-	"github.com/xlzipx/clone-hero-chart-manager/app/internal/setlist"
-	"github.com/xlzipx/clone-hero-chart-manager/app/internal/sources"
-	"github.com/xlzipx/clone-hero-chart-manager/app/internal/update"
+	"github.com/aaronflorey/clone-hero-chart-manager/app/internal/audio"
+	"github.com/aaronflorey/clone-hero-chart-manager/app/internal/catalog"
+	"github.com/aaronflorey/clone-hero-chart-manager/app/internal/chartlevels"
+	"github.com/aaronflorey/clone-hero-chart-manager/app/internal/config"
+	"github.com/aaronflorey/clone-hero-chart-manager/app/internal/desktop"
+	"github.com/aaronflorey/clone-hero-chart-manager/app/internal/fetch"
+	"github.com/aaronflorey/clone-hero-chart-manager/app/internal/games"
+	"github.com/aaronflorey/clone-hero-chart-manager/app/internal/jobs"
+	"github.com/aaronflorey/clone-hero-chart-manager/app/internal/library"
+	"github.com/aaronflorey/clone-hero-chart-manager/app/internal/model"
+	"github.com/aaronflorey/clone-hero-chart-manager/app/internal/roots"
+	"github.com/aaronflorey/clone-hero-chart-manager/app/internal/setlist"
+	"github.com/aaronflorey/clone-hero-chart-manager/app/internal/sources"
+	"github.com/aaronflorey/clone-hero-chart-manager/app/internal/update"
 )
 
 //go:embed build/icon.png
@@ -39,8 +39,8 @@ var icon []byte
 
 const (
 	// dataDirName is the folder of the user's config.json and catalog.db under
-	// the per-user configuration directory. Existing installs keep their data
-	// there.
+	// the per-user configuration directory. Clone Hero Chart Manager uses the
+	// same one, so its settings and catalog carry over.
 	dataDirName = "chm"
 	seedName    = "catalog-seed.db.gz"
 	// shutdownTimeout bounds how long quitting waits for running work.

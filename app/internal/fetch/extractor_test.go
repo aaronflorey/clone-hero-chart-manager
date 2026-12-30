@@ -18,9 +18,9 @@ import (
 	"testing"
 	"time"
 
-	"github.com/xlzipx/clone-hero-chart-manager/app/internal/fetch"
-	"github.com/xlzipx/clone-hero-chart-manager/app/internal/platform"
-	"github.com/xlzipx/clone-hero-chart-manager/app/internal/sevenziptest"
+	"github.com/aaronflorey/clone-hero-chart-manager/app/internal/fetch"
+	"github.com/aaronflorey/clone-hero-chart-manager/app/internal/platform"
+	"github.com/aaronflorey/clone-hero-chart-manager/app/internal/sevenziptest"
 )
 
 // song has non-ASCII names, content that compresses and a marker in each file,

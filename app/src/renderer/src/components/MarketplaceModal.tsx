@@ -27,25 +27,20 @@ export function MarketplaceModal(): JSX.Element | null {
         <div className="modal__head">
           <h2>Official DLC</h2>
           <button className="modal__close" onClick={close}>
-            <Icon name="close" size={16} />
+            <Icon name="close" size={15} />
           </button>
         </div>
         <div className="modal__body">
-          <p className="confirm-text">
-            <strong>
-              {song.artist} – {song.title}
-            </strong>
-            <br />
-            This song is official DLC and isn’t downloadable here — it’s only
-            available in the store. Do you want to open its page in your
-            browser?
+          <strong>
+            {song.artist} – {song.title}
+          </strong>
+          <p>
+            This song is official DLC, so it can’t be downloaded here. It’s only
+            available in the store. Open its page in your browser?
           </p>
           {url ? <p className="confirm-url">{url}</p> : null}
         </div>
         <div className="modal__foot">
-          <button className="btn-secondary" onClick={close}>
-            Cancel
-          </button>
           <button
             className="btn-primary"
             disabled={!url}
@@ -58,6 +53,9 @@ export function MarketplaceModal(): JSX.Element | null {
             }}
           >
             <Icon name="external" size={14} /> Open in browser
+          </button>
+          <button className="btn-secondary" onClick={close}>
+            Cancel
           </button>
         </div>
       </div>

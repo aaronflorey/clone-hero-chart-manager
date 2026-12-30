@@ -3,7 +3,7 @@ package jobs
 import (
 	"slices"
 
-	"github.com/xlzipx/clone-hero-chart-manager/app/internal/model"
+	"github.com/aaronflorey/clone-hero-chart-manager/app/internal/model"
 )
 
 // snapshot copies a job so that neither side sees the other's changes.

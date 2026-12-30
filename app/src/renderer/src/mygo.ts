@@ -380,6 +380,8 @@ export interface PlayerTrack {
   rel: string;
   title: string;
   artist: string;
+  /** LengthSeconds is null when the song's song.ini does not say. */
+  lengthSeconds: number | null;
 }
 
 /** PlaylistAddResult reports adding songs to a setlist. */

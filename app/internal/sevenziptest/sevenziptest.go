@@ -8,7 +8,7 @@ import (
 	"runtime"
 	"testing"
 
-	"github.com/xlzipx/clone-hero-chart-manager/app/internal/platform"
+	"github.com/aaronflorey/clone-hero-chart-manager/app/internal/platform"
 )
 
 // Find returns a folder holding 7-Zip under the name the app expects, or "" if

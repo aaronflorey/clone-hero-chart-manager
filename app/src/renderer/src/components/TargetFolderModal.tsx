@@ -91,7 +91,7 @@ export function TargetFolderModal(): JSX.Element | null {
       }}
     >
       <div
-        className="modal modal--folder"
+        className="modal modal--wide"
         onMouseDown={(e) => e.stopPropagation()}
         onKeyDown={(e) => {
           if (e.key === "Enter") {
@@ -110,12 +110,12 @@ export function TargetFolderModal(): JSX.Element | null {
         <div className="modal__head">
           <h2>Where to save?</h2>
           <button className="modal__close" onClick={cancel}>
-            ✕
+            <Icon name="close" size={15} />
           </button>
         </div>
 
         <div className="modal__body">
-          <div className="folder-song">
+          <p className="folder-song">
             {isLocalBatch ? (
               <strong>
                 {batchCount} {batchCount === 1 ? "item" : "items"} dropped
@@ -129,7 +129,7 @@ export function TargetFolderModal(): JSX.Element | null {
                 {pendingSong?.artist} – <strong>{pendingSong?.title}</strong>
               </>
             )}
-          </div>
+          </p>
 
           <input
             className="folder-filter"
@@ -147,7 +147,7 @@ export function TargetFolderModal(): JSX.Element | null {
                 setNewFolder("");
               }}
             >
-              <Icon name="folder" size={15} /> <em>(Songs root)</em>
+              <Icon name="folder" size={13} /> (Songs root)
             </button>
             {foldersLoading ? (
               <div className="folder-empty">Loading folders…</div>
@@ -175,14 +175,12 @@ export function TargetFolderModal(): JSX.Element | null {
                     }
                   }}
                 >
-                  <Icon name="folder" size={15} />
+                  <Icon name="folder" size={13} />
                   <span className="folder-item__name">{f}</span>
-                  {/* Kolik písní už uvnitř je. Schválně TÝŽ odznak jako v Library
-                      manageru (`lib__tag--count`) — jinak by se ty dva pohledy
-                      vizuálně rozešly. Dotahuje se na pozadí, takže dokud
+                  {/* Kolik písní už uvnitř je. Dotahuje se na pozadí, takže dokud
                       nedorazí, prostě chybí. */}
                   {folderCounts[f] ? (
-                    <span className="lib__tag lib__tag--count">
+                    <span className="folder-item__count">
                       {folderCounts[f]}{" "}
                       {folderCounts[f] === 1 ? "song" : "songs"}
                     </span>
@@ -204,9 +202,6 @@ export function TargetFolderModal(): JSX.Element | null {
         </div>
 
         <div className="modal__foot">
-          <button className="btn-secondary" onClick={cancel}>
-            Cancel
-          </button>
           {/* Cíl na tlačítku je poslední potvrzení, kam se bude ukládat, takže ho
               nechceme zahodit. Dlouhý název složky by ale okno roztáhl → jméno
               stojí ve vlastním elementu a useče se třemi tečkami (celé je
@@ -216,8 +211,11 @@ export function TargetFolderModal(): JSX.Element | null {
             onClick={confirm}
             title={goFull}
           >
-            <span className="tfm__golabel">{goLabel}</span>
+            <span>{goLabel}</span>
             {goName ? <span className="tfm__goname">{goName}</span> : null}
+          </button>
+          <button className="btn-secondary" onClick={cancel}>
+            Cancel
           </button>
         </div>
       </div>

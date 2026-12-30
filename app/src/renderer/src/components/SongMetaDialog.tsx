@@ -67,52 +67,54 @@ export function SongMetaDialog({
         <p className="metadlg__head">
           Edit metadata <span className="metadlg__sub">{title}</span>
         </p>
-        {fields === null ? (
-          <p className="wn__muted">Loading…</p>
-        ) : (
-          <div className="metadlg__grid">
-            {FIELDS.map(({ key, label }) => (
-              <label key={key} className="metadlg__field">
-                <span>{label}</span>
-                <input
-                  value={fields[key] ?? ""}
-                  onChange={(e) =>
-                    setFields({ ...fields, [key]: e.target.value })
-                  }
-                  onKeyDown={(e) => {
-                    if (e.key === "Enter") {
-                      e.stopPropagation();
+        <div className="lib__dialog-body">
+          {fields === null ? (
+            <p>Loading…</p>
+          ) : (
+            <div className="metadlg__grid">
+              {FIELDS.map(({ key, label }) => (
+                <label key={key} className="metadlg__field">
+                  <span>{label}</span>
+                  <input
+                    value={fields[key] ?? ""}
+                    onChange={(e) =>
+                      setFields({ ...fields, [key]: e.target.value })
+                    }
+                    onKeyDown={(e) => {
+                      if (e.key === "Enter") {
+                        e.stopPropagation();
 
-                      if (!saving) {
-                        void save();
+                        if (!saving) {
+                          void save();
+                        }
                       }
-                    }
 
-                    if (e.key === "Escape") {
-                      e.stopPropagation(); // jinak window handler zavře celý Library manager (a zahodí úpravy)
-                      onClose();
-                    }
-                  }}
-                />
-              </label>
-            ))}
-          </div>
-        )}
-        {error ? <p className="lib__error">⚠ {error}</p> : null}
-        <p className="field__hint">
-          Writes to the chart&apos;s song.ini. Clone Hero picks it up on its
-          next library scan.
-        </p>
+                      if (e.key === "Escape") {
+                        e.stopPropagation(); // jinak window handler zavře celý Library manager (a zahodí úpravy)
+                        onClose();
+                      }
+                    }}
+                  />
+                </label>
+              ))}
+            </div>
+          )}
+          {error ? <p className="lib__error">{error}</p> : null}
+          <p className="field__hint">
+            Writes to the chart&apos;s song.ini. Clone Hero picks it up on its
+            next library scan.
+          </p>
+        </div>
         <div className="lib__dialog-foot">
-          <button className="btn-secondary" onClick={onClose}>
-            Cancel
-          </button>
           <button
             className="btn-primary"
             disabled={!fields || saving}
             onClick={() => void save()}
           >
             {saving ? "Saving…" : "Save"}
+          </button>
+          <button className="btn-secondary" onClick={onClose}>
+            Cancel
           </button>
         </div>
       </div>

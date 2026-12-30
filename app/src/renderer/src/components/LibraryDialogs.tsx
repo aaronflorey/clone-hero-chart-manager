@@ -285,132 +285,132 @@ export function BulkRenameDialog({
           </span>
         </p>
 
-        <div className="lvseg" role="group" aria-label="Rename mode">
-          <button
-            type="button"
-            className={mode === "tpl" ? "on" : ""}
-            disabled={!hasSongs}
-            title={
-              hasSongs
-                ? undefined
-                : "Needs a song.ini, so it only works for songs"
-            }
-            onClick={() => setMode("tpl")}
-          >
-            From template
-          </button>
-          <button
-            type="button"
-            className={mode === "fr" ? "on" : ""}
-            onClick={() => setMode("fr")}
-          >
-            Find &amp; replace
-          </button>
-        </div>
-
-        {mode === "tpl" ? (
-          <>
-            <label className="metadlg__field">
-              <span>
-                Template (from Settings, applied to the song folder name)
-              </span>
-              <input
-                value={template}
-                spellCheck={false}
-                onChange={(e) => setTemplate(e.target.value)}
-                onKeyDown={(e) =>
-                  e.key === "Escape" && (e.stopPropagation(), onClose())
-                }
-              />
-            </label>
-            <div className="lvtags">
-              {TEMPLATE_TAGS.map((t) => (
-                <button
-                  key={t}
-                  type="button"
-                  onClick={() =>
-                    setTemplate((v) => v + (v && !/\s$/.test(v) ? " " : "") + t)
-                  }
-                >
-                  {t}
-                </button>
-              ))}
-            </div>
-            <p className="field__hint">
-              Songs are renamed in place and never moved to other folders.
-              Values come from each song’s song.ini, with color tags removed.
-            </p>
-          </>
-        ) : (
-          <div className="lvtwo">
-            <label className="metadlg__field">
-              <span>Find</span>
-              <input
-                autoFocus
-                value={find}
-                spellCheck={false}
-                placeholder="e.g. 02. "
-                onChange={(e) => setFind(e.target.value)}
-                onKeyDown={(e) =>
-                  e.key === "Escape" && (e.stopPropagation(), onClose())
-                }
-              />
-            </label>
-            <label className="metadlg__field">
-              <span>Replace with</span>
-              <input
-                value={replace}
-                spellCheck={false}
-                placeholder="leave empty to remove"
-                onChange={(e) => setReplace(e.target.value)}
-                onKeyDown={(e) =>
-                  e.key === "Escape" && (e.stopPropagation(), onClose())
-                }
-              />
-            </label>
+        <div className="lib__dialog-body">
+          <div className="seg" role="group" aria-label="Rename mode">
+            <button
+              type="button"
+              className={mode === "tpl" ? "on" : ""}
+              disabled={!hasSongs}
+              title={
+                hasSongs
+                  ? undefined
+                  : "Needs a song.ini, so it only works for songs"
+              }
+              onClick={() => setMode("tpl")}
+            >
+              From template
+            </button>
+            <button
+              type="button"
+              className={mode === "fr" ? "on" : ""}
+              onClick={() => setMode("fr")}
+            >
+              Find &amp; replace
+            </button>
           </div>
-        )}
-        {mode === "fr" && !hasSongs ? (
-          <p className="field__hint">
-            Folders are renamed with Find &amp; replace. From template needs a
-            song.ini, so it only works for songs.
-          </p>
-        ) : null}
 
-        <div className="lvpreview">
-          <table>
-            <thead>
-              <tr>
-                <th>Current name</th>
-                <th aria-hidden="true" />
-                <th>New name</th>
-                <th>Status</th>
-              </tr>
-            </thead>
-            <tbody>
-              {rows.map((r) => (
-                <tr key={r.item.name}>
-                  <td className="lvpreview__old">{r.item.name}</td>
-                  <td className="lvpreview__arr">→</td>
-                  <td className="lvpreview__new">{r.next}</td>
-                  <td>
-                    <span className={`lvst lvst--${r.status}`}>{r.note}</span>
-                  </td>
+          {mode === "tpl" ? (
+            <>
+              <label className="metadlg__field">
+                <span>
+                  Template (from Settings, applied to the song folder name)
+                </span>
+                <input
+                  value={template}
+                  spellCheck={false}
+                  onChange={(e) => setTemplate(e.target.value)}
+                  onKeyDown={(e) =>
+                    e.key === "Escape" && (e.stopPropagation(), onClose())
+                  }
+                />
+              </label>
+              <div className="lvtags">
+                {TEMPLATE_TAGS.map((t) => (
+                  <button
+                    key={t}
+                    type="button"
+                    onClick={() =>
+                      setTemplate(
+                        (v) => v + (v && !/\s$/.test(v) ? " " : "") + t
+                      )
+                    }
+                  >
+                    {t}
+                  </button>
+                ))}
+              </div>
+              <p>
+                Songs are renamed in place and never moved to other folders.
+                Values come from each song’s song.ini, with color tags removed.
+              </p>
+            </>
+          ) : (
+            <div className="metadlg__grid">
+              <label className="metadlg__field">
+                <span>Find</span>
+                <input
+                  autoFocus
+                  value={find}
+                  spellCheck={false}
+                  placeholder="e.g. 02. "
+                  onChange={(e) => setFind(e.target.value)}
+                  onKeyDown={(e) =>
+                    e.key === "Escape" && (e.stopPropagation(), onClose())
+                  }
+                />
+              </label>
+              <label className="metadlg__field">
+                <span>Replace with</span>
+                <input
+                  value={replace}
+                  spellCheck={false}
+                  placeholder="leave empty to remove"
+                  onChange={(e) => setReplace(e.target.value)}
+                  onKeyDown={(e) =>
+                    e.key === "Escape" && (e.stopPropagation(), onClose())
+                  }
+                />
+              </label>
+            </div>
+          )}
+          {mode === "fr" && !hasSongs ? (
+            <p>
+              Folders are renamed with Find &amp; replace. From template needs a
+              song.ini, so it only works for songs.
+            </p>
+          ) : null}
+
+          <div className="lvpreview">
+            <table>
+              <thead>
+                <tr>
+                  <th>Current name</th>
+                  <th aria-hidden="true" />
+                  <th>New name</th>
+                  <th>Status</th>
                 </tr>
-              ))}
-            </tbody>
-          </table>
+              </thead>
+              <tbody>
+                {rows.map((r) => (
+                  <tr key={r.item.name}>
+                    <td>{r.item.name}</td>
+                    <td>→</td>
+                    <td className="lvpreview__new">{r.next}</td>
+                    <td className={`lvpreview__status--${r.status}`}>
+                      {r.note}
+                    </td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </div>
+
+          {error ? <p className="lib__error lvpre">{error}</p> : null}
         </div>
-
-        {error ? <p className="lib__error lvpre">⚠ {error}</p> : null}
-
         <div className="lib__dialog-foot">
           <span className="lvfoot-note">
             Nothing changes on disk until you confirm.
           </span>
-          <button className="btn-secondary" disabled={busy} onClick={onClose}>
-            {error ? "Close" : "Cancel"}
-          </button>
           <button
             className="btn-primary"
             disabled={busy || todo.length === 0}
@@ -421,6 +421,9 @@ export function BulkRenameDialog({
               : todo.length
                 ? `Rename ${todo.length} item${todo.length === 1 ? "" : "s"}`
                 : "Nothing to rename"}
+          </button>
+          <button className="btn-secondary" disabled={busy} onClick={onClose}>
+            {error ? "Close" : "Cancel"}
           </button>
         </div>
       </div>
@@ -574,98 +577,99 @@ export function FolderPickerDialog({
             {items.length} {items.length === 1 ? "item" : "items"}
           </span>
         </p>
-        <div className="lvpick__crumbs">
-          <button type="button" onClick={() => setAt("")}>
-            <Icon name="folder" size={13} /> Songs
-          </button>
-          {segs.map((s, i) => (
-            <span key={i}>
-              <span className="lvpick__sep">/</span>
-              <button
-                type="button"
-                onClick={() => setAt(segs.slice(0, i + 1).join("/"))}
-              >
-                {s}
-              </button>
-            </span>
-          ))}
-          <span className="lib__spacer" />
-          <button
-            type="button"
-            className="lvpick__new"
-            disabled={busy || newName !== null}
-            onClick={() => setNewName("")}
-            title="Create a new folder here"
-          >
-            <Icon name="folderPlus" size={14} /> New folder
-          </button>
-        </div>
-        <div className="lvpick">
-          {newName === null ? null : (
-            <form
-              className="lvpick__newrow"
-              onSubmit={(e) => {
-                e.preventDefault();
-                void createFolder();
-              }}
-            >
-              <Icon name="folderPlus" size={15} />
-              <input
-                autoFocus
-                value={newName}
-                spellCheck={false}
-                placeholder="Folder name"
-                onChange={(e) => setNewName(e.target.value)}
-                onKeyDown={(e) => {
-                  if (e.key === "Escape") {
-                    e.stopPropagation();
-                    setNewName(null);
-                  }
-                }}
-              />
-              <button
-                type="submit"
-                className="btn-primary"
-                disabled={!cleanSegment(newName)}
-              >
-                Create
-              </button>
-              <button
-                type="button"
-                className="btn-secondary"
-                onClick={() => setNewName(null)}
-              >
-                Cancel
-              </button>
-            </form>
-          )}
-          {dirs === null ? (
-            <p className="wn__muted">Loading…</p>
-          ) : dirs.length === 0 ? (
-            newName === null ? (
-              <p className="field__hint">No subfolders here.</p>
-            ) : null
-          ) : (
-            dirs.map((d) => {
-              const rel = at ? `${at}/${d.name}` : d.name;
-              const blocked = items.some((i) => i.rel === rel);
-
-              return (
+        <div className="lib__dialog-body">
+          <div className="lvpick__crumbs">
+            <button type="button" onClick={() => setAt("")}>
+              Songs
+            </button>
+            {segs.map((s, i) => (
+              <span key={i}>
+                <span className="lvpick__sep">/</span>
                 <button
-                  key={d.name}
                   type="button"
-                  disabled={blocked}
-                  onClick={() => setAt(rel)}
+                  onClick={() => setAt(segs.slice(0, i + 1).join("/"))}
                 >
-                  <Icon name="folder" size={15} />
-                  <span>{d.name}</span>
-                  <Icon name="chevronRight" size={14} />
+                  {s}
                 </button>
-              );
-            })
-          )}
+              </span>
+            ))}
+            <button
+              type="button"
+              className="lvpick__new"
+              disabled={busy || newName !== null}
+              onClick={() => setNewName("")}
+              title="Create a new folder here"
+            >
+              <Icon name="folderPlus" size={13} /> New folder
+            </button>
+          </div>
+          <div className="lvpick">
+            {newName === null ? null : (
+              <form
+                className="lvpick__newrow"
+                onSubmit={(e) => {
+                  e.preventDefault();
+                  void createFolder();
+                }}
+              >
+                <Icon name="folderPlus" size={14} />
+                <input
+                  autoFocus
+                  value={newName}
+                  spellCheck={false}
+                  placeholder="Folder name"
+                  onChange={(e) => setNewName(e.target.value)}
+                  onKeyDown={(e) => {
+                    if (e.key === "Escape") {
+                      e.stopPropagation();
+                      setNewName(null);
+                    }
+                  }}
+                />
+                <button
+                  type="submit"
+                  className="btn-primary"
+                  disabled={!cleanSegment(newName)}
+                >
+                  Create
+                </button>
+                <button
+                  type="button"
+                  className="btn-secondary"
+                  onClick={() => setNewName(null)}
+                >
+                  Cancel
+                </button>
+              </form>
+            )}
+            {dirs === null ? (
+              <p>Loading…</p>
+            ) : dirs.length === 0 ? (
+              newName === null ? (
+                <p>No subfolders here.</p>
+              ) : null
+            ) : (
+              dirs.map((d) => {
+                const rel = at ? `${at}/${d.name}` : d.name;
+                const blocked = items.some((i) => i.rel === rel);
+
+                return (
+                  <button
+                    key={d.name}
+                    type="button"
+                    disabled={blocked}
+                    onClick={() => setAt(rel)}
+                  >
+                    <Icon name="folder" size={14} />
+                    <span>{d.name}</span>
+                    <Icon name="chevronRight" size={14} />
+                  </button>
+                );
+              })
+            )}
+          </div>
+          {error ? <p className="lib__error lvpre">{error}</p> : null}
         </div>
-        {error ? <p className="lib__error lvpre">⚠ {error}</p> : null}
         <div className="lib__dialog-foot">
           <span className="lvfoot-note">
             {intoItself
@@ -674,9 +678,6 @@ export function FolderPickerDialog({
                 ? "The items are already here."
                 : `${verb} into “${segs.at(-1) || "Songs"}”.`}
           </span>
-          <button className="btn-secondary" disabled={busy} onClick={onClose}>
-            {error ? "Close" : "Cancel"}
-          </button>
           <button
             className="btn-primary"
             disabled={busy || intoItself || sameFolder}
@@ -685,6 +686,9 @@ export function FolderPickerDialog({
             {busy
               ? `${verb === "Move" ? "Moving" : "Copying"}…`
               : `${verb} here`}
+          </button>
+          <button className="btn-secondary" disabled={busy} onClick={onClose}>
+            {error ? "Close" : "Cancel"}
           </button>
         </div>
       </div>
@@ -784,40 +788,34 @@ export function useExistingCheck(): [
             {n} of {state.total} {state.total === 1 ? "song" : "songs"}
           </span>
         </p>
-        <ul className="lvexist__list">
-          {shown.map((m) => (
-            <li key={m.rel}>
-              <span className="lvexist__name">{m.name}</span>
-              <span className={`lvexist__tag lvexist__tag--${m.kind}`}>
-                {m.kind === "identical" ? "Same chart" : "Different chart"}
-              </span>
-            </li>
-          ))}
-          {n > shown.length ? (
-            <li className="lvexist__more">and {n - shown.length} more</li>
-          ) : null}
-        </ul>
-        <p className="lvexist__hint">
-          {identical.length === n
-            ? "These charts are already there, exactly the same."
-            : identical.length
-              ? "Some are exact copies, others are the same song from a different charter."
-              : "The same songs are there, but from a different chart. You may want both."}
-        </p>
+        <div className="lib__dialog-body">
+          <ul className="lvexist__list">
+            {shown.map((m) => (
+              <li key={m.rel}>
+                <span className="lvexist__name">{m.name}</span>
+                <span className={`lvexist__tag lvexist__tag--${m.kind}`}>
+                  {m.kind === "identical" ? "Same chart" : "Different chart"}
+                </span>
+              </li>
+            ))}
+            {n > shown.length ? (
+              <li className="lvexist__more">and {n - shown.length} more</li>
+            ) : null}
+          </ul>
+          <p>
+            {identical.length === n
+              ? "These charts are already there, exactly the same."
+              : identical.length
+                ? "Some are exact copies, others are the same song from a different charter."
+                : "The same songs are there, but from a different chart. You may want both."}
+          </p>
+        </div>
         <div className="lib__dialog-foot">
           <button
-            className="btn-secondary"
-            autoFocus
-            onClick={() => finish(null)}
+            className="btn-primary"
+            onClick={() => finish(rels.current.filter((r) => !skipAll.has(r)))}
           >
-            Cancel
-          </button>
-          <span className="lib__spacer" />
-          <button
-            className="btn-secondary"
-            onClick={() => finish(rels.current)}
-          >
-            {state.verb} anyway
+            {n === 1 ? "Skip it" : `Skip these ${n}`}
           </button>
           {identical.length && identical.length < n ? (
             <button
@@ -830,10 +828,17 @@ export function useExistingCheck(): [
             </button>
           ) : null}
           <button
-            className="btn-primary"
-            onClick={() => finish(rels.current.filter((r) => !skipAll.has(r)))}
+            className="btn-secondary"
+            onClick={() => finish(rels.current)}
           >
-            {n === 1 ? "Skip it" : `Skip these ${n}`}
+            {state.verb} anyway
+          </button>
+          <button
+            className="btn-secondary"
+            autoFocus
+            onClick={() => finish(null)}
+          >
+            Cancel
           </button>
         </div>
       </div>

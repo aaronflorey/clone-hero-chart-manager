@@ -14,8 +14,8 @@ import (
 
 	"github.com/auron-labs/mygo/framework/errorreport"
 
-	"github.com/xlzipx/clone-hero-chart-manager/app/internal/catalog"
-	"github.com/xlzipx/clone-hero-chart-manager/app/internal/model"
+	"github.com/aaronflorey/clone-hero-chart-manager/app/internal/catalog"
+	"github.com/aaronflorey/clone-hero-chart-manager/app/internal/model"
 )
 
 // A panic on a sync goroutine ends the process, so it has to be sent first. The

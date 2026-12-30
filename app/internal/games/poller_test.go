@@ -7,8 +7,8 @@ import (
 	"testing/synctest"
 	"time"
 
-	"github.com/xlzipx/clone-hero-chart-manager/app/internal/games"
-	"github.com/xlzipx/clone-hero-chart-manager/app/internal/model"
+	"github.com/aaronflorey/clone-hero-chart-manager/app/internal/games"
+	"github.com/aaronflorey/clone-hero-chart-manager/app/internal/model"
 )
 
 func TestPollerReportsChangesUntilStopped(t *testing.T) {

@@ -8,10 +8,10 @@ import (
 	"regexp"
 	"slices"
 
-	"github.com/xlzipx/clone-hero-chart-manager/app/internal/model"
-	"github.com/xlzipx/clone-hero-chart-manager/app/internal/setlist"
-	"github.com/xlzipx/clone-hero-chart-manager/app/internal/songid"
-	"github.com/xlzipx/clone-hero-chart-manager/app/internal/songmeta"
+	"github.com/aaronflorey/clone-hero-chart-manager/app/internal/model"
+	"github.com/aaronflorey/clone-hero-chart-manager/app/internal/setlist"
+	"github.com/aaronflorey/clone-hero-chart-manager/app/internal/songid"
+	"github.com/aaronflorey/clone-hero-chart-manager/app/internal/songmeta"
 )
 
 var (

@@ -6,7 +6,7 @@ import type {
   PlaylistTrack,
   SongResult,
 } from "../../../shared/types";
-import spotifyLogo from "../assets/Spotify_logo.webp";
+import spotifyMark from "../assets/Spotify_Primary_Logo.webp";
 import { findChartVersions } from "../chartmatch";
 import { isRowClick, noShiftSelect, useRangeToggle } from "../rangeToggle";
 import { useStore } from "../store";
@@ -118,7 +118,7 @@ export function PlInstruments({
             key={inst.id}
             name={inst.icon}
             size={13}
-            color={charted ? inst.color : undefined}
+            color={inst.color}
             className={`plinst__i ${charted ? "" : "plinst__i--off"}`}
             title={instrumentHint(inst.label, value)}
           />
@@ -410,30 +410,31 @@ export function PlaylistImportModal(): JSX.Element | null {
       }}
     >
       <div
-        className="modal modal--playlist"
+        className="modal modal--wide"
         onMouseDown={(e) => e.stopPropagation()}
       >
         <div className="modal__head">
           <h2>
-            <Icon name="playlist" size={18} /> Import playlist
+            <Icon name="playlist" size={16} /> Import playlist
           </h2>
           <button className="modal__close" onClick={() => close(false)}>
-            <Icon name="close" size={16} />
+            <Icon name="close" size={15} />
           </button>
         </div>
 
         <div className="modal__body plimport__body">
           {phase === "input" || phase === "loading" ? (
-            <div className="plimport__intro">
-              <span
-                className="plimport__brand"
-                style={{
-                  WebkitMaskImage: `url(${spotifyLogo})`,
-                  maskImage: `url(${spotifyLogo})`,
-                }}
-                role="img"
-                aria-label="Spotify"
-              />
+            <>
+              <div className="plimport__brand">
+                <span
+                  style={{
+                    WebkitMaskImage: `url(${spotifyMark})`,
+                    maskImage: `url(${spotifyMark})`,
+                  }}
+                  aria-hidden="true"
+                />
+                Spotify
+              </div>
               <p className="plimport__lead">
                 Paste a public Spotify playlist link and we’ll find charts for
                 its songs.
@@ -475,7 +476,7 @@ export function PlaylistImportModal(): JSX.Element | null {
                 Works with public Spotify playlists. YouTube and Apple Music may
                 come later.
               </p>
-            </div>
+            </>
           ) : (
             <>
               <div className="plimport__status">
@@ -488,10 +489,7 @@ export function PlaylistImportModal(): JSX.Element | null {
                   </span>
                 </div>
                 {downloadableRows.length > 0 ? (
-                  <button
-                    className="plimport__selall"
-                    onClick={toggleSelectAll}
-                  >
+                  <button className="linkbtn" onClick={toggleSelectAll}>
                     {allSelected ? "Deselect all" : "Select all"}
                   </button>
                 ) : null}
@@ -566,11 +564,9 @@ export function PlaylistImportModal(): JSX.Element | null {
                             </span>
                           )
                         ) : r.status === "notfound" ? (
-                          <span className="plrow__x">
-                            <Icon name="close" size={12} />
-                          </span>
+                          <Icon name="close" size={12} />
                         ) : (
-                          <span className="plimport__spin plrow__spin" />
+                          <span className="plrow__spin" />
                         )}
                       </div>
 
@@ -591,7 +587,7 @@ export function PlaylistImportModal(): JSX.Element | null {
                               ) : null}
                               {chart.downloads != null &&
                               chart.downloads > 0 ? (
-                                <span className="plrow__meta plrow__meta--dls">
+                                <span className="plrow__meta">
                                   <Icon name="download" size={10} />{" "}
                                   {formatDownloads(chart.downloads)}
                                 </span>
@@ -606,7 +602,7 @@ export function PlaylistImportModal(): JSX.Element | null {
                           <>
                             {owned ? (
                               <span
-                                className="badge badge--owned plrow__owned"
+                                className="badge badge--owned"
                                 title="You already have this song in your library"
                               >
                                 <Icon name="check" size={11} /> In library
@@ -672,8 +668,10 @@ export function PlaylistImportModal(): JSX.Element | null {
                                 }
                               }}
                             >
-                              <span className="plver__radio">
-                                {ci === r.chosen ? "●" : "○"}
+                              <span className="plver__on">
+                                {ci === r.chosen ? (
+                                  <Icon name="check" size={12} />
+                                ) : null}
                               </span>
                               {isAutoDownloadable(c) ? (
                                 <span
@@ -712,28 +710,25 @@ export function PlaylistImportModal(): JSX.Element | null {
         </div>
 
         {phase === "matching" || phase === "done" ? (
-          <div className="modal__foot plimport__foot">
+          <div className="modal__foot">
+            <span className="lvfoot-note">
+              {selectedCharts.length} selected
+              {selectedCharts.length > downloadable.length ? (
+                <span className="batchbar__note">
+                  {downloadable.length} downloadable
+                </span>
+              ) : null}
+            </span>
+            <button
+              className="btn-primary"
+              onClick={doDownload}
+              disabled={downloadable.length === 0}
+            >
+              <Icon name="download" size={14} /> Download {downloadable.length}
+            </button>
             <button className="btn-secondary" onClick={resetAll}>
               Import another
             </button>
-            <div className="plimport__footright">
-              <span className="plimport__selcount">
-                {selectedCharts.length} selected
-                {selectedCharts.length > downloadable.length ? (
-                  <span className="batchbar__note">
-                    {downloadable.length} downloadable
-                  </span>
-                ) : null}
-              </span>
-              <button
-                className="btn-primary"
-                onClick={doDownload}
-                disabled={downloadable.length === 0}
-              >
-                <Icon name="download" size={14} /> Download{" "}
-                {downloadable.length}
-              </button>
-            </div>
           </div>
         ) : null}
       </div>

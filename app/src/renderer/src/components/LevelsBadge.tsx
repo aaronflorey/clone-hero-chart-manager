@@ -8,9 +8,8 @@ export const LEVELS: { id: Level; label: string }[] = [
   { id: "x", label: "Expert" },
 ];
 
-/** Odznak obsažených obtížností: neutrální pilulka „Difficulty" a čtyři
- *  čtverečky E M H X — obsažená úroveň vybarvená (zelená → červená), chybějící
- *  jen naznačená. Písmena čtou jako výčet úrovní, ne jako stupnici (stejně
+/** Odznak obsažených obtížností: popisek „Difficulty" a čtyři
+ *  čtverečky E M H X — chybějící úroveň je jen naznačená. Písmena čtou jako výčet úrovní, ne jako stupnici (stejně
  *  vysoké rozsvícené dílky vypadaly jako ukazatel „na maximum").
  *  Sdílený mezi vyhledáváním a Library, ať znamená všude totéž. */
 export function LevelsBadge({
@@ -40,10 +39,7 @@ export function LevelsBadge({
       Difficulty
       <span className="lvlsq" aria-hidden="true">
         {LEVELS.map((l) => (
-          <b
-            key={l.id}
-            className={levels.includes(l.id) ? `lvlsq--${l.id}` : undefined}
-          >
+          <b key={l.id} className={levels.includes(l.id) ? "on" : undefined}>
             {l.id.toUpperCase()}
           </b>
         ))}

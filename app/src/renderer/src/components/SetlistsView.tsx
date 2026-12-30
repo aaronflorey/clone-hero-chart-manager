@@ -20,33 +20,28 @@ import type { IconName } from "./Icon";
 import { LocalPreview } from "./LocalPreview";
 import { RichText } from "./RichText";
 
-/** Hlavička nástroje knihovny ve stylu Nastavení (barevná dlaždice + titulek). */
+/** Hlavička nástroje knihovny (dlaždice s ikonou, titulek a hlášení vpravo). */
 export function ToolHead({
   icon,
-  color,
   title,
   sub,
   children,
 }: {
   icon: IconName;
-  color: string;
   title: string;
   sub: string;
   children?: React.ReactNode;
 }): JSX.Element {
   return (
-    <header
-      className="stv__head ltool__head"
-      style={{ "--sc": color } as React.CSSProperties}
-    >
-      <span className="stv__headicon">
-        <Icon name={icon} size={22} />
+    <header className="ltool__head">
+      <span className="ltool__headicon">
+        <Icon name={icon} size={20} />
       </span>
-      <div className="stv__headtext">
+      <div className="ltool__headtext">
         <h2>{title}</h2>
         <p>{sub}</p>
       </div>
-      {children ? <div className="ltool__headactions">{children}</div> : null}
+      {children}
     </header>
   );
 }
@@ -64,11 +59,13 @@ export function SongArt({
   size?: "sm" | "lg";
 }): JSX.Element {
   return (
-    <div className={`song__art ltool__art ltool__art--${size}`}>
+    <div
+      className={`song__art ltool__art ${size === "lg" ? "ltool__art--lg" : ""}`}
+    >
       {thumb ? (
         <img src={thumb} alt="" loading="lazy" />
       ) : (
-        <Icon name="note" size={size === "lg" ? 30 : 18} />
+        <Icon name="note" size={size === "lg" ? 26 : 14} />
       )}
       {rel ? (
         <LocalPreview
@@ -372,24 +369,20 @@ export function SetlistsView({
   );
 
   return (
-    <div
-      className="ltool"
-      style={{ "--sc": "var(--g-vocals)" } as React.CSSProperties}
-    >
+    <div className="ltool">
       <ToolHead
         icon="note"
-        color="var(--g-vocals)"
         title="Setlists"
-        sub="Clone Hero setlists from your Songs folder. Play them, rename them or tidy what's inside."
+        sub="Clone Hero setlists from your Songs folder. Play them, rename them or tidy what’s inside."
       >
         {notice ? (
-          <span className="stv__notice">
+          <span className="ltool__notice" role="status">
             <Icon name="check" size={12} /> {notice}
           </span>
         ) : null}
       </ToolHead>
 
-      <div className="ltool__split">
+      <div className="slv">
         {/* Seznam setlistů */}
         <nav className="slv__lists" aria-label="Setlists">
           <div className="ltool__label">
@@ -401,7 +394,7 @@ export function SetlistsView({
           {lists === null ? (
             <p className="ltool__muted">Loading…</p>
           ) : lists.length === 0 ? (
-            <div className="ltool__empty ltool__empty--small">
+            <div className="ltool__empty">
               <Icon name="note" size={22} />
               <p>
                 No setlists yet. In Songs, select some songs and choose Add to
@@ -432,6 +425,11 @@ export function SetlistsView({
 
         {/* Obsah vybraného setlistu */}
         <section className="slv__main">
+          {error ? (
+            <div className="ltool__error" role="alert">
+              {error}
+            </div>
+          ) : null}
           {sel ? (
             <>
               <div className="slv__top">
@@ -499,7 +497,7 @@ export function SetlistsView({
                       <button
                         className="btn-secondary"
                         disabled={busy}
-                        title="Remove every song that isn't in your library from this setlist"
+                        title="Remove every song that isn’t in your library from this setlist"
                         onClick={() => {
                           const miss = (songs ?? [])
                             .filter((x) => !x.found)
@@ -516,7 +514,7 @@ export function SetlistsView({
                       </button>
                     ) : null}
                     <button
-                      className="btn-secondary ltool__danger"
+                      className="btn-secondary"
                       disabled={busy}
                       onClick={() => setConfirmDel(true)}
                     >
@@ -534,13 +532,7 @@ export function SetlistsView({
                     your library.
                   </span>
                   <button
-                    className="btn-secondary"
-                    onClick={() => setConfirmDel(false)}
-                  >
-                    Cancel
-                  </button>
-                  <button
-                    className="btn-primary ltool__dangerbtn"
+                    className="btn-primary"
                     onClick={() => {
                       const n = sel;
                       setConfirmDel(false);
@@ -553,10 +545,16 @@ export function SetlistsView({
                   >
                     Delete setlist
                   </button>
+                  <button
+                    className="btn-secondary"
+                    onClick={() => setConfirmDel(false)}
+                  >
+                    Cancel
+                  </button>
                 </div>
               ) : null}
 
-              <div className="slv__tools">
+              <div className="ltool__controls slv__tools">
                 <label
                   className="chk"
                   title={allChecked ? "Deselect all" : "Select all"}
@@ -584,14 +582,14 @@ export function SetlistsView({
                     onChange={(e) => setQ(e.target.value)}
                   />
                 </div>
-                <div className="lv__seg" role="group" aria-label="View">
+                <div className="seg" role="group" aria-label="View">
                   <button
                     type="button"
                     className={compact ? "" : "on"}
                     onClick={() => setCompact(false)}
                     title="With album art and previews"
                   >
-                    <Icon name="cards" size={15} />
+                    Cards
                   </button>
                   <button
                     type="button"
@@ -599,7 +597,7 @@ export function SetlistsView({
                     onClick={() => setCompact(true)}
                     title="List: compact, without album art"
                   >
-                    <Icon name="list" size={15} />
+                    List
                   </button>
                 </div>
               </div>
@@ -610,7 +608,7 @@ export function SetlistsView({
                 {songs === null ? (
                   <p className="ltool__muted">Resolving songs…</p>
                 ) : songs.length === 0 ? (
-                  <div className="ltool__empty ltool__empty--small">
+                  <div className="ltool__empty">
                     <p>This setlist is empty.</p>
                   </div>
                 ) : (
@@ -730,28 +728,29 @@ export function SetlistsView({
                   <span>
                     <strong>{checked.size}</strong> selected
                   </span>
-                  <div className="lib__spacer" />
-                  <button
-                    className="btn-secondary"
-                    onClick={() => setChecked(new Set())}
-                  >
-                    Clear
-                  </button>
-                  <button
-                    className="btn-primary ltool__dangerbtn"
-                    disabled={busy}
-                    onClick={() => {
-                      const n = checked.size;
-                      void run(
-                        () =>
-                          window.api.libRemoveFromPlaylist(sel, [...checked]),
-                        sel,
-                        `Removed ${n} ${n === 1 ? "song" : "songs"} from the setlist`
-                      );
-                    }}
-                  >
-                    Remove from setlist
-                  </button>
+                  <div className="ltool__barend">
+                    <button
+                      className="btn-secondary"
+                      onClick={() => setChecked(new Set())}
+                    >
+                      Clear
+                    </button>
+                    <button
+                      className="btn-primary"
+                      disabled={busy}
+                      onClick={() => {
+                        const n = checked.size;
+                        void run(
+                          () =>
+                            window.api.libRemoveFromPlaylist(sel, [...checked]),
+                          sel,
+                          `Removed ${n} ${n === 1 ? "song" : "songs"} from the setlist`
+                        );
+                      }}
+                    >
+                      Remove from setlist
+                    </button>
+                  </div>
                 </div>
               ) : null}
             </>
@@ -765,7 +764,6 @@ export function SetlistsView({
               </p>
             </div>
           )}
-          {error ? <div className="lib__error">⚠ {error}</div> : null}
         </section>
       </div>
     </div>

@@ -65,7 +65,6 @@ const POSITIONS: { v: ReminderPosition; l: string }[] = [
   { v: "bottom-right", l: "Bottom-right" },
 ];
 
-/** Mini dropdown laděný stejně jako náš obecný .dd komponent (tmavé téma). */
 function PositionPicker({
   value,
   onChange,
@@ -94,7 +93,7 @@ function PositionPicker({
   }, [open]);
 
   return (
-    <div className={`dd dd--pos ${open ? "dd--open" : ""}`} ref={ref}>
+    <div className={`dd ${open ? "dd--open" : ""}`} ref={ref}>
       <button
         type="button"
         className="dd__btn"
@@ -150,7 +149,7 @@ const SECTIONS: {
     icon: "folder",
     hint: "Songs folder, game paths",
     desc: "Where your charts live and where Clone Hero and YARG are installed.",
-    color: "#ff5b5b",
+    color: "var(--color-instrument-guitar)",
   },
   {
     id: "downloads",
@@ -158,31 +157,31 @@ const SECTIONS: {
     icon: "download",
     hint: "Folder names, format, queue",
     desc: "How downloaded charts are named, saved and queued.",
-    color: "#4a90e2",
+    color: "var(--color-instrument-bass)",
   },
   {
     id: "interface",
     label: "Search & interface",
     icon: "search",
-    hint: "Results, scale, tips",
-    desc: "Search results and the size of the whole interface.",
-    color: "#f5c518",
+    hint: "Results, scale, volume",
+    desc: "Search results, how the app looks and how loud previews play.",
+    color: "var(--color-instrument-drums)",
   },
   {
     id: "overlay",
     label: "Game overlay",
     icon: "gamepad",
     hint: "Reminder, hotkey",
-    desc: "Getting back to Chart Manager while a game is running.",
-    color: "#d23bd2",
+    desc: "Getting back to Chart Studio while a game is running.",
+    color: "var(--color-instrument-keys)",
   },
   {
     id: "updates",
     label: "Updates",
     icon: "refresh",
     hint: "New versions",
-    desc: "Keep Chart Manager up to date.",
-    color: "#2dd4bf",
+    desc: "Keep Chart Studio up to date.",
+    color: "var(--color-instrument-vocals)",
   },
   {
     id: "maintenance",
@@ -190,7 +189,7 @@ const SECTIONS: {
     icon: "settings",
     hint: "Catalog, cache, backup",
     desc: "Local catalog, cached files and a backup of your settings.",
-    color: "#cfd0d6",
+    color: "var(--color-text-default)",
   },
 ];
 
@@ -318,22 +317,30 @@ function PreviewVolume({
 function Row({
   title,
   desc,
+  recommended,
   children,
   stack,
 }: {
-  title: React.ReactNode;
-  desc?: React.ReactNode;
-  children?: React.ReactNode;
+  title: string;
+  desc: React.ReactNode;
+  /** Doporučená hodnota vedle názvu. */
+  recommended?: string;
+  children: React.ReactNode;
   /** Ovládání pod textem přes celou šířku (cesty, šablona). */
   stack?: boolean;
 }): JSX.Element {
   return (
     <div className={`strow ${stack ? "strow--stack" : ""}`}>
       <div className="strow__text">
-        <div className="strow__title">{title}</div>
-        {desc ? <div className="strow__desc">{desc}</div> : null}
+        <div className="strow__title">
+          {title}
+          {recommended ? (
+            <small className="strow__rec">Recommended: {recommended}</small>
+          ) : null}
+        </div>
+        <div className="strow__desc">{desc}</div>
       </div>
-      {children ? <div className="strow__ctl">{children}</div> : null}
+      <div className="strow__ctl">{children}</div>
     </div>
   );
 }
@@ -342,13 +349,13 @@ function Card({
   title,
   children,
 }: {
-  title?: string;
+  title: string;
   children: React.ReactNode;
 }): JSX.Element {
   return (
     <section className="stcard">
-      {title ? <h3 className="stcard__title">{title}</h3> : null}
-      <div className="stcard__rows">{children}</div>
+      <h3 className="stcard__title">{title}</h3>
+      {children}
     </section>
   );
 }
@@ -394,6 +401,7 @@ function formatBytes(n: number): string {
 function PathField({
   value,
   placeholder,
+  detected,
   status,
   onCommit,
   onBrowse,
@@ -403,6 +411,8 @@ function PathField({
 }: {
   value: string;
   placeholder?: string;
+  /** Automaticky nalezená cesta: platí, dokud je pole prázdné. */
+  detected?: string | null;
   status?: { ok: boolean; text: string } | null;
   onCommit: (v: string) => void;
   onBrowse: () => void;
@@ -418,8 +428,9 @@ function PathField({
         <div className="stpath__box">
           <Icon name="folder" size={15} />
           <CommitInput
+            className={detected ? "is-detected" : undefined}
             value={value}
-            placeholder={placeholder}
+            placeholder={detected || placeholder}
             spellCheck={false}
             onCommit={onCommit}
           />
@@ -427,14 +438,15 @@ function PathField({
             <span
               className={`stpath__status ${status.ok ? "is-ok" : "is-bad"}`}
             >
-              {status.ok ? <Icon name="check" size={11} /> : null} {status.text}
+              {status.ok ? <Icon name="check" size={10} /> : null}
+              {status.text}
             </span>
           ) : null}
         </div>
         {onDetect ? (
           <button
             type="button"
-            className="btn-secondary stpath__browse"
+            className="btn-secondary"
             onClick={onDetect}
             disabled={detecting}
             title="Look for the game again in the usual places and launcher records"
@@ -442,22 +454,22 @@ function PathField({
             {detecting ? "Detecting…" : "Detect"}
           </button>
         ) : null}
-        <button
-          type="button"
-          className="btn-secondary stpath__browse"
-          onClick={onBrowse}
-        >
+        <button type="button" className="btn-secondary" onClick={onBrowse}>
           Browse…
         </button>
       </div>
       {note ? (
         <p className={`stpath__note ${note.ok ? "is-ok" : "is-bad"}`}>
+          <Icon name={note.ok ? "check" : "alert"} size={14} />
           {note.text}
         </p>
       ) : null}
     </>
   );
 }
+
+const exePlaceholder = (mac: string, linux: string, win: string): string =>
+  IS_MAC ? mac : IS_LINUX ? linux : win;
 
 /**
  * Nastavení na celou obrazovku (jako Library): vlevo kategorie, vpravo jejich
@@ -627,20 +639,6 @@ export function Settings(): JSX.Element | null {
       })
     : "Never";
 
-  const exePlaceholder = (
-    auto: typeof exeStatus,
-    mac: string,
-    linux: string,
-    win: string
-  ): string =>
-    auto?.autoDetected && auto.path
-      ? `Using: ${auto.path}`
-      : IS_MAC
-        ? mac
-        : IS_LINUX
-          ? linux
-          : win;
-
   return (
     <div
       className="stv"
@@ -655,7 +653,7 @@ export function Settings(): JSX.Element | null {
             key={s.id}
             type="button"
             className={`stv__navitem ${section === s.id ? "stv__navitem--on" : ""}`}
-            style={{ "--ic": s.color } as React.CSSProperties}
+            style={{ "--sc": s.color } as React.CSSProperties}
             onClick={() => setSection(s.id)}
           >
             <span className="stv__navicon">
@@ -676,41 +674,38 @@ export function Settings(): JSX.Element | null {
           </span>
           <button
             type="button"
-            className="btn-primary"
+            className="stv__close"
             onClick={() => setShowSettings(false)}
           >
-            Done
+            Close settings
           </button>
         </div>
       </aside>
 
       <section className="stv__main" aria-label={current.label}>
-        <header className="stv__head" key={section}>
-          <span className="stv__headicon">
+        <header className="sthead">
+          <span className="sthead__icon">
             <Icon name={current.icon} size={22} />
           </span>
-          <div className="stv__headtext">
+          <div className="sthead__text">
             <h2>{current.label}</h2>
             <p>{current.desc}</p>
           </div>
           {notice ? (
-            <span className="stv__notice">
-              <Icon name="check" size={12} /> {notice}
+            <span className="sthead__notice" role="status">
+              <Icon name="check" size={13} /> {notice}
             </span>
           ) : null}
         </header>
 
-        <div className="stv__body" key={`b-${section}`}>
+        <div className="stv__body" key={section}>
           {section === "library" ? (
             <>
               {songsOk === false ? (
                 <div className="stv__banner">
                   <Icon name="info" size={16} />
-                  <span>
-                    Pick your Clone Hero <strong>Songs</strong> folder to get
-                    started. Downloaded charts go there and Library shows what's
-                    inside.
-                  </span>
+                  Pick your Clone Hero Songs folder to get started. Downloaded
+                  charts go there and Library shows what's inside.
                 </div>
               ) : null}
               <Card title="Songs library">
@@ -721,6 +716,7 @@ export function Settings(): JSX.Element | null {
                 >
                   <PathField
                     value={config.songsDir}
+                    placeholder="No folder chosen"
                     status={
                       songsOk === false
                         ? { ok: false, text: "Not found" }
@@ -741,17 +737,14 @@ export function Settings(): JSX.Element | null {
                 <Row
                   stack
                   title={IS_MAC ? "Clone Hero app" : "Clone Hero"}
-                  desc={
-                    <>
-                      Used by the <strong>Launch Clone Hero</strong> button.
-                      Leave empty to detect it automatically.
-                    </>
-                  }
+                  desc="Used by the Launch Clone Hero button. Leave empty to detect it automatically."
                 >
                   <PathField
                     value={config.chExePath}
+                    detected={
+                      exeStatus?.autoDetected ? exeStatus.path : undefined
+                    }
                     placeholder={exePlaceholder(
-                      exeStatus,
                       "e.g. /Applications/Clone Hero.app",
                       "e.g. ~/.clonehero/CloneHero.x86_64",
                       "e.g. C:\\Games\\Clone Hero\\Clone Hero.exe"
@@ -785,8 +778,10 @@ export function Settings(): JSX.Element | null {
                 >
                   <PathField
                     value={config.yargExePath}
+                    detected={
+                      yargStatus?.autoDetected ? yargStatus.path : undefined
+                    }
                     placeholder={exePlaceholder(
-                      yargStatus,
                       "e.g. /Applications/YARG.app",
                       "e.g. ~/YARG/YARG.x86_64",
                       "e.g. C:\\YARG\\Content\\YARG Installs\\<GUID>\\installation\\YARG.exe"
@@ -847,10 +842,10 @@ export function Settings(): JSX.Element | null {
                   title="Folder name template"
                   desc={
                     <>
-                      Use <code>/</code> for subfolders, e.g.{" "}
-                      <code>{"{genre}/{artist}/{artist} - {title}"}</code>.
-                      Empty tags are skipped instead of becoming "Unknown". Song
-                      packs keep their own names.
+                      Use / for subfolders, e.g.{" "}
+                      {"{genre}/{artist}/{artist} - {title}"}. Empty tags are
+                      skipped instead of becoming “Unknown”. Song packs keep
+                      their own names.
                     </>
                   }
                 >
@@ -877,12 +872,12 @@ export function Settings(): JSX.Element | null {
                         Reset
                       </button>
                     </div>
-                    <div className="tpl__tags">
+                    <div className="sttpl__tags">
                       {FOLDER_TAGS.map((t) => (
                         <button
                           key={t}
                           type="button"
-                          className="tpl__tag"
+                          className="sttpl__tag"
                           title={`Insert {${t}}`}
                           onClick={() =>
                             set({
@@ -895,7 +890,7 @@ export function Settings(): JSX.Element | null {
                       ))}
                     </div>
                     <div className="sttpl__preview">
-                      <span>Preview</span>
+                      <span>Full details</span>
                       <code>
                         {previewFullPath(
                           SAMPLE_SONG,
@@ -906,9 +901,9 @@ export function Settings(): JSX.Element | null {
                       {DROPPABLE_TAG_RE.test(config.folderTemplate) ? (
                         <>
                           <span title="Not every chart has a genre, year, album or charter filled in.">
-                            Tags empty
+                            Missing details
                           </span>
-                          <code className="is-dim">
+                          <code>
                             {previewFullPath(
                               SPARSE_SONG,
                               config.folderTemplate,
@@ -935,14 +930,8 @@ export function Settings(): JSX.Element | null {
               <Card title="Download format">
                 <Row
                   title="Chorus Encore charts"
-                  desc={
-                    <>
-                      <em className="field__rec">Song folder recommended</em> —
-                      works everywhere, like the .zip on Chorus Encore. A single
-                      .sng file is read by Clone Hero v1+ and YARG. RhythmVerse
-                      Clone Hero charts are always saved as song folders.
-                    </>
-                  }
+                  recommended="Song folder"
+                  desc="A song folder works everywhere, like the .zip on Chorus Encore. A single .sng file is read by Clone Hero v1+ and YARG."
                 >
                   <Seg
                     value={config.encoreFormat === "sng" ? "sng" : "folder"}
@@ -954,19 +943,12 @@ export function Settings(): JSX.Element | null {
                   />
                 </Row>
                 <Row
-                  title="Converter"
-                  desc={
-                    <>
-                      <em className="field__rec">On recommended</em> — Rock Band
-                      charts (Xbox 360 CON and RB3CON) become Clone Hero song
-                      folders while they download. Turn it off to save the
-                      original file exactly as the database has it, for example
-                      for Rock Band 3 on Xbox 360.
-                    </>
-                  }
+                  title="Convert Rock Band charts"
+                  recommended="on"
+                  desc="Xbox 360 CON and RB3CON files become Clone Hero song folders as they download. When off, the original file is saved."
                 >
                   <Switch
-                    label="Converter"
+                    label="Convert Rock Band charts"
                     checked={config.rbFormat !== "original"}
                     onChange={(v) =>
                       set({ rbFormat: v ? "convert" : "original" })
@@ -1011,110 +993,114 @@ export function Settings(): JSX.Element | null {
           ) : null}
 
           {section === "interface" ? (
-            <Card title="Search & display">
-              <Row
-                title="Results per page"
-                desc="How many charts one page of search results shows."
-              >
-                <Seg
-                  value={config.recordsPerPage}
-                  options={[25, 50, 75, 100].map((n) => ({
-                    v: n,
-                    l: String(n),
-                  }))}
-                  onChange={(v) => set({ recordsPerPage: v })}
-                />
-              </Row>
-              <Row
-                title="UI scale"
-                desc="Makes the whole interface bigger or smaller, on top of your system display scaling."
-              >
-                <div className="scaler">
-                  <button
-                    type="button"
-                    className="scaler__btn"
-                    onClick={() => setScale((config.uiScale ?? 1) - 0.1)}
-                    disabled={(config.uiScale ?? 1) <= 0.7}
-                    aria-label="Smaller"
-                  >
-                    −
-                  </button>
-                  <span className="scaler__val">
-                    {Math.round((config.uiScale ?? 1) * 100)}%
-                  </span>
-                  <button
-                    type="button"
-                    className="scaler__btn"
-                    onClick={() => setScale((config.uiScale ?? 1) + 0.1)}
-                    disabled={(config.uiScale ?? 1) >= 1.6}
-                    aria-label="Bigger"
-                  >
-                    +
-                  </button>
-                  <button
-                    type="button"
-                    className="linkbtn scaler__reset"
-                    onClick={() => setScale(1)}
-                    disabled={(config.uiScale ?? 1) === 1}
-                  >
-                    Reset
-                  </button>
-                </div>
-              </Row>
-              <Row
-                title="Tips in the title bar"
-                desc="Short rotating hints next to the title, like how to preview a song."
-              >
-                <Switch
-                  label="Tips in the title bar"
-                  checked={config.showTips !== false}
-                  onChange={(v) => set({ showTips: v })}
-                />
-              </Row>
-              <Row
-                title="Compact rows"
-                desc="Shorter song rows in Search and Library, so more songs fit on the screen."
-              >
-                <Switch
-                  label="Compact rows"
-                  checked={!!config.compactRows}
-                  onChange={(v) => set({ compactRows: v })}
-                />
-              </Row>
-              <Row
-                title="Compact sidebar"
-                desc="Shrinks the left panel to icons, so results get more room. The arrow at the bottom of the panel toggles it too."
-              >
-                <Switch
-                  label="Compact sidebar"
-                  checked={!!config.sidebarCompact}
-                  onChange={(v) => set({ sidebarCompact: v })}
-                />
-              </Row>
-              <Row
-                title="Reduce motion"
-                desc="Turns off animations and transitions. Can help on slower computers."
-              >
-                <Switch
-                  label="Reduce motion"
-                  checked={!!config.reduceMotion}
-                  onChange={(v) => set({ reduceMotion: v })}
-                />
-              </Row>
-              <Row title="Preview volume" desc="How loud song previews play.">
-                <PreviewVolume
-                  value={config.previewVolume ?? 0.5}
-                  onSave={(v) => set({ previewVolume: v })}
-                />
-              </Row>
-            </Card>
+            <>
+              <Card title="Search">
+                <Row
+                  title="Results per page"
+                  desc="How many charts one page of search results shows."
+                >
+                  <Seg
+                    value={config.recordsPerPage}
+                    options={[25, 50, 75, 100].map((n) => ({
+                      v: n,
+                      l: String(n),
+                    }))}
+                    onChange={(v) => set({ recordsPerPage: v })}
+                  />
+                </Row>
+              </Card>
+              <Card title="Display">
+                <Row
+                  title="UI scale"
+                  desc="Makes the whole interface bigger or smaller, on top of your system display scaling."
+                >
+                  <div className="scaler">
+                    <button
+                      type="button"
+                      className="scaler__btn"
+                      onClick={() => setScale((config.uiScale ?? 1) - 0.1)}
+                      disabled={(config.uiScale ?? 1) <= 0.7}
+                      aria-label="Smaller"
+                    >
+                      <Icon name="minus" size={14} />
+                    </button>
+                    <button
+                      type="button"
+                      className="scaler__val"
+                      title="Reset to 100%"
+                      onClick={() => setScale(1)}
+                      disabled={(config.uiScale ?? 1) === 1}
+                    >
+                      {Math.round((config.uiScale ?? 1) * 100)}%
+                    </button>
+                    <button
+                      type="button"
+                      className="scaler__btn"
+                      onClick={() => setScale((config.uiScale ?? 1) + 0.1)}
+                      disabled={(config.uiScale ?? 1) >= 1.6}
+                      aria-label="Bigger"
+                    >
+                      <Icon name="plus" size={14} />
+                    </button>
+                  </div>
+                </Row>
+                <Row
+                  title="Compact rows"
+                  desc="Shorter song rows in Search and Library, so more songs fit on the screen."
+                >
+                  <Switch
+                    label="Compact rows"
+                    checked={!!config.compactRows}
+                    onChange={(v) => set({ compactRows: v })}
+                  />
+                </Row>
+                <Row
+                  title="Compact sidebar"
+                  desc="Shrinks the left panel to icons, so results get more room. The arrow at the bottom of the panel toggles it too."
+                >
+                  <Switch
+                    label="Compact sidebar"
+                    checked={!!config.sidebarCompact}
+                    onChange={(v) => set({ sidebarCompact: v })}
+                  />
+                </Row>
+                <Row
+                  title="Tips in the title bar"
+                  desc="Short rotating hints next to the title, like how to preview a song."
+                >
+                  <Switch
+                    label="Tips in the title bar"
+                    checked={config.showTips !== false}
+                    onChange={(v) => set({ showTips: v })}
+                  />
+                </Row>
+                <Row
+                  title="Reduce motion"
+                  desc="Turns off animations and transitions. Can help on slower computers."
+                >
+                  <Switch
+                    label="Reduce motion"
+                    checked={!!config.reduceMotion}
+                    onChange={(v) => set({ reduceMotion: v })}
+                  />
+                </Row>
+              </Card>
+              <Card title="Sound">
+                <Row title="Preview volume" desc="How loud song previews play.">
+                  <PreviewVolume
+                    value={config.previewVolume ?? 0.5}
+                    onSave={(v) => set({ previewVolume: v })}
+                  />
+                </Row>
+              </Card>
+            </>
           ) : null}
 
           {section === "overlay" ? (
             <Card title="While you play">
               <Row
                 title="Hotkey reminder over the game"
-                desc="A tiny pill in a corner of the screen for a few seconds when a game starts. Works over windowed and borderless games."
+                desc="A small reminder in a corner of the screen for a few seconds when a game starts. Works over windowed and borderless games."
               >
                 <Switch
                   label="Hotkey reminder over the game"
@@ -1124,7 +1110,7 @@ export function Settings(): JSX.Element | null {
               </Row>
               {config.showReminder ? (
                 <Row
-                  title="Overlay icon position"
+                  title="Reminder position"
                   desc="Which corner of the screen the reminder appears in."
                 >
                   <PositionPicker
@@ -1140,31 +1126,28 @@ export function Settings(): JSX.Element | null {
                   <>
                     Optional global shortcut that brings the app forward even
                     while a game has focus. Click the field and press a key or
-                    combo, e.g. <code>F10</code> or{" "}
-                    <code>{IS_MAC ? "⌘⇧H" : "Ctrl+Shift+H"}</code>.
+                    combo, e.g. F10 or {IS_MAC ? "⌘⇧H" : "Ctrl+Shift+H"}.
                   </>
                 }
               >
-                <div className="sthk">
-                  <HotkeyInput
-                    value={config.hotkeys.toggleOverlay}
-                    onChange={(v) =>
-                      set({ hotkeys: { ...config.hotkeys, toggleOverlay: v } })
-                    }
-                  />
-                </div>
+                <HotkeyInput
+                  value={config.hotkeys.toggleOverlay}
+                  onChange={(v) =>
+                    set({ hotkeys: { ...config.hotkeys, toggleOverlay: v } })
+                  }
+                />
               </Row>
             </Card>
           ) : null}
 
           {section === "updates" ? (
-            <Card>
+            <Card title="Installed version">
               <div className="stver">
                 <div>
-                  <div className="stver__name">Chart Manager</div>
+                  <div className="stver__name">Chart Studio</div>
                   <div className="stver__num">Version {version}</div>
                 </div>
-                <div className="stver__btns">
+                <div className="stbtns">
                   <button
                     className="btn-secondary"
                     onClick={() => useStore.getState().openWhatsNew()}
@@ -1181,7 +1164,7 @@ export function Settings(): JSX.Element | null {
                 </div>
               </div>
               {updateMsg ? (
-                <div className="stver__msg">
+                <div className="stver__msg" role="status">
                   {updateMsg.text}{" "}
                   {updateMsg.url ? (
                     <button
@@ -1231,7 +1214,7 @@ export function Settings(): JSX.Element | null {
                   </div>
                   <div className="ststat">
                     <span>Status</span>
-                    <strong className="ststat__small">
+                    <strong>
                       {catalog?.state === "syncing"
                         ? catalog.longRun
                           ? `Updating ${Math.round((catalog.progress ?? 0) * 100)}%`
@@ -1245,33 +1228,33 @@ export function Settings(): JSX.Element | null {
                 </div>
                 <Row
                   title="Update the catalog"
-                  desc="A local copy of both databases makes filters and browsing fast. It updates itself in the background."
+                  desc="Gets new charts. This also happens in the background."
                 >
-                  <div className="stbtns">
-                    <button
-                      className="btn-secondary"
-                      disabled={catalog?.state === "syncing"}
-                      onClick={() => {
-                        void window.api.catalogSyncNow();
-                        flash("Checking the databases for new charts…");
-                      }}
-                    >
-                      Update now
-                    </button>
-                    <button
-                      className="btn-secondary"
-                      disabled={catalog?.state === "syncing"}
-                      title="Downloads the whole catalog again. Search keeps working meanwhile."
-                      onClick={() => {
-                        void window.api.catalogRefreshAll();
-                        flash(
-                          "Refreshing the whole catalog in the background…"
-                        );
-                      }}
-                    >
-                      Refresh everything
-                    </button>
-                  </div>
+                  <button
+                    className="btn-secondary"
+                    disabled={catalog?.state === "syncing"}
+                    onClick={() => {
+                      void window.api.catalogSyncNow();
+                      flash("Checking the databases for new charts…");
+                    }}
+                  >
+                    Update now
+                  </button>
+                </Row>
+                <Row
+                  title="Rebuild the catalog"
+                  desc="Downloads the whole catalog again. Search keeps working meanwhile."
+                >
+                  <button
+                    className="btn-secondary"
+                    disabled={catalog?.state === "syncing"}
+                    onClick={() => {
+                      void window.api.catalogRefreshAll();
+                      flash("Rebuilding the catalog in the background…");
+                    }}
+                  >
+                    Rebuild
+                  </button>
                 </Row>
               </Card>
 
@@ -1356,6 +1339,9 @@ export function Settings(): JSX.Element | null {
                     </button>
                   </div>
                 </Row>
+              </Card>
+
+              <Card title="Reset">
                 <Row
                   title="Reset all settings"
                   desc="Every setting goes back to its default. Only your folder and game paths stay as they are."
@@ -1369,7 +1355,7 @@ export function Settings(): JSX.Element | null {
                       }
                     }}
                   >
-                    Reset…
+                    Reset settings…
                   </button>
                 </Row>
               </Card>

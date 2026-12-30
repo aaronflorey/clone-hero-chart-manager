@@ -9,7 +9,7 @@ import (
 	"testing"
 	"time"
 
-	"github.com/xlzipx/clone-hero-chart-manager/app/internal/platform"
+	"github.com/aaronflorey/clone-hero-chart-manager/app/internal/platform"
 )
 
 func TestRunReportsLinesAndExitCode(t *testing.T) {

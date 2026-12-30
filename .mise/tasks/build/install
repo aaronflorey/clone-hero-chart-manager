@@ -1,12 +1,12 @@
 #!/usr/bin/env bash
-#MISE description="Build Clone Hero Chart Manager (mise run build) and install it for the current user. macOS: replaces Clone Hero Chart Manager.app in CHM_APP_DIR (default /Applications). Linux: installs into ~/.local with the build's install.sh. Windows (from Git Bash): runs the per-user installer silently"
+#MISE description="Build Chart Studio (mise run build) and install it for the current user. macOS: replaces Chart Studio.app in CHART_STUDIO_APP_DIR (default /Applications). Linux: installs into ~/.local with the build's install.sh. Windows (from Git Bash): runs the per-user installer silently"
 #MISE dir="{{config_root}}/app"
 #MISE depends=["build"]
 set -euo pipefail
 
-app_name="Clone Hero Chart Manager" # "name" in the MyGo configuration
-slug="chm"                          # its "slug", by default the name in lower case with hyphens
-out="build"                         # its "out"
+app_name="Chart Studio" # "name" in the MyGo configuration
+slug="chart-studio"     # its "slug", by default the name in lower case with hyphens
+out="build"             # its "out"
 
 goos="$(go env GOOS)"
 goarch="$(go env GOARCH)"
@@ -15,7 +15,7 @@ dir="$out/$goos-$goarch"
 case "$goos" in
   darwin)
     src="$dir/$app_name.app"
-    app_dir="${CHM_APP_DIR:-/Applications}"
+    app_dir="${CHART_STUDIO_APP_DIR:-/Applications}"
     app="$app_dir/$app_name.app"
     if [ ! -d "$src" ]; then
       echo "$src is missing: 'mise run build' did not produce the app bundle." >&2

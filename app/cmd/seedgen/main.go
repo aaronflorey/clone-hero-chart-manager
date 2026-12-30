@@ -15,8 +15,8 @@ import (
 	"path/filepath"
 	"time"
 
-	"github.com/xlzipx/clone-hero-chart-manager/app/internal/catalog"
-	"github.com/xlzipx/clone-hero-chart-manager/app/internal/sources"
+	"github.com/aaronflorey/clone-hero-chart-manager/app/internal/catalog"
+	"github.com/aaronflorey/clone-hero-chart-manager/app/internal/sources"
 )
 
 const (

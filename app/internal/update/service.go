@@ -11,7 +11,7 @@ import (
 	"github.com/auron-labs/mygo/framework/errorreport"
 	"golang.org/x/sync/singleflight"
 
-	"github.com/xlzipx/clone-hero-chart-manager/app/internal/model"
+	"github.com/aaronflorey/clone-hero-chart-manager/app/internal/model"
 )
 
 // StartDelay keeps the check at launch out of the way of the first paint.

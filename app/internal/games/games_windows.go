@@ -20,8 +20,8 @@ import (
 	"golang.org/x/sys/windows"
 	"golang.org/x/sys/windows/registry"
 
-	"github.com/xlzipx/clone-hero-chart-manager/app/internal/model"
-	"github.com/xlzipx/clone-hero-chart-manager/app/internal/platform"
+	"github.com/aaronflorey/clone-hero-chart-manager/app/internal/model"
+	"github.com/aaronflorey/clone-hero-chart-manager/app/internal/platform"
 )
 
 const (
@@ -168,7 +168,8 @@ func yargFromLauncher() string {
 
 func (g *Games) chFromRegistry() string {
 	// Both the old game installer and the Clone Hero Launcher, whose game is in a
-	// sibling "Clone Hero" folder. Our own entry is not the game.
+	// sibling "Clone Hero" folder. Clone Hero Chart
+	// Manager is not the game.
 	for _, loc := range g.installLocations("clone hero", "clone hero chart manager") {
 		parent := filepath.Dir(loc)
 		if path := firstExisting(

@@ -1,4 +1,4 @@
-module github.com/xlzipx/clone-hero-chart-manager/app
+module github.com/aaronflorey/clone-hero-chart-manager/app
 
 go 1.27.3
 
