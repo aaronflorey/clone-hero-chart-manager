@@ -6,7 +6,7 @@ local linters = new Mapping<String, Step> {
   ["betterleaks"] = Builtins.betterleaks
   ["byte_order_marker"] = Builtins.byte_order_marker
   ["check_added_large_files"] = (Builtins.check_added_large_files) {
-    exclude = List("docs/img/*.gif") // the README's demos
+    exclude = List("docs/img/*.gif", ".blueline/*.ble") // the README's demos and the designs
   }
   ["check_case_conflict"] = Builtins.check_case_conflict
   ["check_executables_have_shebangs"] = Builtins.check_executables_have_shebangs
@@ -14,7 +14,7 @@ local linters = new Mapping<String, Step> {
   ["check_symlinks"] = Builtins.check_symlinks
   ["detect_private_key"] = Builtins.detect_private_key
   ["fix_smart_quotes"] = (Builtins.fix_smart_quotes) {
-    exclude = List("app/**") // the UI's texts use them on purpose
+    exclude = List("app/**", ".blueline/*.ble") // the UI's texts use them on purpose
   }
   ["go_fmt"] = Builtins.go_fmt
   ["golangci_lint"] = Builtins.golangci_lint
