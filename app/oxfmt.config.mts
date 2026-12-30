@@ -7,11 +7,14 @@ export default defineConfig({
   ignorePatterns: [
     ...(ultracite.ignorePatterns ?? []),
     "**/*.toml",
+    // release-please writes it.
+    "CHANGELOG.md",
     "build/**",
     "dist-web/**",
     "resources/**",
     "**/testdata/**",
-    "src/renderer/src/mygo.ts", // generated
+    // Generated.
+    "src/renderer/src/mygo.ts",
   ],
   sortPackageJson: false,
 });

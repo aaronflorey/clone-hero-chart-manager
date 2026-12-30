@@ -67,10 +67,16 @@ snapshot younger than a week is kept. `mise run build` runs it for you.
 
 ## Releases
 
-Set `version` in `app/package.json`, then push the matching `v*` tag.
-`.github/workflows/build.yml` builds all three platforms and attaches the files to the
-[GitHub release](https://github.com/aaronflorey/clone-hero-chart-manager/releases). Run it by
-hand from the Actions tab to get the files as workflow artifacts only.
+[release-please](https://github.com/googleapis/release-please) reads the
+[conventional commits](https://www.conventionalcommits.org) on `main` that touch `app/` and
+keeps a release pull request open with the next version and its changelog. Merge it, and
+`.github/workflows/release.yml` builds all three platforms, attaches the files to a draft
+[GitHub release](https://github.com/aaronflorey/clone-hero-chart-manager/releases) and
+publishes it. Do not edit the version or push tags by hand. Run the workflow from the Actions
+tab to get the files as workflow artifacts only.
+
+The repository needs **Settings → Actions → General → Allow GitHub Actions to create and
+approve pull requests**.
 
 ### Update keys
 

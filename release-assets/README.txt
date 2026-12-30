@@ -45,12 +45,15 @@ CONTROLS
   PageUp/Down .... next / previous page
   Esc ............ hide the window
 
+  Sidebar:
+    Clone Hero / YARG logo ... launch the game, or switch to it while it runs
+
   Title bar:
-    🎮 Launch / Switch to Clone Hero   (lights up green while CH is running)
-    📁 Library manager
-    ⚙  Settings
-    ▁  Hide to system tray
-    ✕  Quit
+    Search ........ find and download charts
+    Library ....... manage your Songs folder
+    ⚙ ............. Settings
+    ▁ ............. hide the window to the system tray
+    ✕ ............. quit
 
   Optional: in Settings you can bind a global "Show / hide" hotkey if
   you want to bring the app up from anywhere — most users just use
@@ -60,7 +63,7 @@ CONTROLS
 HOW DOWNLOADED SONGS SHOW UP IN THE GAME
 ----------------------------------------
 Clone Hero cannot refresh its library from outside. After downloading,
-click "Launch / Switch to Clone Hero" in the title bar and pick:
+click the Clone Hero logo in the sidebar and pick:
   Settings → General → Scan Songs.
 Your new songs will then appear.
 
