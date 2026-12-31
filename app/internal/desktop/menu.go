@@ -34,8 +34,12 @@ func (d *Desktop) setMenu() {
 		{Label: "Window", Submenu: []*mygo.MenuItem{
 			{Role: mygo.RoleMinimize},
 			// Closing hides: the app lives on in the Dock and the tray.
-			{Label: "Close", Accelerator: "Cmd+W", Click: func(*mygo.MenuItem, *mygo.Window) {
-				if d.window != nil {
+			{Label: "Close", Accelerator: "Cmd+W", Click: func(_ *mygo.MenuItem, focused *mygo.Window) {
+				switch {
+				// Other windows, as the chart editor's, close for good.
+				case focused != nil && focused != d.window:
+					focused.Close()
+				case d.window != nil:
 					d.hide()
 				}
 			}},

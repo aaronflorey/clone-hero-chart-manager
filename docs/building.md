@@ -118,6 +118,9 @@ app/
   main.go, services*.go  app setup and the methods the UI calls
   internal/              catalog (SQLite), RhythmVerse / Encore clients, downloads,
                          7-Zip extraction, Onyx conversion, library manager, game detection
+  internal/chart/        reads and writes notes.chart and notes.mid
+  internal/editor/       editing operations and undo of the chart editor
+  internal/editorui/     the chart editor's window, drawn with MyGo's native UI
   cmd/seedgen/           builds the bundled catalog snapshot
   src/renderer/          React UI
   src/shared/            TypeScript shared by the UI

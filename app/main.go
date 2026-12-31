@@ -23,6 +23,7 @@ import (
 	"github.com/aaronflorey/clone-hero-chart-manager/app/internal/chartlevels"
 	"github.com/aaronflorey/clone-hero-chart-manager/app/internal/config"
 	"github.com/aaronflorey/clone-hero-chart-manager/app/internal/desktop"
+	"github.com/aaronflorey/clone-hero-chart-manager/app/internal/editorui"
 	"github.com/aaronflorey/clone-hero-chart-manager/app/internal/fetch"
 	"github.com/aaronflorey/clone-hero-chart-manager/app/internal/games"
 	"github.com/aaronflorey/clone-hero-chart-manager/app/internal/jobs"
@@ -137,6 +138,8 @@ type backend struct {
 	spotify    *sources.Spotify
 	previewer  *sources.Previewer
 	games      *games.Games
+	roots      *roots.Roots
+	editors    *editorui.Editors
 	desktop    *desktop.Desktop
 	releases   *update.Releases
 	updates    *update.Service
@@ -161,6 +164,7 @@ func newBackend(dataDir string) (*backend, error) {
 
 	b.config = config.New(dataDir, config.SearchRoots(resources))
 	libraryRoots := roots.New(b.config)
+	b.roots, b.editors = libraryRoots, editorui.New()
 	b.setlists = setlist.New(documents, dataDir, func() string { return b.config.Get().SongsDir })
 	b.levels = chartlevels.NewCache(dataDir)
 

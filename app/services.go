@@ -12,6 +12,7 @@ func bindServices(b *backend) {
 	mygo.Bind(&Setlists{setlists: b.setlists, library: b.library})
 	mygo.Bind(&Player{library: b.library, setlists: b.setlists, audio: b.audio})
 	mygo.Bind(&Game{games: b.games})
+	mygo.Bind(&Editor{roots: b.roots, editors: b.editors})
 	mygo.Bind(&Settings{config: b.config, library: b.library, desktop: b.desktop})
 	mygo.Bind(&App{dataDir: b.dataDir, desktop: b.desktop})
 	mygo.Bind(&Updates{releases: b.releases, updates: b.updates})
