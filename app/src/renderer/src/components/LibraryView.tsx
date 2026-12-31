@@ -1080,6 +1080,12 @@ export function LibraryView(): JSX.Element {
     );
   };
 
+  const editChart = (rel: string): void => {
+    window.api
+      .openChartEditor(rel)
+      .catch((error: unknown) => showToast(String(error)));
+  };
+
   const toastTimer = useRef<ReturnType<typeof setTimeout>>();
 
   const showToast = (msg: string): void => {
@@ -3222,6 +3228,7 @@ export function LibraryView(): JSX.Element {
               setDialog({ type: "delete", names: [focusItem.name] })
             }
             onFix={() => fixItem(focusItem)}
+            onEditChart={() => editChart(focusItem.rel)}
             onUnpack={focusItem.isSng ? unpackSng : undefined}
             onPlaylist={
               focusItem.kind === "song" && !focusItem.isSng && !inExt
@@ -3317,6 +3324,17 @@ export function LibraryView(): JSX.Element {
                       }}
                     >
                       <Icon name="file" size={14} /> Edit metadata
+                    </button>
+                  ) : null}
+                  {single && single.kind === "song" && !single.isSng ? (
+                    <button
+                      className="ctxmenu__item"
+                      onClick={() => {
+                        editChart(single.rel);
+                        setCtx(null);
+                      }}
+                    >
+                      <Icon name="wave" size={14} /> Edit chart
                     </button>
                   ) : null}
                   {targetSongs > 0 && !inExt ? (
@@ -4148,6 +4166,7 @@ function DetailPanel({
   onFix,
   onUnpack,
   onPlaylist,
+  onEditChart,
   onRename,
   onMove,
   onCopy,
@@ -4165,6 +4184,7 @@ function DetailPanel({
   onFix: () => void;
   onUnpack?: () => void;
   onPlaylist?: () => void;
+  onEditChart: () => void;
   onRename: () => void;
   onMove: () => void;
   onCopy: () => void;
@@ -4262,6 +4282,7 @@ function DetailPanel({
         {...manage}
         onPlay={it.isSng ? undefined : onPlay}
         onMeta={it.isSng ? undefined : onMeta}
+        onEditChart={it.isSng ? undefined : onEditChart}
         onReveal={onReveal}
       />
       <dl className="lv__dkv">
@@ -4649,6 +4670,7 @@ function PanelActions({
   onUnpack,
   unpackLabel = "Unpack .sng into a folder",
   onMeta,
+  onEditChart,
   onReveal,
   onRename,
   onMove,
@@ -4662,6 +4684,7 @@ function PanelActions({
   onUnpack?: () => void;
   unpackLabel?: string;
   onMeta?: () => void;
+  onEditChart?: () => void;
   onReveal?: () => void;
   onRename: () => void;
   onMove: () => void;
@@ -4695,6 +4718,11 @@ function PanelActions({
           title="Unpack into a normal song folder, the same as a Song folder download. The .sng file is then deleted."
         >
           <Icon name="folder" size={14} /> {unpackLabel}
+        </button>
+      ) : null}
+      {onEditChart ? (
+        <button className="btn-secondary" onClick={onEditChart}>
+          <Icon name="wave" size={14} /> Edit chart
         </button>
       ) : null}
       <div className="lv__dactions--grid">

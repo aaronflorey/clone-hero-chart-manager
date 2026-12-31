@@ -13,6 +13,7 @@ import type {
 import {
   App,
   Catalog,
+  Editor,
   events,
   Game,
   Jobs,
@@ -131,6 +132,7 @@ const api: RendererApi = {
   libRename: (relItem, newName) => Library.rename(relItem, newName),
   libTrash: (relItem) => Library.trash(relItem),
   libUnpackSng: (relItem) => Library.unpackSNG(relItem),
+  openChartEditor: (rel) => Editor.open(rel),
   libFindBroken: (rel) => Library.findBroken(rel),
   libFindSongs: (rel) => Library.findSongs(rel),
   libSongLevels: (rels) => Library.songLevels(rels),

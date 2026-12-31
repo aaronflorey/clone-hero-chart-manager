@@ -804,6 +804,15 @@ export const Game = {
   yargExeStatus: bind<[], ExeStatus>("Game.YARGExeStatus", () => []),
 } as const;
 
+/** Editor opens the chart editor, which has windows of its own. */
+export const Editor = {
+  /**
+   * Open shows the editor on a song folder of the library, or with nothing open
+   * for an empty path.
+   */
+  open: bind<[string], void>("Editor.Open", (rel: string) => [rel]),
+} as const;
+
 /**
  * Settings reads and changes the settings, with the file dialogs that fill
  * them.

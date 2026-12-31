@@ -678,6 +678,8 @@ export interface RendererApi {
   libTrash(relItem: string): Promise<void>;
   /** Rozbalí .sng do složky písně vedle něj; .sng jde do koše. Vrací rel nové složky. */
   libUnpackSng(relItem: string): Promise<string>;
+  /** Opens the chart editor on a song folder, or empty for "". */
+  openChartEditor(rel: string): Promise<void>;
   /** Rozbité písně ve složce a všech podsložkách; `name` = cesta relativně k `rel`. */
   libFindBroken(rel: string): Promise<LibEntry[]>;
   /** Všechny písně ve složce a podsložkách; `name` = cesta relativně k `rel`. */

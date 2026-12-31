@@ -285,6 +285,19 @@ export function Sidebar(): JSX.Element {
 
           <button
             type="button"
+            className="side-surprise"
+            title={compact ? "Chart editor: edit or create a chart" : undefined}
+            onClick={() => void window.api.openChartEditor("")}
+          >
+            <Icon name="wave" size={20} />
+            <span className="side-surprise__text">
+              <span className="side-surprise__title">Chart editor</span>
+              <span className="side-surprise__sub">Edit or create a chart</span>
+            </span>
+          </button>
+
+          <button
+            type="button"
             className="side-surprise side-import"
             title={
               compact
