@@ -41,6 +41,11 @@ Also included:
 - **Organize and clean up.** Rename and sort the whole library, or a single pack, into one
   folder layout with a preview and undo. Remove every song by the artists or genres you
   don't want in one go.
+- **Chart editor.** Edit or create `notes.chart` and `notes.mid` files in their own window:
+  five-fret, six-fret, drums and vocals, on a note grid with a highway preview, the song's
+  stems at 25 to 150% speed, note clicks, tempo, time signature and section editing, and
+  undo. The first save keeps the original as `notes.chart.bak` or `notes.mid.bak`. Open it
+  from the sidebar, or with **Edit chart** on a song in My Library.
 - **Rock Band conversion.** Xbox 360 CON and `.rb3con` charts are converted to Clone Hero
   format while they download (bundled [Onyx](https://github.com/mtolly/onyx)). Drag and
   drop works too, for `.zip`, `.rar`, `.7z`, `.sng` and CON files.
