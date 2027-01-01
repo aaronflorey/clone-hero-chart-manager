@@ -41,6 +41,7 @@ const TEMPLATE_TAGS = [
   "{year}",
   "{charter}",
   "{genre}",
+  "{source}",
 ];
 
 function splitExt(name: string): { stem: string; ext: string } {
@@ -113,6 +114,7 @@ function buildPreview(
         genre: stripTags(raw.genre),
         year: raw.year,
         charter: stripTags(raw.charter),
+        source: raw.source,
       };
 
       const hadTags =

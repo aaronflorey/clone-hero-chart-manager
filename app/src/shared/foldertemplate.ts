@@ -25,6 +25,8 @@ export interface FolderTagSource {
   genre: string;
   year: number | null;
   charter: string | null;
+  /** Game the song is from, "" when there is none. */
+  source: string;
 }
 
 /** Tagy nabízené v Nastavení (pořadí = pořadí chipů v UI). */
@@ -35,6 +37,7 @@ export const FOLDER_TAGS = [
   "album",
   "genre",
   "year",
+  "source",
 ] as const;
 
 export interface RenderedFolder {
@@ -71,6 +74,10 @@ function tagValue(song: FolderTagSource, tag: string): string {
 
     case "year": {
       return song.year == null ? "" : String(song.year);
+    }
+
+    case "source": {
+      return song.source || "Other";
     }
 
     // Neznámý tag → prázdno (v náhledu je to hned vidět, takže překlep nezmizí tiše).

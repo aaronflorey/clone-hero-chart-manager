@@ -261,6 +261,7 @@ function sngInfo(rel: string, name: string): LibSongInfo {
     album: "",
     genre: "",
     year: null,
+    source: "",
     lengthSeconds: null,
     difficulties: {},
   };

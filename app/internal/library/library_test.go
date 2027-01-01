@@ -10,6 +10,7 @@ import (
 	"image"
 	"image/png"
 	"io/fs"
+	"maps"
 	"os"
 	"path/filepath"
 	"runtime"
@@ -149,6 +150,34 @@ func TestInstallNamesAndNeverOverwrites(t *testing.T) {
 	}
 	if got, _ := os.ReadFile(filepath.Join(f.songs, "Band - Two", "notes.chart")); string(got) != "mine" {
 		t.Errorf("existing song overwritten: %q", got)
+	}
+}
+
+func TestSourceGameFromIcon(t *testing.T) {
+	f := newFixture(t)
+	f.set(map[string]any{"folderTemplate": "{source}/{artist} - {title}"})
+	source := t.TempDir()
+	write(t, source, map[string]string{"x/song.ini": "[song]\nname = One\nartist = Band\nicon = GH3\n"})
+	if _, err := f.Install(source, model.SongResult{Artist: "Band", Title: "One"}, ""); err != nil {
+		t.Fatal(err)
+	}
+	other := t.TempDir()
+	write(t, other, map[string]string{"x/song.ini": "[song]\nname = Two\nartist = Band\nicon = somecharter\n"})
+	if _, err := f.Install(other, model.SongResult{Artist: "Band", Title: "Two"}, ""); err != nil {
+		t.Fatal(err)
+	}
+	wantFiles(t, f.songs, "Guitar Hero III/Band - One/song.ini", "Other/Band - Two/song.ini")
+
+	scan, err := f.Scan("")
+	if err != nil {
+		t.Fatal(err)
+	}
+	got := map[string]string{}
+	for _, song := range scan.Songs {
+		got[song.Title] = song.Source
+	}
+	if want := map[string]string{"One": "Guitar Hero III", "Two": ""}; !maps.Equal(got, want) {
+		t.Errorf("scanned sources = %q, want %q", got, want)
 	}
 }
 

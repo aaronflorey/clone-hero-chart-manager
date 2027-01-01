@@ -30,7 +30,7 @@ const (
 )
 
 // readKeys match "key = value" lines, one per key that is read.
-var readKeys = compileKeys("name", "artist", "album", "genre", "year", "charter", "frets", "song_length",
+var readKeys = compileKeys("name", "artist", "album", "genre", "year", "charter", "frets", "icon", "song_length",
 	"diff_guitar", "diff_bass", "diff_drums", "diff_drums_real", "diff_vocals", "diff_keys", "diff_keys_real")
 
 func compileKeys(keys ...string) map[string]*regexp.Regexp {
@@ -226,6 +226,7 @@ func ReadInfo(folder string) (info model.LibSongInfo, unrated []string, ok bool)
 	}
 	info.Album = text("album")
 	info.Genre = text("genre")
+	info.Source = GameName(text("icon"))
 	if n, ok := number(text("year")); ok && math.Abs(n) < 1<<53 {
 		year := int(n)
 		info.Year = &year

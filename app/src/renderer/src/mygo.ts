@@ -333,6 +333,8 @@ export interface LibScanSong {
   genre: string;
   year: number | null;
   charter: string | null;
+  /** Source is the game the song is from, "" when there is none. */
+  source: string;
 }
 
 /** LibSongInfo is the metadata of a library song. */
@@ -344,6 +346,8 @@ export interface LibSongInfo {
   album: string;
   genre: string;
   year: number | null;
+  /** Source is the game the song is from, "" when there is none. */
+  source: string;
   lengthSeconds: number | null;
   difficulties: InstrumentDifficulties;
 }

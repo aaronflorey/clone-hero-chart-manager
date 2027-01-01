@@ -41,13 +41,15 @@ type LibListing struct {
 
 // LibSongInfo is the metadata of a library song.
 type LibSongInfo struct {
-	Rel           string                 `json:"rel"`
-	Title         string                 `json:"title"`
-	Artist        string                 `json:"artist"`
-	Charter       string                 `json:"charter"`
-	Album         string                 `json:"album"`
-	Genre         string                 `json:"genre"`
-	Year          *int                   `json:"year"`
+	Rel     string `json:"rel"`
+	Title   string `json:"title"`
+	Artist  string `json:"artist"`
+	Charter string `json:"charter"`
+	Album   string `json:"album"`
+	Genre   string `json:"genre"`
+	Year    *int   `json:"year"`
+	// Source is the game the song is from, "" when there is none.
+	Source        string                 `json:"source"`
 	LengthSeconds *float64               `json:"lengthSeconds"`
 	Difficulties  InstrumentDifficulties `json:"difficulties"`
 }
@@ -71,6 +73,8 @@ type LibScanSong struct {
 	Genre   string  `json:"genre"`
 	Year    *int    `json:"year"`
 	Charter *string `json:"charter"`
+	// Source is the game the song is from, "" when there is none.
+	Source string `json:"source"`
 }
 
 // LibScan is the result of a whole-library scan.

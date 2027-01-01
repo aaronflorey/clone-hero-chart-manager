@@ -492,6 +492,8 @@ export interface LibSongInfo {
   album: string;
   genre: string;
   year: number | null;
+  /** Game the song is from, "" when there is none. */
+  source: string;
   lengthSeconds: number | null;
   difficulties: InstrumentDifficulties;
 }
@@ -517,6 +519,8 @@ export interface LibScanSong {
   genre: string;
   year: number | null;
   charter: string | null;
+  /** Game the song is from, "" when there is none. */
+  source: string;
 }
 
 export interface LibScan {

@@ -23,6 +23,7 @@ const SAMPLE_SONG: FolderTagSource = {
   genre: "Metal",
   year: 1986,
   charter: "Nickmein",
+  source: "Guitar Hero III",
 };
 
 // Druhý náhled = píseň s CHYBĚJÍCÍMI metadaty (spousta chartů žánr/rok nemá).
@@ -34,11 +35,12 @@ const SPARSE_SONG: FolderTagSource = {
   genre: "",
   year: null,
   charter: null,
+  source: "",
 };
 
 // Tagy, které reálný chart nemusí mít vyplněné. `{artist}`/`{title}` tu schválně
 // NEJSOU — ty má prakticky vždycky.
-const DROPPABLE_TAG_RE = /\{(genre|year|album|charter)\}/i;
+const DROPPABLE_TAG_RE = /\{(genre|year|album|charter|source)\}/i;
 
 /**
  * Náhled = SKUTEČNÁ cesta na disku, od nastavené Songs složky.
@@ -900,7 +902,7 @@ export function Settings(): JSX.Element | null {
                       </code>
                       {DROPPABLE_TAG_RE.test(config.folderTemplate) ? (
                         <>
-                          <span title="Not every chart has a genre, year, album or charter filled in.">
+                          <span title="Not every chart has a genre, year, album, charter or source game filled in.">
                             Missing details
                           </span>
                           <code>

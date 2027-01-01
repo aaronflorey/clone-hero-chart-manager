@@ -14,6 +14,7 @@ import (
 
 	"github.com/aaronflorey/clone-hero-chart-manager/app/internal/foldertmpl"
 	"github.com/aaronflorey/clone-hero-chart-manager/app/internal/model"
+	"github.com/aaronflorey/clone-hero-chart-manager/app/internal/sng"
 	"github.com/aaronflorey/clone-hero-chart-manager/app/internal/songid"
 	"github.com/aaronflorey/clone-hero-chart-manager/app/internal/songmeta"
 )
@@ -159,8 +160,9 @@ func noSongError(root string) error {
 }
 
 // target is the folder a song is installed into (Songs, the chosen subfolder
-// and the template's subfolders) and the template's name for the chart.
-func (l *Library) target(song model.SongResult, subfolder string) (dir, name string, err error) {
+// and the template's subfolders) and the template's name for the chart. source
+// is the game the song is from, "" when there is none.
+func (l *Library) target(song model.SongResult, source, subfolder string) (dir, name string, err error) {
 	cfg := l.config.Get()
 	var chosen []string
 	for _, part := range strings.FieldsFunc(subfolder, func(r rune) bool { return r == '/' || r == '\\' }) {
@@ -175,7 +177,7 @@ func (l *Library) target(song model.SongResult, subfolder string) (dir, name str
 		charter = *song.Charter
 	}
 	tpl := foldertmpl.Render(foldertmpl.Song{
-		Artist: song.Artist, Title: song.Title, Album: song.Album, Genre: song.Genre, Year: song.Year, Charter: charter,
+		Artist: song.Artist, Title: song.Title, Album: song.Album, Genre: song.Genre, Year: song.Year, Charter: charter, Source: source,
 	}, cfg.FolderTemplate)
 	dir = filepath.Join(append([]string{cfg.SongsDir, strings.Join(chosen, `\`)}, tpl.Dirs...)...)
 	base, err := filepath.Abs(cfg.SongsDir)
@@ -231,20 +233,21 @@ func songFromIni(folder string, song model.SongResult) (model.SongResult, bool) 
 // download, into the library and returns where they went. subfolder, if not
 // empty, is the chosen folder inside Songs.
 func (l *Library) Install(sourceRoot string, song model.SongResult, subfolder string) ([]string, error) {
-	songsDir, name, err := l.target(song, subfolder)
+	folders := findSongFolders(sourceRoot)
+	source := ""
+	if len(folders) == 1 {
+		source = folderSource(folders[0])
+	}
+	songsDir, name, err := l.target(song, source, subfolder)
 	if err != nil {
 		return nil, err
 	}
-	if err := os.MkdirAll(songsDir, 0o777); err != nil {
-		return nil, fmt.Errorf("create the target folder: %w", err)
-	}
 
-	folders := findSongFolders(sourceRoot)
 	var installed []string
 	if len(folders) > 0 {
 		installed, err = l.installFolders(sourceRoot, folders, song, subfolder, songsDir, name)
 	} else {
-		installed, err = l.installSNGs(sourceRoot, songsDir, name)
+		installed, err = l.installSNGs(sourceRoot, song, subfolder)
 	}
 	if err != nil {
 		return nil, err
@@ -269,7 +272,7 @@ func (l *Library) installFolders(sourceRoot string, folders []string, song model
 		}
 		if meta, ok := songFromIni(folder, song); fromIni && ok {
 			var err error
-			if dir, folderName, err = l.target(meta, subfolder); err != nil {
+			if dir, folderName, err = l.target(meta, folderSource(folder), subfolder); err != nil {
 				return nil, err
 			}
 			if err := os.MkdirAll(dir, 0o777); err != nil {
@@ -324,19 +327,32 @@ func (l *Library) installFile(src, dir, stem, ext string) (string, error) {
 	return dest, nil
 }
 
+// folderSource is the game named by the song.ini of a song folder.
+func folderSource(folder string) string {
+	info, _, _ := songmeta.ReadInfo(folder)
+	return info.Source
+}
+
 // installSNGs installs loose .sng files, which the game reads as they are.
-func (l *Library) installSNGs(sourceRoot, songsDir, name string) ([]string, error) {
+func (l *Library) installSNGs(sourceRoot string, song model.SongResult, subfolder string) ([]string, error) {
 	sngs := findSNGFiles(sourceRoot)
 	if len(sngs) == 0 {
 		return nil, noSongError(sourceRoot)
 	}
 	var installed []string
 	for _, path := range sngs {
-		stem := name
+		tags, _ := sng.ReadMetadata(path) // failures are logged there
+		dir, stem, err := l.target(song, songmeta.GameName(tags["icon"]), subfolder)
+		if err != nil {
+			return nil, err
+		}
+		if err := os.MkdirAll(dir, 0o777); err != nil {
+			return nil, fmt.Errorf("create the target folder: %w", err)
+		}
 		if len(sngs) > 1 {
 			stem = sanitize(trimSNG(filepath.Base(path)))
 		}
-		dest, err := l.installFile(path, songsDir, stem, ".sng")
+		dest, err := l.installFile(path, dir, stem, ".sng")
 		if err != nil {
 			return nil, err
 		}
@@ -349,7 +365,12 @@ func (l *Library) installSNGs(sourceRoot, songsDir, name string) ([]string, erro
 // Rock Band 3. It keeps serverName when that says something, else it uses the
 // template's chart name with ext.
 func (l *Library) InstallOriginal(filePath, serverName, ext string, song model.SongResult, subfolder string) ([]string, error) {
-	songsDir, name, err := l.target(song, subfolder)
+	// There is no song.ini to read, but the catalog may name the game.
+	source := ""
+	if song.Source != nil {
+		source = songmeta.GameName(*song.Source)
+	}
+	songsDir, name, err := l.target(song, source, subfolder)
 	if err != nil {
 		return nil, err
 	}

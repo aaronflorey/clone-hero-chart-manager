@@ -28,12 +28,13 @@ type scanned struct {
 // describe reads the tags of a song found by Scan.
 func (l *Library) describe(s scanned) model.LibScanSong {
 	leaf := filepath.Base(s.abs)
-	var title, artist, album, genre, charter string
+	var title, artist, album, genre, charter, source string
 	var year *int
 	if s.sng {
 		leaf = trimSNG(leaf)
 		tags, _ := sng.ReadMetadata(s.abs) // failures are logged there
 		title, artist, album, genre = tags["name"], tags["artist"], tags["album"], tags["genre"]
+		source = songmeta.GameName(tags["icon"])
 		var hasCharter bool
 		if charter, hasCharter = tags["charter"]; !hasCharter {
 			charter = tags["frets"]
@@ -44,10 +45,10 @@ func (l *Library) describe(s scanned) model.LibScanSong {
 			}
 		}
 	} else if info, _, ok := songmeta.ReadInfo(s.abs); ok {
-		title, artist, album, genre, charter, year = info.Title, info.Artist, info.Album, info.Genre, info.Charter, info.Year
+		title, artist, album, genre, charter, year, source = info.Title, info.Artist, info.Album, info.Genre, info.Charter, info.Year, info.Source
 	}
 	song := model.LibScanSong{
-		Rel: l.rel(s.abs), IsSNG: s.sng, Year: year,
+		Rel: l.rel(s.abs), IsSNG: s.sng, Year: year, Source: source,
 		Album: songid.StripRichTags(album), Genre: songid.StripRichTags(genre),
 	}
 	song.Title, song.Artist = songid.StripRichTags(title), songid.StripRichTags(artist)

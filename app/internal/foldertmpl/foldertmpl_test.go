@@ -25,6 +25,7 @@ func TestRenderMatchesUI(t *testing.T) {
 			Genre   string  `json:"genre"`
 			Year    *int    `json:"year"`
 			Charter *string `json:"charter"`
+			Source  string  `json:"source"`
 		} `json:"song"`
 		Template string   `json:"template"`
 		Dirs     []string `json:"dirs"`
@@ -35,7 +36,7 @@ func TestRenderMatchesUI(t *testing.T) {
 		t.Fatal(err)
 	}
 	for _, c := range cases {
-		song := foldertmpl.Song{Artist: c.Song.Artist, Title: c.Song.Title, Album: c.Song.Album, Genre: c.Song.Genre, Year: c.Song.Year}
+		song := foldertmpl.Song{Artist: c.Song.Artist, Title: c.Song.Title, Album: c.Song.Album, Genre: c.Song.Genre, Year: c.Song.Year, Source: c.Song.Source}
 		if c.Song.Charter != nil {
 			song.Charter = *c.Song.Charter
 		}

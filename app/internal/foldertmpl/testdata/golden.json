@@ -228,5 +228,39 @@
   ],
   "name": "Está",
   "preview": "ヨルシカ\\Está"
+ },
+ {
+  "song": {
+   "artist": "AC/DC",
+   "title": "T.N.T.",
+   "album": "High Voltage",
+   "genre": "Rock",
+   "year": 1975,
+   "charter": null,
+   "source": "Guitar Hero III"
+  },
+  "template": "{source}/{artist} - {title}",
+  "dirs": [
+   "Guitar Hero III"
+  ],
+  "name": "ACDC - T.N.T",
+  "preview": "Guitar Hero III\\ACDC - T.N.T"
+ },
+ {
+  "song": {
+   "artist": "AC/DC",
+   "title": "T.N.T.",
+   "album": "High Voltage",
+   "genre": "Rock",
+   "year": 1975,
+   "charter": null,
+   "source": ""
+  },
+  "template": "{source}/{artist} - {title}",
+  "dirs": [
+   "Other"
+  ],
+  "name": "ACDC - T.N.T",
+  "preview": "Other\\ACDC - T.N.T"
  }
 ]

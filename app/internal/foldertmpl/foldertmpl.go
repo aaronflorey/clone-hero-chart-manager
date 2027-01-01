@@ -8,6 +8,7 @@
 package foldertmpl
 
 import (
+	"cmp"
 	"regexp"
 	"strconv"
 	"strings"
@@ -27,6 +28,8 @@ type Song struct {
 	Genre   string
 	Year    *int
 	Charter string
+	// Source is the game the song is from, "" when there is none.
+	Source string
 }
 
 // Folder is a rendered template.
@@ -60,6 +63,8 @@ func tagValue(song Song, tag string) string {
 		return song.Title
 	case "charter":
 		return song.Charter
+	case "source":
+		return cmp.Or(song.Source, "Other")
 	case "album":
 		return song.Album
 	case "genre":
