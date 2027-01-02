@@ -27,17 +27,20 @@ type ConvertProgress struct {
 }
 
 // Converter turns Rock Band and DTXMania songs into Clone Hero folders with the
-// Onyx Music Game Toolkit CLI (https://github.com/mtolly/onyx), at the path in
-// the settings.
-type Converter struct{ settings *config.Store }
+// Onyx Music Game Toolkit CLI (https://github.com/mtolly/onyx), which it
+// downloads on first use.
+type Converter struct {
+	settings *config.Store
+	download *Downloader
+	// dir holds the downloaded Onyx.
+	dir        string
+	installing chan struct{}
+}
 
-// NewConverter returns a converter using the Onyx path in settings.
-func NewConverter(settings *config.Store) *Converter { return &Converter{settings} }
-
-// Available reports whether the Onyx binary is there.
-func (c *Converter) Available() bool {
-	_, err := os.Stat(c.settings.Get().OnyxPath)
-	return err == nil
+// NewConverter returns a converter that keeps Onyx in dir. An Onyx path in
+// settings takes precedence.
+func NewConverter(settings *config.Store, download *Downloader, dir string) *Converter {
+	return &Converter{settings, download, dir, make(chan struct{}, 1)}
 }
 
 // ConvertCon converts one Rock Band package into outDir. onProgress may be nil.
@@ -58,19 +61,14 @@ var (
 )
 
 func (c *Converter) convert(ctx context.Context, inputPath, outDir string, dtx bool, onProgress func(ConvertProgress)) error {
-	onyx := c.settings.Get().OnyxPath
-	if _, err := os.Stat(onyx); err != nil {
-		shown := onyx
-		if shown == "" {
-			shown = "no path set"
-		}
-		return fmt.Errorf("Onyx binary not found (%s). Download the Onyx CLI or set the path in Settings.", shown)
-	}
-	platform.EnsureExecutable(onyx)
 	report := func(message string) {
 		if onProgress != nil {
 			onProgress(ConvertProgress{Progress: -1, Message: message})
 		}
+	}
+	onyx, err := c.onyx(ctx, report)
+	if err != nil {
+		return err
 	}
 
 	// Onyx creates the project directory itself, so it gets one that does not

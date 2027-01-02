@@ -8,7 +8,7 @@ app/dist-web/
 app/.mygo/
 app/mygo_windows_*.syso
 app/*.tsbuildinfo
-# What ships with the app: Onyx and 7-Zip per platform and the copied license
+# The license copied for packaging
 app/resources/
 
 # Velké binárky třetích stran — uživatel si je dolije lokálně (viz README)

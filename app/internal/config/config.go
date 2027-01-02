@@ -37,13 +37,13 @@ type Store struct {
 	doc *document // nil until loaded
 }
 
-// New returns the settings kept in dataDir. searchRoots are where shipped tools
-// and the game are looked for, see SearchRoots. Nothing is read yet.
+// New returns the settings kept in dataDir. searchRoots are where the game is
+// looked for, see SearchRoots. Nothing is read yet.
 func New(dataDir string, searchRoots []string) *Store {
 	return &Store{path: filepath.Join(dataDir, "config.json"), roots: slices.Clone(searchRoots)}
 }
 
-// Load reads the settings and detects the game and tools. Detection walks the
+// Load reads the settings and detects the game. Detection walks the
 // disk, so call it off the UI thread; otherwise the first use does it.
 func (s *Store) Load() {
 	s.mu.Lock()
@@ -145,13 +145,6 @@ func (s *Store) load() *document {
 		}
 		s.doc = &next
 	}
-	// Shipped tools win over stored paths, which may be stale.
-	if def.C3BinDir != "" {
-		s.doc.C3BinDir = def.C3BinDir
-	}
-	if def.OnyxPath != "" {
-		s.doc.OnyxPath = def.OnyxPath
-	}
 	return s.doc
 }
 
@@ -225,8 +218,6 @@ func (s *Store) defaults() model.AppConfig {
 	}
 	return model.AppConfig{
 		SongsDir:               detectSongsDir(s.roots),
-		C3BinDir:               detect7zDir(s.roots),
-		OnyxPath:               detectOnyx(s.roots),
 		Database:               model.DatabaseRhythmVerse,
 		System:                 model.SystemCH,
 		NormalizeLoudness:      true,

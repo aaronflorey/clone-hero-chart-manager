@@ -203,7 +203,7 @@ func newBackend(dataDir string) (*backend, error) {
 	b.jobs = jobs.New(b.ctx, jobs.Options{
 		Config:    b.config,
 		Fetch:     b.downloader,
-		Converter: fetch.NewConverter(b.config),
+		Converter: fetch.NewConverter(b.config, b.downloader, filepath.Join(dataDir, "onyx")),
 		Library:   b.library,
 		OnUpdate:  func(job model.DownloadJob) { broadcast(jobUpdateEvent, job) },
 	})

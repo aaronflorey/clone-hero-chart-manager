@@ -355,7 +355,6 @@ export type ReminderPosition =
 
 export interface AppConfig {
   songsDir: string;
-  c3BinDir: string;
   /** Poslední zvolená databáze a systém — obnoví se po restartu appky. */
   database: Database;
   system: RhythmVerseSystem;

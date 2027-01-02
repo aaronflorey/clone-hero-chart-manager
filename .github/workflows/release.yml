@@ -78,27 +78,6 @@ jobs:
       - name: Install dependencies
         run: npm ci
 
-      # 7-Zip unpacks the downloads, and the tests use it. Windows gets its files
-      # out of the official installer, with the 7zz for Linux.
-      - name: Fetch 7-Zip
-        run: |
-          set -euo pipefail
-          fetch() {
-            curl -fL -o "$RUNNER_TEMP/$1" "https://github.com/ip7z/7zip/releases/download/26.06/$1"
-            (cd "$RUNNER_TEMP" && echo "$2  $1" | shasum -a 256 -c -)
-          }
-          if [ "$RUNNER_OS" = macOS ]; then
-            fetch 7z2606-mac.tar.xz b6f17920b4240940461dac8ef4009891881ac44d2a5ead625ede2ec8472185dd
-            mkdir -p resources/darwin/7zip
-            tar -xf "$RUNNER_TEMP/7z2606-mac.tar.xz" -C resources/darwin/7zip 7zz License.txt
-          else
-            fetch 7z2606-linux-x64.tar.xz 2b539cf067b2ad48e1baa5093dbaa8818b73542d1222a0ffde9dc5f2922ea62e
-            mkdir -p resources/linux-amd64/7zip
-            tar -xf "$RUNNER_TEMP/7z2606-linux-x64.tar.xz" -C resources/linux-amd64/7zip 7zz License.txt
-            fetch 7z2606-x64.exe 9b697f65ecc2d9b0152f5ee96d72dde522a7827690349d9307935dacf40f42ec
-            resources/linux-amd64/7zip/7zz x -y -oresources/windows-amd64/7zip "$RUNNER_TEMP/7z2606-x64.exe" 7z.exe 7z.dll License.txt
-          fi
-
       - name: Check
         run: |
           npm run typecheck
@@ -108,28 +87,6 @@ jobs:
       # need not download the whole catalog.
       - name: Build catalog seed
         run: go run ./cmd/seedgen
-
-      # Onyx converts Rock Band CON files. It has no Linux CLI archive, so the
-      # AppImage, which holds the same program, is unpacked.
-      - name: Fetch Onyx
-        run: |
-          set -euo pipefail
-          url=https://github.com/mtolly/onyx/releases/download/20251011/onyx
-          if [ "$RUNNER_OS" = macOS ]; then
-            mkdir -p resources/darwin
-            curl -fL -o "$RUNNER_TEMP/onyx.zip" "$url-20251011-macos-x64.zip"
-            unzip -q "$RUNNER_TEMP/onyx.zip" -d resources/darwin/onyx
-          else
-            curl -fL -o "$RUNNER_TEMP/onyx.zip" "$url-command-line-20251011-windows-x64.zip"
-            unzip -q "$RUNNER_TEMP/onyx.zip" -d "$RUNNER_TEMP/onyx-windows"
-            mkdir -p resources/windows-amd64 resources/linux-amd64
-            mv "$RUNNER_TEMP"/onyx-windows/onyx-command-line-* resources/windows-amd64/onyx
-            curl -fL -o "$RUNNER_TEMP/onyx.AppImage" "$url-20251011-linux-x64.AppImage"
-            chmod +x "$RUNNER_TEMP/onyx.AppImage"
-            (cd "$RUNNER_TEMP" && ./onyx.AppImage --appimage-extract >/dev/null)
-            mv "$RUNNER_TEMP/squashfs-root" resources/linux-amd64/onyx
-            test -x resources/linux-amd64/onyx/usr/bin/onyx
-          fi
 
       - name: Build
         env:

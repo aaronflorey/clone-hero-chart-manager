@@ -26,7 +26,6 @@ import (
 	"github.com/aaronflorey/clone-hero-chart-manager/app/internal/model"
 	"github.com/aaronflorey/clone-hero-chart-manager/app/internal/roots"
 	"github.com/aaronflorey/clone-hero-chart-manager/app/internal/setlist"
-	"github.com/aaronflorey/clone-hero-chart-manager/app/internal/sevenziptest"
 )
 
 type fixture struct {
@@ -77,7 +76,7 @@ func newFixture(t *testing.T, onyx string) *fixture {
 	data := t.TempDir()
 	f.config = config.New(data, nil)
 	f.set(func(c *model.AppConfig) {
-		c.SongsDir, c.OnyxPath, c.C3BinDir, c.MaxConcurrentDownloads = f.songs, onyxPath, sevenziptest.Find(t), 4
+		c.SongsDir, c.OnyxPath, c.MaxConcurrentDownloads = f.songs, onyxPath, 4
 	})
 	levels := chartlevels.NewCache(data)
 	setlists := setlist.New(t.TempDir(), data, func() string { return f.songs })
@@ -86,10 +85,11 @@ func newFixture(t *testing.T, onyx string) *fixture {
 		Trash: os.RemoveAll, OpenPath: func(string) error { return nil },
 		Reveal: func(string) {}, CloseAudio: func(string) {},
 	})
+	downloader := fetch.NewDownloader(rewrite{strings.TrimPrefix(f.server.URL, "http://")})
 	f.m = jobs.New(context.Background(), jobs.Options{
 		Config:    f.config,
-		Fetch:     fetch.NewDownloader(rewrite{strings.TrimPrefix(f.server.URL, "http://")}),
-		Converter: fetch.NewConverter(f.config),
+		Fetch:     downloader,
+		Converter: fetch.NewConverter(f.config, downloader, t.TempDir()),
 		Library:   lib,
 		OnUpdate: func(j model.DownloadJob) {
 			f.mu.Lock()
@@ -374,9 +374,6 @@ func TestPipeline(t *testing.T) {
 		},
 	} {
 		t.Run(test.name, func(t *testing.T) {
-			if slices.Contains(test.steps, "extracting Extracting…") && sevenziptest.Find(t) == "" {
-				t.Skip("7-Zip is not installed")
-			}
 			f := newFixture(t, onyxOK)
 			var data []byte
 			if test.data != nil {
@@ -541,9 +538,6 @@ func TestConcurrencyFollowsTheSetting(t *testing.T) {
 }
 
 func TestLocalBatch(t *testing.T) {
-	if sevenziptest.Find(t) == "" {
-		t.Skip("7-Zip is not installed")
-	}
 	f := newFixture(t, "")
 	f.set(func(c *model.AppConfig) { c.DownloadVideos = false })
 	drop := t.TempDir()

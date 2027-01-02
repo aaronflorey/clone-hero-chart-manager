@@ -41,7 +41,7 @@ func TestExistingFile(t *testing.T) {
 	t.Setenv("HOME", t.TempDir())
 	dir := t.TempDir()
 	write(t, filepath.Join(dir, "config.json"), `{
-  "songsDir": "/charts", "c3BinDir": "/old/7z", "onyxPath": "/my/onyx", "uiScale": 1.2,
+  "songsDir": "/charts", "onyxPath": "/my/onyx", "uiScale": 1.2,
   "hideOwned": true, "recordsPerPage": "many", "retired": {"a": [1]},
   "libraryLast": {"cwd": "::ab12/Rock", "tool": null, "filtersOpen": true},
   "windowState": {"x": -8, "y": 0, "width": 1200, "height": 800, "maximized": true}
@@ -49,7 +49,7 @@ func TestExistingFile(t *testing.T) {
 	s := config.New(dir, nil)
 
 	c := s.Get()
-	if c.SongsDir != "/charts" || c.C3BinDir != "/old/7z" || c.OnyxPath != "/my/onyx" || c.UIScale != 1.2 || !c.HideOwned {
+	if c.SongsDir != "/charts" || c.OnyxPath != "/my/onyx" || c.UIScale != 1.2 || !c.HideOwned {
 		t.Errorf("stored values lost: %+v", c)
 	}
 	// A bad value and missing keys take the defaults.
@@ -153,15 +153,10 @@ func TestDetection(t *testing.T) {
 	if err := os.MkdirAll(songs, 0o755); err != nil {
 		t.Fatal(err)
 	}
-	onyx := filepath.Join(root, "native", "onyx-linux", "usr", "bin", "onyx")
-	write(t, onyx, "")
-	sevenZip := filepath.Join(root, "7zip")
-	write(t, filepath.Join(sevenZip, "7zz"), "")
 	dir := t.TempDir()
-	write(t, filepath.Join(dir, "config.json"), `{"onyxPath": "/stale/onyx", "c3BinDir": "/stale/7z"}`)
 
 	c := config.New(dir, []string{root}).Get()
-	if c.SongsDir != songs || c.OnyxPath != onyx || c.C3BinDir != sevenZip {
-		t.Errorf("detected songs %q, onyx %q, 7-Zip %q", c.SongsDir, c.OnyxPath, c.C3BinDir)
+	if c.SongsDir != songs {
+		t.Errorf("detected songs %q", c.SongsDir)
 	}
 }

@@ -1,7 +1,6 @@
 package fetch_test
 
 import (
-	"archive/tar"
 	"archive/zip"
 	"bytes"
 	"compress/gzip"
@@ -16,7 +15,6 @@ import (
 	"slices"
 	"strings"
 	"testing"
-	"time"
 
 	"github.com/aaronflorey/clone-hero-chart-manager/app/internal/fetch"
 	"github.com/aaronflorey/clone-hero-chart-manager/app/internal/platform"
@@ -29,15 +27,6 @@ var song = map[string]string{
 	"Песня 日本/ноты.chart": "NOTES-" + strings.Repeat("768 = N 0 0\n", 200),
 	"Песня 日本/фон.mp4":    "VIDEO-" + strings.Repeat("frame data ", 100),
 	"Песня 日本/song.ini":   "INI-ini-ini-ini",
-}
-
-func sevenZipDir(t *testing.T) string {
-	t.Helper()
-	dir := sevenziptest.Find(t)
-	if dir == "" {
-		t.Skip("7-Zip is not installed")
-	}
-	return dir
 }
 
 func write(t *testing.T, path string, data []byte) string {
@@ -57,10 +46,13 @@ func archive(t *testing.T, data []byte) string {
 	return write(t, filepath.Join(t.TempDir(), "download"), data)
 }
 
-// pack archives song with 7-Zip.
+// pack archives song with 7-Zip, without which the test is skipped.
 func pack(t *testing.T, name string, args ...string) string {
 	t.Helper()
-	tool := filepath.Join(sevenZipDir(t), platform.SevenZipBinaryName())
+	tool := sevenziptest.Find()
+	if tool == "" {
+		t.Skip("7-Zip is not installed")
+	}
 	src, out := t.TempDir(), filepath.Join(t.TempDir(), name)
 	for name, data := range song {
 		write(t, filepath.Join(src, filepath.FromSlash(name)), []byte(data))
@@ -84,7 +76,7 @@ func read(t *testing.T, path string) []byte {
 
 type member struct {
 	name, data string
-	link       byte // a tar type flag for a link to data
+	link       bool // a symbolic link to data
 }
 
 func makeZip(t *testing.T, members ...member) []byte {
@@ -93,7 +85,7 @@ func makeZip(t *testing.T, members ...member) []byte {
 	w := zip.NewWriter(&b)
 	for _, m := range members {
 		h := &zip.FileHeader{Name: m.name, Method: zip.Store}
-		if m.link != 0 {
+		if m.link {
 			h.SetMode(fs.ModeSymlink | 0o777)
 		}
 		f, err := w.CreateHeader(h)
@@ -101,28 +93,6 @@ func makeZip(t *testing.T, members ...member) []byte {
 			t.Fatal(err)
 		}
 		f.Write([]byte(m.data))
-	}
-	if err := w.Close(); err != nil {
-		t.Fatal(err)
-	}
-	return b.Bytes()
-}
-
-func makeTar(t *testing.T, members ...member) []byte {
-	t.Helper()
-	var b bytes.Buffer
-	w := tar.NewWriter(&b)
-	for _, m := range members {
-		h := &tar.Header{Name: m.name, Mode: 0o644, Size: int64(len(m.data)), Typeflag: tar.TypeReg}
-		if m.link != 0 {
-			h.Typeflag, h.Linkname, h.Size = m.link, m.data, 0
-		}
-		if err := w.WriteHeader(h); err != nil {
-			t.Fatal(err)
-		}
-		if h.Size > 0 {
-			w.Write([]byte(m.data))
-		}
 	}
 	if err := w.Close(); err != nil {
 		t.Fatal(err)
@@ -165,9 +135,8 @@ func tree(t *testing.T, root string) map[string]string {
 
 func extract(t *testing.T, path string) (map[string]string, []string, error) {
 	t.Helper()
-	tools := sevenZipDir(t)
 	dest := filepath.Join(t.TempDir(), "out")
-	skipped, err := fetch.Extract(context.Background(), tools, path, dest)
+	skipped, err := fetch.Extract(context.Background(), path, dest)
 	return tree(t, dest), skipped, err
 }
 
@@ -175,11 +144,13 @@ func TestExtractFormats(t *testing.T) {
 	// The names of the output must not depend on the locale.
 	t.Setenv("LC_ALL", "C")
 	archives := map[string]func(*testing.T) string{
-		"zip deflate":   func(t *testing.T) string { return pack(t, "a.zip", "-mm=Deflate") },
-		"zip Deflate64": func(t *testing.T) string { return pack(t, "a.zip", "-mm=Deflate64") },
-		"7z PPMd":       func(t *testing.T) string { return pack(t, "a.7z", "-m0=PPMd") },
-		"split 7z":      func(t *testing.T) string { return pack(t, "a.7z", "-m0=Copy", "-v1k") + ".001" },
-		"no extension":  func(t *testing.T) string { return archive(t, read(t, pack(t, "a.7z"))) },
+		"zip deflate":  func(t *testing.T) string { return pack(t, "a.zip", "-mm=Deflate") },
+		"7z LZMA2":     func(t *testing.T) string { return pack(t, "a.7z") },
+		"7z BCJ2":      func(t *testing.T) string { return pack(t, "a.7z", "-m0=BCJ2", "-m1=LZMA") },
+		"7z PPMd":      func(t *testing.T) string { return pack(t, "a.7z", "-m0=PPMd") },
+		"split 7z":     func(t *testing.T) string { return pack(t, "a.7z", "-m0=Copy", "-v1k") + ".001" },
+		"split zip":    func(t *testing.T) string { return pack(t, "a.zip", "-v1k") + ".001" },
+		"no extension": func(t *testing.T) string { return archive(t, read(t, pack(t, "a.7z"))) },
 		"wildcard in the name": func(t *testing.T) string {
 			path := pack(t, "ab.zip")
 			write(t, filepath.Join(filepath.Dir(path), "a?.zip"), read(t, path))
@@ -199,8 +170,15 @@ func TestExtractFormats(t *testing.T) {
 	}
 }
 
+func TestExtractUnsupportedZip(t *testing.T) {
+	_, _, err := extract(t, pack(t, "a.zip", "-mm=Deflate64"))
+	if err == nil || errors.Is(err, fetch.ErrCorrupted) || !strings.Contains(err.Error(), "unsupported") {
+		t.Errorf("got %v", err)
+	}
+}
+
 func TestExtractCompressedTar(t *testing.T) {
-	tarred := makeTar(t, member{name: "song.ini", data: "x"})
+	tarred := []byte("not unpacked any further")
 	got, _, err := extract(t, write(t, filepath.Join(t.TempDir(), "pack.tar.gz"), gzipped(tarred)))
 	if want := map[string]string{"pack.tar": string(tarred)}; err != nil || !maps.Equal(got, want) {
 		t.Errorf("got %q, error %v", slices.Collect(maps.Keys(got)), err)
@@ -272,7 +250,7 @@ func TestExtractRejects(t *testing.T) {
 		"not really zip": {func(t *testing.T) string { return archive(t, []byte("PKgarbage")) }, fetch.ErrNotArchive},
 		"cut off zip":    {cutZip, fetch.ErrCorrupted},
 		"cut off gzip": {func(t *testing.T) string {
-			data := gzipped(makeTar(t, member{name: "song.ini", data: "x"}))
+			data := gzipped([]byte("song"))
 			return cut(t, data, len(data)-4)
 		}, fetch.ErrCorrupted},
 		"encrypted zip":      {func(t *testing.T) string { return pack(t, "a.zip", "-psecret") }, fetch.ErrCorrupted},
@@ -290,140 +268,59 @@ func TestExtractRejects(t *testing.T) {
 }
 
 func TestExtractStaysInside(t *testing.T) {
-	names := []member{
-		{name: "../../up.txt", data: "a"},
-		{name: "/abs/root.txt", data: "b"},
+	data := makeZip(t, member{name: "../../up.txt", data: "a"}, member{name: "/abs/root.txt", data: "b"}, member{name: `..\..\back.txt`, data: "c"})
+	parent := t.TempDir()
+	dest := filepath.Join(parent, "a", "out")
+	if _, err := fetch.Extract(context.Background(), archive(t, data), dest); err != nil {
+		t.Fatal(err)
 	}
-	want := map[string]string{"up.txt": "a", "abs/root.txt": "b"}
-	for name, data := range map[string][]byte{"zip": makeZip(t, names...), "tar": makeTar(t, names...)} {
-		t.Run(name, func(t *testing.T) {
-			tools := sevenZipDir(t)
-			parent := t.TempDir()
-			dest := filepath.Join(parent, "a", "out")
-			if _, err := fetch.Extract(context.Background(), tools, archive(t, data), dest); err != nil {
-				t.Fatal(err)
-			}
-			if got := tree(t, dest); !maps.Equal(got, want) {
-				t.Errorf("got %q", got)
-			}
-			if got := tree(t, parent); len(got) != len(want) {
-				t.Errorf("written outside the destination: %q", got)
-			}
-		})
+	want := map[string]string{"up.txt": "a", "abs/root.txt": "b", "back.txt": "c"}
+	if got := tree(t, dest); !maps.Equal(got, want) {
+		t.Errorf("got %q", got)
 	}
-	t.Run("hard link", func(t *testing.T) {
-		outside := write(t, filepath.Join(t.TempDir(), "secret"), []byte("secret"))
-		got, _, err := extract(t, archive(t, makeTar(t, member{name: "hard", data: outside, link: tar.TypeLink})))
-		if err == nil || got["hard"] == "secret" {
-			t.Errorf("got %q, error %v", got, err)
-		}
-	})
+	if got := tree(t, parent); len(got) != len(want) {
+		t.Errorf("written outside the destination: %q", got)
+	}
+}
+
+func TestExtractLinks(t *testing.T) {
+	outside := t.TempDir()
+	write(t, filepath.Join(outside, "secret"), []byte("secret"))
+	data := makeZip(t,
+		member{name: "song/song.ogg", data: "real.ogg", link: true},
+		member{name: "song/real.ogg", data: "AUDIO"},
+		member{name: "up", data: "..", link: true},
+		member{name: "song/above", data: "../../secret", link: true},
+		member{name: "abs", data: outside, link: true},
+		member{name: "abs/through.txt", data: "through"},
+	)
+	got, _, err := extract(t, archive(t, data))
+	want := map[string]string{"song/real.ogg": "AUDIO", "song/song.ogg": "AUDIO", "abs/through.txt": "through"}
+	if err != nil || !maps.Equal(got, want) {
+		t.Errorf("got %q, error %v", got, err)
+	}
+	if left, err := os.ReadDir(outside); err != nil || len(left) != 1 {
+		t.Errorf("written through a link: %v %v", left, err)
+	}
+}
+
+func TestExtractDecodesLegacyNames(t *testing.T) {
+	if platform.IsWindows {
+		t.Skip("depends on the code page of the system")
+	}
+	// "é" in code page 437.
+	got, _, err := extract(t, archive(t, makeZip(t, member{name: "caf\x82.ini", data: "x"})))
+	if want := map[string]string{"café.ini": "x"}; err != nil || !maps.Equal(got, want) {
+		t.Errorf("got %q, error %v", got, err)
+	}
 }
 
 func TestExtractCanceled(t *testing.T) {
-	if platform.IsWindows {
-		t.Skip("uses a shell script")
-	}
-	// Stands in for a 7-Zip that is still busy.
-	tools := t.TempDir()
-	if err := os.WriteFile(filepath.Join(tools, "7zz"), []byte("#!/bin/sh\nexec sleep 60\n"), 0o755); err != nil {
-		t.Fatal(err)
-	}
-	ctx, cancel := context.WithTimeout(context.Background(), 100*time.Millisecond)
-	defer cancel()
-	_, err := fetch.Extract(ctx, tools, "a.zip", t.TempDir())
-	if !errors.Is(err, context.DeadlineExceeded) {
+	ctx, cancel := context.WithCancel(context.Background())
+	cancel()
+	_, err := fetch.Extract(ctx, archive(t, makeZip(t, member{name: "song.ini", data: "x"})), t.TempDir())
+	if !errors.Is(err, context.Canceled) {
 		t.Errorf("got %v", err)
-	}
-}
-
-var containers = map[string]func(*testing.T, ...member) []byte{"zip": makeZip, "tar": makeTar}
-
-func TestExtractInternalLink(t *testing.T) {
-	if platform.IsWindows {
-		t.Skip("creating links needs a privilege")
-	}
-	for name, build := range containers {
-		t.Run(name, func(t *testing.T) {
-			tools := sevenZipDir(t)
-			data := build(t, member{name: "song/real.ogg", data: "AUDIO"}, member{name: "song/song.ogg", data: "real.ogg", link: tar.TypeSymlink})
-			dest := filepath.Join(t.TempDir(), "out")
-			if _, err := fetch.Extract(context.Background(), tools, archive(t, data), dest); err != nil {
-				t.Fatal(err)
-			}
-			if got := string(read(t, filepath.Join(dest, "song", "song.ogg"))); got != "AUDIO" {
-				t.Errorf("link reads %q", got)
-			}
-		})
-	}
-}
-
-func TestExtractLinksDoNotEscape(t *testing.T) {
-	if platform.IsWindows {
-		t.Skip("creating links needs a privilege")
-	}
-	outside := t.TempDir()
-	link := func(name, target string) member { return member{name: name, data: target, link: tar.TypeSymlink} }
-	through := func(name string) member { return member{name: name, data: "through"} }
-	cases := map[string][]member{
-		"parent":                 {link("up", "..")},
-		"file above":             {link("song/song.ogg", "../../secret")},
-		"write through parent":   {link("up", ".."), through("up/through.txt")},
-		"write through nested":   {link("a", "."), link("a/b", "a/.."), through("a/b/through.txt")},
-		"absolute":               {link("abs", outside)},
-		"write through absolute": {link("abs", outside), through("abs/through.txt")},
-	}
-	for container, build := range containers {
-		for name, members := range cases {
-			t.Run(container+" "+name, func(t *testing.T) {
-				tools := sevenZipDir(t)
-				parent := t.TempDir()
-				dest := filepath.Join(parent, "a", "out")
-				write(t, filepath.Join(parent, "secret"), []byte("secret"))
-				_, err := fetch.Extract(context.Background(), tools, archive(t, build(t, members...)), dest)
-
-				// Absolute targets are moved inside, the others are refused.
-				if err == nil && name != "absolute" {
-					t.Error("no error")
-				}
-				root, err := filepath.EvalSymlinks(dest)
-				if err != nil {
-					t.Fatal(err)
-				}
-				err = filepath.WalkDir(parent, func(p string, d fs.DirEntry, err error) error {
-					if err != nil || d.IsDir() {
-						return err
-					}
-					inside, _ := filepath.Rel(dest, p)
-					switch {
-					case !filepath.IsLocal(inside):
-						if p != filepath.Join(parent, "secret") {
-							t.Errorf("written outside the destination: %s", p)
-						}
-					case d.Type()&fs.ModeSymlink != 0:
-						target, err := os.Readlink(p)
-						if err != nil {
-							return err
-						}
-						if !filepath.IsAbs(target) {
-							target = filepath.Join(filepath.Dir(p), target)
-						}
-						if rel, err := filepath.Rel(dest, target); err != nil || !filepath.IsLocal(rel) {
-							if rel, err := filepath.Rel(root, target); err != nil || !filepath.IsLocal(rel) {
-								t.Errorf("%s leads outside to %s", p, target)
-							}
-						}
-					}
-					return nil
-				})
-				if err != nil {
-					t.Fatal(err)
-				}
-				if left, err := os.ReadDir(outside); err != nil || len(left) != 0 {
-					t.Errorf("written through an absolute link: %v %v", left, err)
-				}
-			})
-		}
 	}
 }
 

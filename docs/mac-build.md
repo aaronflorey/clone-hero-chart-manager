@@ -18,32 +18,7 @@ mise trust
 mise run setup
 ```
 
-## 2. Add Onyx (RB CON converter)
-
-Onyx is git-ignored, so it does not travel with the repo. It is required for conversion.
-
-1. Download `onyx-<date>-macos-x64.zip` from
-   <https://github.com/mtolly/onyx/releases/latest>.
-2. Unzip it into `app/resources/darwin/onyx/`. The app searches that folder for the
-   `onyx` binary, so the layout of the zip (`Onyx.app` and its documents) can stay.
-3. **Apple Silicon note:** the Onyx macOS build is Intel (x64). It runs through
-   **Rosetta 2** on M-series Macs — install it once with
-   `softwareupdate --install-rosetta --agree-to-license` if you don't have it.
-
-## 3. Add 7-Zip (archive extraction)
-
-Also git-ignored, and required to unpack downloads.
-
-```bash
-curl -fL -o /tmp/7zz-mac.tar.xz https://github.com/ip7z/7zip/releases/download/26.06/7z2606-mac.tar.xz
-mkdir -p app/resources/darwin/7zip
-tar -xf /tmp/7zz-mac.tar.xz -C app/resources/darwin/7zip 7zz License.txt
-```
-
-That `7zz` is built for Apple Silicon only. On an Intel Mac put an x64 `7zz` in the folder
-instead, for example the one from `brew install sevenzip`.
-
-## 4. Build
+## 2. Build
 
 ```bash
 mise run build
@@ -51,7 +26,7 @@ mise run build
 
 Output lands in `app/build/darwin-<arch>/`: the app and `chart-studio-<version>-<arch>.dmg`.
 
-## 5. First launch on a clean Mac
+## 3. First launch on a clean Mac
 
 Because the build is unsigned:
 1. Open the `.dmg`, drag **Chart Studio** to Applications.
@@ -61,6 +36,9 @@ Because the build is unsigned:
 
 ## What's different on macOS vs Windows
 
+- **Rock Band conversion** uses the Intel (x64) build of Onyx, which the app downloads on
+  first use. On Apple Silicon it needs Rosetta 2:
+  `softwareupdate --install-rosetta --agree-to-license`.
 - **Clone Hero** is fully supported: detection, launch (`open -a`), and focus-back
   (AppleScript `activate`) all work. Songs auto-detects from `~/Clone Hero/Songs`
   and other common locations.

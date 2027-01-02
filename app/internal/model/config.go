@@ -98,7 +98,6 @@ type WindowState struct {
 // AppConfig is the persisted user settings.
 type AppConfig struct {
 	SongsDir string `json:"songsDir"`
-	C3BinDir string `json:"c3BinDir"`
 	// Database and System are the last search choice.
 	Database   Database          `json:"database"`
 	System     RhythmVerseSystem `json:"system"`
@@ -106,7 +105,8 @@ type AppConfig struct {
 	DirectOnly bool              `json:"directOnly"`
 	// NormalizeLoudness evens out player loudness with a constant gain.
 	NormalizeLoudness bool `json:"normalizeLoudness"`
-	// OnyxPath is the Onyx CLI used to convert Rock Band files; empty if unset.
+	// OnyxPath overrides the downloaded Onyx CLI, which converts Rock Band
+	// files; empty if unset.
 	OnyxPath string `json:"onyxPath"`
 	// CHExePath and YARGExePath are manual game paths; empty means auto-detect.
 	CHExePath      string       `json:"chExePath"`

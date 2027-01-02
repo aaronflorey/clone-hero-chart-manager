@@ -3,6 +3,8 @@ package fetch_test
 import (
 	"context"
 	"errors"
+	"io"
+	"net/http"
 	"os"
 	"path/filepath"
 	"runtime"
@@ -27,7 +29,7 @@ func converter(t *testing.T, script string) *fetch.Converter {
 	if _, err := store.Update(func(c *model.AppConfig) { c.OnyxPath = onyx }); err != nil {
 		t.Fatal(err)
 	}
-	return fetch.NewConverter(store)
+	return fetch.NewConverter(store, nil, t.TempDir())
 }
 
 // fakeOnyx imports by writing the given song.yml and builds by copying it and
@@ -87,5 +89,24 @@ func TestConvertFailures(t *testing.T) {
 	defer cancel()
 	if err := converter(t, `exec sleep 30`).ConvertCon(ctx, "a.con", t.TempDir(), nil); !errors.Is(err, context.DeadlineExceeded) {
 		t.Errorf("canceled: %v", err)
+	}
+}
+
+// altered serves something else than the pinned Onyx download.
+type altered struct{}
+
+func (altered) RoundTrip(req *http.Request) (*http.Response, error) {
+	return &http.Response{StatusCode: http.StatusOK, Header: http.Header{}, Body: io.NopCloser(strings.NewReader("not Onyx")), Request: req}, nil
+}
+
+func TestConvertRejectsAlteredDownload(t *testing.T) {
+	dir := t.TempDir()
+	converter := fetch.NewConverter(config.New(t.TempDir(), nil), fetch.NewDownloader(altered{}), dir)
+	err := converter.ConvertCon(context.Background(), "a.con", t.TempDir(), nil)
+	if err == nil || !strings.Contains(err.Error(), "checksum mismatch") {
+		t.Errorf("got %v", err)
+	}
+	if left, err := os.ReadDir(dir); err != nil || len(left) != 0 {
+		t.Errorf("left behind: %v %v", left, err)
 	}
 }

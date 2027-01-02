@@ -4,25 +4,15 @@ THIRD-PARTY SOFTWARE
 This application's own code (the app/ folder) is licensed under the MIT
 license (see the LICENSE file).
 
-1) Onyx Music Game Toolkit (bundled, a separate program)
+1) Onyx Music Game Toolkit (a separate program, not shipped with this
+   application)
    - Use: converting Rock Band CON / .rb3con into the Clone Hero format.
-   - Runs as a separate program via the command line.
-   - License: GNU GPL v3 (full text in onyx/.../LICENSE.txt).
+   - Downloaded from its project's releases the first time it is needed, and
+     run via the command line.
+   - License: GNU GPL v3.
    - Source code: https://github.com/mtolly/onyx
 
-2) 7-Zip 26.06 (bundled, a separate program)
-   - Use: extracting downloaded archives (zip, 7z, rar, tar, gzip).
-   - Runs as a separate program via the command line (7z.exe with 7z.dll on
-     Windows, 7zz on macOS and Linux).
-   - Copyright (C) 1999-2026 Igor Pavlov.
-   - License: GNU LGPL, with the unRAR license restriction for the RAR code
-     (it may not be used to recreate the RAR compression algorithm), and BSD
-     licenses for some parts. The full text of the GNU LGPL 2.1 is in
-     LGPL-2.1.txt; the notices, the unRAR restriction and the BSD licenses
-     are in 7zip/License.txt.
-   - Source code: https://www.7-zip.org and https://github.com/ip7z/7zip
-
-3) Compiled into the application
+2) Compiled into the application
    Go and its standard library (BSD-3-Clause), https://go.dev
 
    MyGo (MIT), https://github.com/auron-labs/mygo
@@ -30,6 +20,7 @@ license (see the LICENSE file).
    Go modules, each at https://pkg.go.dev/<module path>:
 
    MIT:
+     github.com/andybalholm/brotli
      github.com/djherbis/times
      github.com/dustin/go-humanize
      github.com/getsentry/sentry-go
@@ -39,6 +30,7 @@ license (see the LICENSE file).
      github.com/ncruces/go-strftime
      github.com/otiai10/copy
      github.com/otiai10/mint
+     github.com/stangelandcl/ppmd
      github.com/tphakala/go-mp3
      github.com/tphakala/simd
      github.com/yusufpapurcu/wmi
@@ -48,21 +40,31 @@ license (see the LICENSE file).
    BSD:
      github.com/PuerkitoBio/goquery
      github.com/andybalholm/cascadia
+     github.com/bodgit/plumbing, sevenzip, windows
      github.com/gen2brain/vorbis
      github.com/google/uuid
+     github.com/klauspost/compress
+     github.com/nwaples/rardecode
+     github.com/pierrec/lz4
      github.com/remyoudompheng/bigfft
      github.com/shirou/gopsutil/v4
      github.com/tklauser/go-sysconf
      github.com/tphakala/go-opus
+     github.com/ulikunitz/xz
      golang.org/x/image, net, sync, sys, text
      modernc.org/libc, mathutil, memory, sqlite (SQLite itself is public
      domain)
 
    Apache-2.0:
      github.com/ebitengine/purego
+     github.com/spf13/afero
      github.com/tklauser/numcpus
+     go4.org
 
-4) User interface
+   MPL-2.0:
+     github.com/hashicorp/golang-lru
+
+3) User interface
    React, Zustand, Sentry JavaScript SDK and mygo-runtime (all MIT).
    Geist font (SIL Open Font License 1.1), https://github.com/vercel/geist-font
 

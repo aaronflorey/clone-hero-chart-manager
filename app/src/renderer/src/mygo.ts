@@ -7,7 +7,6 @@ import { bind, event } from "mygo-runtime";
 /** AppConfig is the persisted user settings. */
 export interface AppConfig {
   songsDir: string;
-  c3BinDir: string;
   /** Database and System are the last search choice. */
   database: Database;
   system: RhythmVerseSystem;
@@ -15,7 +14,10 @@ export interface AppConfig {
   directOnly: boolean;
   /** NormalizeLoudness evens out player loudness with a constant gain. */
   normalizeLoudness: boolean;
-  /** OnyxPath is the Onyx CLI used to convert Rock Band files; empty if unset. */
+  /**
+   * OnyxPath overrides the downloaded Onyx CLI, which converts Rock Band
+   * files; empty if unset.
+   */
   onyxPath: string;
   /** CHExePath and YARGExePath are manual game paths; empty means auto-detect. */
   chExePath: string;

@@ -237,7 +237,7 @@ func (m *Manager) unpack(ctx context.Context, tmp string, job model.DownloadJob,
 	switch {
 	case fetch.IsArchiveByMagic(path):
 		m.setStage(job.ID, model.StageExtracting, "Extracting…", -1)
-		skipped, err := fetch.Extract(ctx, m.opts.Config.Get().C3BinDir, path, dir)
+		skipped, err := fetch.Extract(ctx, path, dir)
 		return dir, skipped, err
 	case sng.IsSNG(path):
 		if keepSNG {

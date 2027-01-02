@@ -15,8 +15,9 @@ INSTALL (easy)
 --------------
 Run "chart-studio-setup-<version>-amd64.exe" from the project's releases page.
 
-Everything the app needs is included: Onyx for CON conversion, 7-Zip for
-unpacking archives, and it reads .sng files itself. It draws its window with the
+The app unpacks archives and reads .sng files itself. The first Rock Band song
+it converts makes it download Onyx (about 60 MB), so that one needs an internet
+connection. It draws its window with the
 Microsoft Edge WebView2 Runtime, which Windows 11 and up-to-date
 Windows 10 already have. The installer creates Start-menu and desktop
 shortcuts.
@@ -32,9 +33,6 @@ If you're using the zipped folder bundle instead of the installer:
 
 1) Unzip this WHOLE folder somewhere on your PC.
 2) Run "Chart Studio.exe" inside it.
-
-   Note: keep the "onyx" and "7zip" folders next to the .exe — without
-   them conversion and unpacking archives won't work.
 
 
 CONTROLS

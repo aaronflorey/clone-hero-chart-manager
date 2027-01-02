@@ -47,7 +47,8 @@ Also included:
   undo. The first save keeps the original as `notes.chart.bak` or `notes.mid.bak`. Open it
   from the sidebar, or with **Edit chart** on a song in My Library.
 - **Rock Band conversion.** Xbox 360 CON and `.rb3con` charts are converted to Clone Hero
-  format while they download (bundled [Onyx](https://github.com/mtolly/onyx)). Drag and
+  format while they download with [Onyx](https://github.com/mtolly/onyx), which the app
+  downloads the first time it needs it (about 60 MB). Drag and
   drop works too, for `.zip`, `.rar`, `.7z`, `.sng` and CON files.
 - **Fast, offline-first catalog.** A local index of both databases ships with the app and
   updates in the background, so browsing and every filter respond instantly.
@@ -93,5 +94,6 @@ It is developed separately. It is also unrelated to ZIPEEK's chart editor,
 ## License
 
 The app's own code (`app/`) is licensed under the **MIT** license, see [LICENSE](LICENSE).
-It bundles two separate programs, **Onyx** (GPLv3) and **7-Zip** (LGPL with the unRAR
-restriction), and is built with libraries under their own licenses; see [THIRD-PARTY.txt](THIRD-PARTY.txt).
+Rock Band conversion runs **Onyx** (GPLv3), a separate program downloaded on first use. The
+libraries the app is built with are under their own licenses; see
+[THIRD-PARTY.txt](THIRD-PARTY.txt).

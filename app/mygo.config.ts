@@ -24,13 +24,8 @@ export default {
   out: "build",
   bindings: "src/renderer/src/mygo.ts",
 
-  // Onyx and 7-Zip ship from resources/<platform>/{onyx,7zip}, when they are there.
   targetBuildCommand: `node -e "fs.mkdirSync('resources',{recursive:true});fs.copyFileSync('../LICENSE','resources/LICENSE.txt')"`,
-  resources: [
-    "../THIRD-PARTY.txt",
-    "../LGPL-2.1.txt",
-    ...(existsSync(seed) ? [seed] : []),
-  ],
+  resources: ["../THIRD-PARTY.txt", ...(existsSync(seed) ? [seed] : [])],
 
   ...(publicKey && {
     updates: { publicKey, github: "aaronflorey/clone-hero-chart-manager" },

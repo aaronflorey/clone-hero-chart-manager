@@ -15,30 +15,15 @@ needs no separate install.
   it is missing; elsewhere install it (`apt install nsis`, `brew install makensis`).
 - macOS disk image and signing: a Mac, see [mac-build.md](mac-build.md).
 
-## Onyx
+## External tools
 
-[Onyx](https://github.com/mtolly/onyx/releases) converts Rock Band files. It is not in the
-repository; put it where the build picks it up. A build without it works, but cannot
-convert.
+Nothing has to be fetched for a build. Archives are unpacked by Go libraries, and
+[Onyx](https://github.com/mtolly/onyx), which converts Rock Band files, is downloaded by the
+app the first time it converts one. The pinned version and checksums are in
+`app/internal/fetch/onyx.go`.
 
-| Target | Folder | What goes in it |
-| --- | --- | --- |
-| Windows | `app/resources/windows-amd64/onyx/` | the files of `onyx-command-line-*-windows-x64.zip` (`onyx.exe` and its libraries) |
-| macOS | `app/resources/darwin/onyx/` | the unzipped `onyx-*-macos-x64.zip` |
-| Linux | `app/resources/linux-amd64/onyx/` | `squashfs-root/` from `onyx-*-linux-x64.AppImage --appimage-extract`, renamed to `onyx` |
-
-## 7-Zip
-
-[7-Zip](https://www.7-zip.org) unpacks the downloads. It is not in the repository either, and
-a build without it cannot extract archives. The tests use it too: the copy below, or else
-`7zz` or `7z` from `PATH`; without one, the extraction tests are skipped. Releases use
-[version 26.06](https://github.com/ip7z/7zip/releases/tag/26.06).
-
-| Target | Folder | What goes in it |
-| --- | --- | --- |
-| Windows | `app/resources/windows-amd64/7zip/` | `7z.exe`, `7z.dll` and `License.txt` from `7z2606-x64.exe` (7-Zip opens its own installer) |
-| macOS | `app/resources/darwin/7zip/` | `7zz` and `License.txt` from `7z2606-mac.tar.xz` |
-| Linux | `app/resources/linux-amd64/7zip/` | `7zz` and `License.txt` from `7z2606-linux-x64.tar.xz` |
+Some extraction tests build their archives with [7-Zip](https://www.7-zip.org) (`7zz` or `7z`
+on `PATH`, which mise installs) and are skipped without it.
 
 ## Build
 
@@ -117,7 +102,7 @@ MYGO_LDFLAGS="-X github.com/auron-labs/mygo/framework/errorreport.buildDSN=<dsn>
 app/
   main.go, services*.go  app setup and the methods the UI calls
   internal/              catalog (SQLite), RhythmVerse / Encore clients, downloads,
-                         7-Zip extraction, Onyx conversion, library manager, game detection
+                         archive extraction, Onyx conversion, library manager, game detection
   internal/chart/        reads and writes notes.chart and notes.mid
   internal/editor/       editing operations and undo of the chart editor
   internal/editorui/     the chart editor's window, drawn with MyGo's native UI

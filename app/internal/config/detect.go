@@ -4,13 +4,11 @@ import (
 	"os"
 	"path/filepath"
 	"slices"
-	"strings"
 
 	"github.com/aaronflorey/clone-hero-chart-manager/app/internal/platform"
 )
 
-// SearchRoots lists the directories next to which shipped tools and the game
-// are looked for: the resources directory, the executable's folder, and for
+// SearchRoots lists the directories next to which the game is looked for: the resources directory, the executable's folder, and for
 // development the working directory and its parent.
 func SearchRoots(resourcesDir string) []string {
 	roots := []string{resourcesDir}
@@ -27,73 +25,6 @@ func SearchRoots(resourcesDir string) []string {
 		}
 	}
 	return unique
-}
-
-// findFile looks for a file by name, ignoring case, at most maxDepth folders
-// below the roots. Files of a folder win over those further down.
-func findFile(roots []string, name string, maxDepth int) string {
-	var walk func(dir string, depth int) string
-	walk = func(dir string, depth int) string {
-		entries, err := os.ReadDir(dir)
-		if err != nil {
-			return ""
-		}
-		for _, e := range entries {
-			if strings.EqualFold(e.Name(), name) {
-				full := filepath.Join(dir, e.Name())
-				if info, err := os.Stat(full); err == nil && info.Mode().IsRegular() {
-					return full
-				}
-			}
-		}
-		if depth >= maxDepth {
-			return ""
-		}
-		for _, e := range entries {
-			full := filepath.Join(dir, e.Name())
-			if info, err := os.Stat(full); err == nil && info.IsDir() {
-				if hit := walk(full, depth+1); hit != "" {
-					return hit
-				}
-			}
-		}
-		return ""
-	}
-	for _, root := range roots {
-		if hit := walk(root, 0); hit != "" {
-			return hit
-		}
-	}
-	return ""
-}
-
-// under lists the named folders of all roots, a name at a time.
-func under(roots []string, names ...string) []string {
-	var dirs []string
-	for _, name := range names {
-		for _, r := range roots {
-			dirs = append(dirs, filepath.Join(r, name))
-		}
-	}
-	return dirs
-}
-
-// detect7zDir looks for the folder of 7-Zip, which unpacks archives: shipped in
-// "7zip", or unpacked under "native" in development.
-func detect7zDir(roots []string) string {
-	dirs := under(roots, "7zip", "native/7zip", "native/7zip-mac", "native/7zip-linux")
-	if hit := findFile(dirs, platform.SevenZipBinaryName(), 2); hit != "" {
-		return filepath.Dir(hit)
-	}
-	return ""
-}
-
-// detectOnyx looks for the Onyx converter: shipped in "onyx", or unpacked
-// under "native" in development.
-func detectOnyx(roots []string) string {
-	dirs := under(roots, "onyx", "native/onyx", "native/onyx-mac", "native/onyx-linux")
-	// The binary sits deep inside Onyx.app and the unpacked AppImage.
-	return findFile(dirs, platform.OnyxBinaryName(), 5)
 }
 
 func exists(path string) bool {

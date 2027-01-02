@@ -1,5 +1,5 @@
 // Package platform keeps the operating system specifics in one place: names of
-// external binaries and game artifacts, and how child processes are started.
+// game artifacts, and how child processes are started.
 package platform
 
 import (
@@ -16,7 +16,7 @@ const (
 	IsLinux   = runtime.GOOS == "linux"
 )
 
-// EnsureExecutable restores the execute bit that shipped binaries often lose on
+// EnsureExecutable restores the execute bit that unpacked binaries often lose on
 // macOS and Linux. It is best effort: starting the binary reports any problem.
 func EnsureExecutable(path string) {
 	if IsWindows {
@@ -25,23 +25,6 @@ func EnsureExecutable(path string) {
 	if info, err := os.Stat(path); err == nil && info.Mode()&0o111 == 0 {
 		_ = os.Chmod(path, info.Mode()|0o755)
 	}
-}
-
-// OnyxBinaryName is the file name of the Onyx CLI, the Rock Band converter.
-func OnyxBinaryName() string {
-	if IsWindows {
-		return "onyx.exe"
-	}
-	return "onyx"
-}
-
-// SevenZipBinaryName is the file name of the 7-Zip command line program. The
-// one for macOS and Linux needs no library next to it.
-func SevenZipBinaryName() string {
-	if IsWindows {
-		return "7z.exe"
-	}
-	return "7zz"
 }
 
 // CloneHeroArtifactName is what marks a Clone Hero installation next to its

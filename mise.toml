@@ -1,5 +1,5 @@
 [tools]
-"7zip" = "26.06"  # the extraction tests run it
+"7zip" = "26.06"  # the extraction tests build archives with it
 betterleaks = "2.0.3"
 go = "1.27.3"
 golangci-lint = "2.16.0"
